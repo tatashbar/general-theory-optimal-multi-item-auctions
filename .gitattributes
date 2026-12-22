@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.pdf binary
+# keep the programs, certificates and logs byte for byte (SHA256SUMS)
+code/** -text
+certificates/** -text
+audit/** -text
+verify.sh -text

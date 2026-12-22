@@ -1,0 +1,114 @@
+{
+  "title": "A General Theory of Optimal Multi-Item Auctions: Virtual Values, Dominant Strategies, and Revenue Maximization with Arbitrarily Many Bidders and Goods",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-21",
+  "creators": [
+    {
+      "name": "Atashbar, Tohid",
+      "orcid": "0009-0006-9907-2777"
+    }
+  ],
+  "description": "<p>With two or more goods, a separate reserve for each good is insufficient: a bidder who changes a bid for one item can change the price of another. We study the sale of any finite number of goods to any finite number of bidders with additive values, each value an independent draw, uniform on $[0,1]$. Truthful reporting must be a dominant strategy, and each bidder's utility must be nonnegative against every report of the others (ex post participation); only the seller's lottery is averaged. We give an implicit allocation rule that is optimal among all dominant-strategy incentive compatible, individually rational auctions. At positive quadratic regularization, a single threshold per item converts corrected virtual values into probabilities. A path and cycle algorithm computes these probabilities with an explicit mean-square error bound. As regularization vanishes the allocations converge strongly to a specified unrestricted optimum. No finite stopping rule is claimed for an arbitrary report in the unregularized auction. We prove an attained continuous dual with participation measures and positive semidefinite matrix measures. We derive a region of exclusion that, for almost every rival report, is common to all optimal menus, an exact reduction in the number of bidders there, and a finite-witness criterion for a strict revenue gain from randomization. Termination of this test in the equality case is unresolved. For two bidders and two goods we certify, by exact computations with the accompanying certificates, that the optimal revenue lies strictly between 0.87697798291547 and 0.87791789145341. For two bidders and three goods we show by an exact computation a strict randomization gap on a three-value grid. The continuous asymmetric determinism question, including for two bidders and two goods, remains unresolved. The paper has not yet been peer reviewed.</p><p>The modeling work in this paper was carried out by the author with the use of two AI systems, Astra 6.3 (OpenAI) and Claude Fable 5.2 (Anthropic), along with his own AI modeling tool, Economic Modeling Studio (\"The Studio\"), https://github.com/tatashbar/Economic-Modeling-Studio, under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results to pursue and set the standards of verification. Under that direction the results, their proofs, the programs and the first version of the text were obtained with Astra, building on the author's earlier text (Atashbar, 2026a); separate checks, made with Claude Fable 5.2, went through the proofs in separate readings, one for each part of the text, reran from a copy every check of the script verify.sh (the optional search programs were not run), recomputed the lower end of the certified interval for two bidders and two goods with a separately written program, and compared the cited results with their sources, and led to corrections: the abstract now states the setting and the class of auctions among which the rule is optimal; the claim on separate reserves is restricted to two or more goods, in the abstract and in Section 9; the common exclusion region is stated for almost every rival report; the gap on the three-value grid is described as the result of an exact computation; the hypothesis of the lower comparison of Section 4 (nonnegative utilities and prices) is stated; the limit allocation of Theorem 1 is named as the revenue-maximizing allocation of least $L^2$ norm, its parameters are assigned to the iteration and to the transfer, and its recovery step is said to use the allocation averages as well; the reason why walk utilities vanish at the least grid point is given; the source of the lower bound zero in the proof of Theorem 1 is named; two clashes of notation in Sections 2 and 5 and three in Appendix B are removed; the zero set and the maximality statement after Proposition 1 are made exact; the binomial identity after Theorem 3 now defines $R_n$ and starts its upper bound from an exact optimum; the reserve of a sure bundle is stated as a lower bound; Theorem 3 is stated for every optimal auction; the quantitative bound in the proof of Theorem 4 is derived from the penalized comparison, not from duality; the one-buyer, two-good menu and its calibration are credited to their sources; the sentence on known single-buyer optima is restated; the bidders of the composite lower bound of Section 9 are named; the earlier variations combined in Appendix A are named one by one; one sentence on the pair in Appendix A is restated and one missing step in its revenue computation is added; the comparison with the dual of Atashbar (2026a) and the report of its lottery result for symmetric optimizers are corrected; and in the references one link is pinned to a release, three titles are completed, bibliographic data are added and the sentences on Okada and Mikami (2026) and Thelen (2026) are corrected. The threshold program of Appendix B was rerun from a copy that reads its input array already decompressed; its two outputs agree with the stored ones digit for digit. The author has read the statements of the results and followed the overall structure of the proofs, but has not checked every argument line by line. The line-by-line verification was delegated to a second AI system, Claude Fable 5.2, which checked the arguments in separate readings and corrected them where needed. The author is responsible for the content and for any errors. The results have not yet been peer reviewed.</p><p>Not yet peer reviewed.</p><p>The programs, the certificates and their saved outputs are in the repository https://github.com/tatashbar/general-theory-optimal-multi-item-auctions (folders code, certificates and audit; run by verify.sh).</p><p>The views expressed in this paper are those of the author and do not necessarily represent the views of the IMF, its Executive Board, or IMF management.</p><p>Licence: text and certificates CC BY 4.0, programs MIT.</p>",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "optimal auctions",
+    "multi-item auctions",
+    "dominant-strategy incentive compatibility",
+    "virtual values",
+    "revenue maximization",
+    "lotteries",
+    "duality",
+    "mechanism design"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25440374",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24637319",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.3982/ECTA14698",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24656646",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.1207.5518",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.1404.2329",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2601.01607",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2606.10112",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2203.06837",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2610.11051",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2611.38727",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2612.20462",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://hexagonmath.org/2612.04693v4",
+      "relation": "cites",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://hexagonmath.org/2611.01360v1",
+      "relation": "cites",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/joe-butler-23/auction-bic-dsic-certificates/tree/5472caf9d3d82526accc6ba0e33ede9ce9c72d38",
+      "relation": "cites",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/Baymax-ray/two-bidder-two-item-dsic-certificates/tree/fb8a1222446c0543bd9f875b142ccbc32c3c1833",
+      "relation": "cites",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/tatashbar/general-theory-optimal-multi-item-auctions",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    }
+  ],
+  "version": "1.0",
+  "language": "eng"
+}

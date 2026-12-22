@@ -1,0 +1,53 @@
+A Revenue-Optimal DSIC Auction for Two Bidders and Two Items with Independent Uniform Values:
+An Exact Limit Construction and Certified Revenue Bounds
+
+Copyright (c) 2026 Tohid Atashbar
+
+This licence covers the author's own material. Third-party material in code/fang/fangrepo/,
+code/fang/components.json, the Fang program outputs code/fang/*.log, and the files of Joe Butler in
+code/butler/ keeps its own licence; see THIRD_PARTY.md, code/fang/NOTICE.md and code/butler/NOTICE.md.
+
+1. PAPER AND TEXT
+
+The paper (paper/), the certificates and saved outputs of the author's programs, and the documentation in
+this repository are licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+
+You may share and adapt the material for any purpose, provided that you give
+appropriate credit, provide a link to the licence, and indicate if changes were
+made.
+
+Full text of the licence: https://creativecommons.org/licenses/by/4.0/legalcode
+Summary: https://creativecommons.org/licenses/by/4.0/
+
+2. CODE
+
+The author's programs (files ending in .py, .cpp or .sh) are licensed under the MIT
+License:
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+3. THIRD-PARTY MATERIAL
+
+- code/fang/fangrepo/: copy of the repository of Jiarui Fang (commit fb8a122), Copyright (c) 2026 Jiarui Fang;
+  text, data and certificates CC BY 4.0 (code/fang/fangrepo/LICENSE), Python files MIT
+  (code/fang/fangrepo/LICENSE-SOFTWARE).
+- code/butler/: certificate, checker and Lean project of Joe Butler (release v5.0.0, commit 5472caf),
+  Copyright (c) 2026 Joe Butler, MIT License (code/butler/LICENSE-Butler).
+- code/butler/atashbar/: files of the author's earlier repository, under its own LICENSE and NOTICE.md
+  (CC BY 4.0 and MIT; one file of Jiarui Fang under CC BY 4.0, named in that NOTICE.md).

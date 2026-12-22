@@ -1,0 +1,11 @@
+Exclusion area and strip constants passed
+Four limiting payment formulas passed
+Discounted revenue derivatives and boundary premium variation passed
+First singleton tilt and exact recovery by the full first allocation passed
+Premium comparison derivative passed
+Two divergences in the triangle passed
+81 100 602844038307003840 0.0011077709118400413
+100 900 674760820632840000 0.0012399233666564263
+Single ordered cell sum 957022888716131969041
+Total saving at least 1914045777432263938082 / 1679616000000000000000000
+Corner exclusion passed

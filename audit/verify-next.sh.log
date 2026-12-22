@@ -1,0 +1,8 @@
+Asymmetric projection polynomial identities and endpoints verified.
+upper bound -14122458931/45562500000000 -0.0003099579463593964
+Barrier margin at 39/50 77/270000
+Ramp margin at 17/20 37601/42444000
+Second ramp margin at 7/8 128443/21945600
+Corner and conditional switch checks passed
+Independent interpolation maximum -14122458931/45562500000000
+Flat-price test passed

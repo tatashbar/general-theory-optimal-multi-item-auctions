@@ -1,0 +1,4 @@
+Exact lifting and deviations 1 1 PASS
+Exact lifting and deviations 1 2 PASS
+Exact lifting and deviations 2 2 PASS
+Exact lifting and deviations 1 3 PASS

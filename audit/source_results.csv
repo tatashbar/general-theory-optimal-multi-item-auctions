@@ -1,0 +1,288 @@
+number,kind,line,heading in source,label,references in statement and following block
+1,theorem,55,Exact limit representation,thm:main,ann:boundary ann:edge ann:gap ann:joint ann:lower ann:model ann:new ann:next ann:orbit ann:pivot ann:research ann:sources ann:status ann:step ann:structure ann:upper cor:central58 cor:finwidth33 cor:noonset cor:two48 cor:unique cor:zeroprofitprices eq:exchange2 eq:pressurepre eq:support lem:lowatom33 lem:wide prop:asymendpoint prop:asymminimum prop:cliff prop:contact prop:cornerbound58r prop:diagonal-projection prop:fixedfailure42 prop:lotterytest prop:lowerjump prop:mixjump prop:premium prop:premium-contact prop:puretail prop:slack prop:symfloor prop:unique sec:asymcontact sec:asymendpoint sec:audit sec:boththreshold sec:boundary sec:class sec:commonpotential sec:conditional sec:detproof sec:detvariation sec:diagnostic sec:fang-independent sec:field sec:forced sec:grid sec:how sec:intro sec:lit sec:lotgain sec:lower sec:lowmenus sec:measuredual sec:model sec:modelshort sec:obstruction sec:onset sec:patch sec:phaseaudit sec:profile sec:reciprocal sec:related sec:relax sec:rule sec:swap-onset sec:third-audit sec:triangle58 thm:allfour thm:asymnarrow thm:asymproj thm:axisunique48 thm:barrier thm:boundary thm:central29 thm:class thm:common42 thm:crossedge52 thm:cuts42 thm:detcomp thm:exactedge58 thm:frontier58 thm:gap29 thm:global58 thm:globalstep thm:gone29 thm:half29 thm:help thm:independent52 thm:lowfull58 thm:lowhigh42 thm:main thm:measuredual thm:min29 thm:nopot thm:nosum29 thm:one48 thm:orbit48 thm:projection52 thm:quantile52 thm:rate33 thm:reply37 thm:restore58 thm:symmetricdominance thm:threshold29 thm:triples thm:unconditional33 thm:upgradeunique52
+2,lemma,802,Capacity after the transfer,lem:capacitytrans,eq:grid eq:sand lem:capacitytrans thm:main
+3,lemma,895,Nested projections,lem:projection,eq:dyadic eq:grid lem:projection sec:model thm:main
+4,corollary,1004,Minimal norm,cor:unique,eq:field lem:capacitytrans sec:audit sec:fang-independent sec:grid sec:lower sec:patch thm:main
+5,theorem,1795,Deterministic attainment and a uniform need for lotteries,thm:detcomp,eq:feeextra eq:lowmenu thm:detcomp
+6,proposition,2157,Contact sets of price cuts,prop:contact,eq:pricequantile sec:detproof
+7,proposition,2241,Envelope of planes touching the boundary or tight capacity,prop:slack,eq:lowmenu
+8,theorem,2304,Competition must sometimes help a buyer,thm:help,eq:activebound eq:lowmenu sec:field sec:lower sec:threshold
+9,theorem,2433,No common potential,thm:nopot,eq:activebound eq:dyadic eq:jointpot eq:lowmenu eq:potaxes eq:pricequantile eq:support sec:lowmenus sec:model sec:rule thm:measuredual thm:nopot
+10,theorem,2807,Capacity prices,thm:measuredual,eq:cheapest thm:measuredual
+11,corollary,3021,Prices that cover the full revenue,cor:zeroprofitprices,cor:zeroprofitprices eq:cheapest eq:fullcover sec:lower sec:profile thm:measuredual
+12,theorem,3439,Conditional classification,thm:class,eq:weighted
+13,proposition,3716,A test for a bundle premium,prop:premium,cor:noonset prop:floorstep prop:mixjump prop:unique sec:barrier sec:floorstep sec:forced sec:globalstep sec:lotterytest sec:lower sec:onset sec:purestrip sec:transfer sec:triples thm:class
+14,proposition,3857,A lottery test,prop:lotterytest,eq:dyadic sec:lotterytest sec:lower sec:premium sec:rule
+15,theorem,4124,A common monotone bundle floor,thm:barrier,eq:bundlefloor eq:commonfloor eq:lowbarrier eq:pricelower eq:priceupper sec:barrier sec:lotterytest
+16,theorem,4264,A global upgrade floor,thm:globalstep,eq:bundlefloor eq:cutpremium eq:dinverse eq:priceupper sec:barrier sec:forced sec:lotterytest sec:mixjump
+17,proposition,4476,Floor and safe price cannot both be low,prop:floorstep,eq:bundlefloor eq:lowbarrier eq:pricelower eq:safeplateau sec:barrier sec:lotterytest sec:purestrip sec:rule
+18,proposition,4609,Where monopoly pricing stops,prop:mixjump,sec:purestrip
+19,corollary,4705,Strict separation above the lowest price,cor:noonset,cor:noonset eq:bundlefloor eq:commonfloor eq:lowbarrier eq:onsetlimit eq:onsetstrict eq:onsetstrip eq:pricelower eq:priceupper eq:safeplateau prop:floorstep prop:mixjump sec:barrier sec:floorstep sec:forced sec:purestrip thm:class
+20,proposition,5002,Uniqueness with one item contested,prop:unique,eq:dinverse eq:lowbarrier eq:onsetstrict eq:onsetstrip eq:pressuresource eq:pricelower prop:unique thm:globalstep
+21,theorem,5221,Price triples at the infimum,thm:triples,ann:joint ann:research ann:step cor:noonset cor:unique eq:commonfloor eq:onsetlimit eq:onsetstrict eq:pricelower eq:safeplateau lem:wide prop:premium-contact prop:unique sec:audit sec:barrier sec:boundary sec:conditional sec:detproof sec:detvariation sec:fang-independent sec:forced sec:lotgain sec:lower sec:measuredual sec:mixjump sec:onset sec:purestrip sec:reciprocal sec:third-audit sec:transfer thm:boundary thm:detcomp thm:gap29 thm:globalstep thm:gone29 thm:measuredual thm:triples
+22,theorem,5493,The lowest price under price dominance,thm:boundary,prop:lowerjump prop:premium-contact prop:puretail prop:separatetail sec:separatetail sec:wider thm:triples
+23,proposition,5564,Separate prices above the reserve in the first case,prop:lowerjump,cor:noonset eq:onsetstrict eq:pressurepre eq:pressuresource eq:safeplateau prop:lowerjump prop:mixjump prop:unique sec:class sec:purestrip sec:rule thm:triples
+24,proposition,5793,A terminal interval of separate menus,prop:separatetail,eq:onsetstrict prop:unique sec:pressurejump thm:triples
+25,proposition,5874,No early switch to separate menus,prop:puretail,eq:bundlefloor eq:priceupper sec:field sec:profile thm:triples
+26,lemma,5951,A wider interval of reverse prices,lem:wide,
+27,proposition,5995,Reverse prices after the switch,prop:cliff,eq:cutpremium eq:safeplateau lem:wide prop:cliff prop:floorstep prop:separatetail prop:unique sec:barrier sec:lotterytest sec:pressurejump sec:purestrip sec:separatetail thm:barrier thm:triples
+28,proposition,6336,What a bundle premium must protect,prop:premium-contact,prop:premium-contact sec:barrier sec:purestrip
+29,proposition,6418,A simultaneous change under bidder symmetry,prop:diagonal-projection,
+30,proposition,6499,A price floor under bidder symmetry,prop:symfloor,prop:mixjump sec:onset sec:premium sec:purestrip
+31,proposition,6590,The least active price without dominance,prop:swap-onset,cor:noonset prop:mixjump prop:swap-onset sec:barrier sec:onset sec:purestrip
+32,proposition,6939,An exchange at an asymmetric contact,prop:asymcontact,eq:asymfloor eq:cutpremium eq:exchange1 eq:exchange2 sec:lotterytest
+33,proposition,7110,A lower bound without regular contacts,prop:asymwidth,eq:asymfloor eq:cutpremium
+34,proposition,7212,An extreme sequence at the lowest price,prop:asymminimum,eq:asymfloor sec:asymwidth
+35,proposition,7296,The endpoint of the singleton comparison,prop:asymendpoint,cor:unique eq:asymfloor eq:cutpremium prop:cliff prop:diagonal-projection sec:asymcontact sec:asymendpoint sec:audit sec:barrier sec:boundary sec:cliff sec:detproof sec:fang-independent sec:pressurejump sec:puretail sec:rule sec:swap-onset sec:third-audit sec:wider thm:boundary thm:detcomp
+36,theorem,7478,Price dominance at a symmetric deterministic optimum,thm:symmetricdominance,eq:adequate eq:asymallprice eq:basepay eq:bonuspay eq:fixedwedge eq:lowcost eq:pricerate prop:diagonal-projection prop:premium-contact prop:symfloor sec:asymcontact sec:asymwidth sec:purestrip thm:boundary
+37,proposition,7881,Bounds at an exchange of thresholds,stmt:joint2,eq:cutpremium sec:asymcontact sec:asymwidth thm:boundary
+38,theorem,7988,The switch under price dominance,thm:jointT,sec:wider thm:boundary
+39,proposition,8023,The second price above the pure strip,prop:terminalsecond,eq:jumpmass eq:lowbarrier eq:oppositetilt eq:pressureboost eq:separateorjump eq:terminalintegral eq:terminalquad eq:terminalray eq:tiltjump prop:cliff prop:mixjump sec:allplateau sec:barrier sec:cliff sec:wider thm:triples
+40,proposition,8542,Reciprocal price bounds,prop:recipcaps,eq:cutpremium eq:entirebarrier eq:fullswitch eq:inverse-tail eq:onsetstrict eq:onsetstrip prop:terminalsecond sec:barrier sec:inverse-terminal sec:purestrip sec:separatetail sec:terminalsecond thm:boundary thm:globalstep thm:triples
+41,theorem,8753,The terminal second price near $L$,thm:exactcurve,eq:bettercap eq:cutpremium eq:highfoc eq:priceupper eq:reservecollar prop:recipcaps prop:terminalsecond sec:highfoc sec:inverse-terminal sec:separatetail sec:wider thm:boundary thm:exactcurve thm:jointT thm:triples
+42,theorem,9012,A common switch in all four orientations,thm:allfour,eq:atomidentity eq:entirebarrier eq:fullswitch eq:matching eq:twomoves prop:mixjump prop:terminalsecond sec:allplateau sec:puretail sec:separatetail sec:wider thm:allfour thm:boundary thm:exactcurve thm:jointT thm:triples
+43,proposition,9653,Revenue changes with fixed boundary utilities,stmt:joint8,eq:adequate eq:entirebarrier eq:fullswitch eq:jumpmass eq:large-v eq:matching eq:reservecollar eq:small-v eq:strictmatch eq:tiltjump eq:twomoves sec:asymbands sec:commonterminal sec:detproof sec:entirebarrier sec:how sec:joint sec:jointall sec:jointaudit sec:lit sec:measuredual sec:minterminal sec:newdiagonal sec:next24 sec:rule sec:separate24 sec:strictmatch sec:terminalsecond sec:third-audit thm:allfour thm:exactcurve thm:gone29 thm:jointT thm:symmetricdominance
+44,theorem,10312,A lottery extended to separate menus,thm:extend24,prop:recipcaps sec:minterminal thm:allfour thm:exactcurve
+45,proposition,10477,An upper bound from opposite singleton prices,prop:cornercap,eq:cutpremium eq:entirebarrier eq:fullswitch eq:sourcecap eq:sourcewidth prop:cornercap sec:entirebarrier
+46,corollary,10608,A plateau of the inverse price,cor:sourceplateau,cor:sourceplateau eq:asymallprice eq:cornerpin eq:entirebarrier eq:fullswitch eq:shapeupper eq:sourcewidth eq:sumcorner prop:cornercap prop:recipcaps sec:entirebarrier sec:lotterytest sec:minterminal
+47,proposition,10908,Pressure after both cuts,prop:cornerflat,eq:cornerpin eq:shapeupper sec:corneragree sec:cornershape
+48,corollary,11025,An interval at the upper limit,cor:corneratom,cor:corneratom eq:cornerpin eq:jump24 eq:reservecollar eq:shapeupper eq:sumcorner prop:cornerflat thm:allfour
+49,proposition,11213,A one-sided continuation of the onset curve,prop:extendlocal,eq:fullswitch eq:priceupper prop:extendlocal sec:allplateau sec:exactcurve sec:inverse-terminal sec:twomoves thm:allfour
+50,proposition,11524,A comparison across the switch,prop:atomramp,eq:atomramp eq:cutpremium thm:allfour
+51,proposition,11694,A residual bound on the switch,prop:atomresidual,eq:cutpremium eq:fullswitch eq:priceupper eq:residbase eq:residgeom eq:residtail eq:residualbound eq:twomoves prop:atomresidual prop:recipcaps sec:allplateau sec:atomresidual sec:entirebarrier sec:exactcurve sec:twomoves
+52,theorem,11952,A simultaneous replacement above the switch,thm:extendatom,eq:cutpremium eq:residtail eq:residualbound sec:atomresidual thm:allfour
+53,lemma,12141,A joint projection for asymmetric bidders,lem:crossproj,eq:asymproj
+54,theorem,12168,A projection onto dominant prices,thm:asymproj,eq:asymproj lem:crossproj sec:premium thm:asymproj
+55,theorem,12346,Price dominance from three comparisons,thm:asymnarrow,eq:asymcompact eq:asymhigh eq:asymrate sec:asymcontact sec:detproof sec:newdiagonal sec:purestrip thm:asymproj
+56,proposition,12576,One-sided contacts,prop:one-sided,eq:asymallprice eq:strict-witness sec:asymbands sec:asymcontact sec:asymwidth sec:lotterytest sec:rule
+57,corollary,12831,A tilt at a one-sided contact,cor:one-sided-tilt,eq:asymallprice prop:one-sided
+58,theorem,12911,A lottery across a price plateau,thm:one-sided-drop,cor:one-sided-tilt eq:asymallprice prop:one-sided
+59,corollary,12986,A positive reverse width,cor:no-zero-reverse,cor:corneratom eq:jump24 prop:atomramp prop:atomresidual prop:cornercap prop:one-sided sec:asym24 sec:asymcontact sec:asymproj sec:asymwidth sec:atomresidual sec:detproof sec:extendatom sec:extension24 sec:how sec:lotterytest sec:minterminal sec:next24 sec:rule thm:allfour thm:asymnarrow thm:detcomp thm:gap29 thm:gone29 thm:one-sided-drop
+60,proposition,13225,Smoothing the other rival coordinate,prop:nocross29,eq:K29 prop:mixjump prop:swap-onset sec:minterminal sec:onset thm:allfour
+61,lemma,13366,Separation of the terminal price,lem:presplit29,prop:nocross29 sec:commonterminal sec:nocross29
+62,theorem,13384,Thresholds above the diagonal,thm:diagonal29,eq:entirebarrier eq:pressuresource lem:presplit29
+63,proposition,13459,A stronger barrier after an early rise,prop:ramp29,eq:entirebarrier eq:fullswitch sec:extension24 sec:minterminal thm:allfour thm:diagonal29 thm:extend24
+64,theorem,13603,Transferring first sales at the bundle boundary,thm:wedgetransfer,eq:entirebarrier eq:fullswitch eq:releasedwedge eq:wedgeB eq:wedgeatom eq:wedgepre prop:mixjump thm:wedgetransfer
+65,theorem,13947,No price-dominant deterministic auction attains the optimum,thm:gone29,prop:ramp29 sec:wider thm:allfour thm:diagonal29 thm:main thm:wedgetransfer
+66,corollary,13973,Asymmetry of a deterministic unrestricted optimizer,cor:gone29,sec:detproof thm:asymnarrow thm:asymproj thm:gone29 thm:symmetricdominance
+67,theorem,14008,A revenue gap for symmetric or price-dominant deterministic auctions,thm:gap29,cor:gone29 sec:detproof thm:asymproj thm:detcomp
+68,theorem,14086,Bundle and upgrade floors under high comparisons,thm:nosum29,eq:capactual29 eq:caplow29 eq:cutpremium prop:premium-contact sec:contact sec:globalstep sec:lotterytest
+69,theorem,14287,A singleton floor under high comparisons,thm:half29,eq:caplow29 eq:halflocal29 sec:onset sec:swap-onset thm:class thm:nosum29
+70,theorem,14421,A common monopoly threshold,thm:commonlow29,prop:mixjump prop:premium-contact sec:purestrip sec:swap-onset thm:commonlow29 thm:half29 thm:nosum29
+71,proposition,14540,Interior buyers below the threshold,prop:edge29,prop:premium-contact sec:forced thm:half29
+72,theorem,14629,Prices near the lowest bundle price,thm:central29,eq:caplow29 eq:cutpremium prop:edge29 prop:premium-contact sec:pressurejump thm:commonlow29 thm:nosum29
+73,proposition,14810,Second prices at low first values,prop:purelow29,eq:caplow29 sec:pressurejump sec:unique thm:central29 thm:commonlow29
+74,proposition,14864,Second prices at high first values,prop:purehigh29,eq:caplow29 prop:purelow29 sec:lotterytest thm:commonlow29
+75,proposition,14936,Bundle prices at the minimum upgrade,prop:residual29,eq:caplow29 prop:purehigh29 prop:purelow29 sec:asymcontact sec:minterminal sec:one-sided-contact sec:swap-onset thm:central29 thm:nosum29
+76,theorem,15032,The first monopoly threshold,thm:threshold29,prop:mixjump prop:swap-onset sec:asymcontact sec:forced sec:lowmenus sec:purestrip sec:swap-onset
+77,theorem,15160,Excluding a range of asymmetric contacts under discount,thm:noplateau29,cor:no-zero-reverse eq:K29 eq:asymallprice prop:nocross29 prop:one-sided sec:lotterytest thm:one-sided-drop
+78,proposition,15365,A flat opposing bundle floor,prop:flat29,eq:K29 eq:asymallprice eq:asymfloor prop:nocross29 prop:one-sided thm:class thm:noplateau29
+79,lemma,15476,A reciprocal bound at a positive width,lem:tilt29,cor:no-zero-reverse eq:K29 prop:one-sided sec:asymcontact sec:asymendpoint thm:one-sided-drop
+80,theorem,15526,A bundle floor under discount and bundle dominance,thm:floor29,eq:asymallprice eq:asymfloor eq:cutpremium lem:tilt29 sec:asymwidth sec:globalstep sec:lotterytest
+81,theorem,15680,A singleton floor of one half under discount and bundle dominance,thm:min29,eq:K29 eq:asymallprice lem:tilt29 prop:one-sided prop:swap-onset sec:asymendpoint sec:asymminimum sec:lotterytest thm:floor29 thm:min29 thm:noplateau29 thm:one-sided-drop
+82,proposition,15790,An atom at a plateau,prop:asymatom29,eq:K29 eq:asymallprice lem:tilt29 prop:nocross29 prop:one-sided sec:asymwidth sec:nocross29 sec:noplateau29 thm:min29 thm:noplateau29 thm:one-sided-drop
+83,proposition,15916,The rightmost maximum of the first-price discrepancy,prop:maxgap29,eq:K29 eq:asymallprice eq:wedgepre prop:asymatom29 prop:cornercap prop:flat29 prop:maxgap29 prop:nocross29 prop:ramp29 prop:residual29 sec:asymwidth sec:audit29 sec:high29 sec:how sec:lit sec:lotterytest sec:model sec:new29 sec:noplateau29 sec:sum29 thm:asymproj thm:central29 thm:diagonal29 thm:floor29 thm:gap29 thm:gone29 thm:half29 thm:min29 thm:noplateau29 thm:nosum29 thm:symmetricdominance thm:threshold29 thm:wedgetransfer
+84,theorem,16259,Reciprocal thresholds,thm:reciprocity33,eq:cutpremium prop:premium-contact
+85,theorem,16322,Prices where the rival's bundle sets the threshold,thm:contacts33,prop:unique sec:contact sec:lotterytest thm:reciprocity33
+86,lemma,16387,A cubic bound on premiums,lem:cubic33,
+87,theorem,16425,The reserve without premiums at $A$,thm:reserve33,sec:onset sec:premium sec:purestrip thm:reciprocity33
+88,proposition,16520,Low premium prices at lower rival values,prop:propagate33,prop:premium-contact sec:onset
+89,corollary,16588,A revenue comparison for low-price menus,cor:propagate33,prop:propagate33 sec:purestrip thm:threshold29
+90,lemma,16653,Low prices and arbitrary premiums,lem:lowatom33,prop:premium-contact prop:symfloor sec:field sec:forced sec:onset sec:premium
+91,theorem,16772,Thresholds below $1/\sqrt3$,thm:lowatom33,lem:lowatom33 prop:mixjump prop:swap-onset sec:purestrip sec:swap-onset thm:threshold29
+92,theorem,16887,A localized tilt below the threshold,thm:localtilt33,prop:swap-onset sec:lowatom33 thm:class thm:lowatom33
+93,theorem,16969,A common first change from monopoly pricing,thm:unconditional33,sec:field sec:lower sec:lowmenus sec:purestrip sec:swap-onset thm:localtilt33 thm:main
+94,theorem,17062,Prices just above the threshold,thm:rate33,lem:lowatom33 prop:mixjump prop:unique sec:pressurejump sec:purestrip sec:swap-onset thm:localtilt33 thm:reciprocity33 thm:unconditional33
+95,proposition,17190,Comparing the four menus after the threshold,prop:compare33,prop:mixjump sec:contact sec:rule thm:lowatom33 thm:nosum29 thm:rate33
+96,lemma,17300,Which premium menus remain,lem:highpremium33,eq:cutpremium prop:premium-contact sec:lotterytest sec:purelow29 thm:commonlow29 thm:nosum29
+97,proposition,17370,A bound on the bundle price at each first price,prop:barrier33,eq:capactual29 eq:caplow29 prop:premium-contact sec:contact sec:lotterytest thm:half29 thm:nosum29
+98,corollary,17514,Second prices on the residual set,cor:barrier33,prop:barrier33 prop:residual29
+99,proposition,17534,The spread between pure schedules,prop:spread33,prop:barrier33
+100,theorem,17628,Two inverse schedules and their compositions,thm:compose33,eq:composeC33 eq:composeP33 lem:highpremium33 prop:barrier33 sec:contact sec:lotterytest thm:commonlow29
+101,corollary,17700,Unequal bundle schedules,cor:asym33,
+102,theorem,17731,Saturation at the pure bundle price,thm:saturation33,eq:caplow29 lem:highpremium33 prop:barrier33 prop:premium-contact thm:compose33 thm:nosum29
+103,proposition,17867,Residual reports at a simultaneous switch,prop:residual33,eq:capactual29 eq:caplow29 eq:composeC33 eq:composeP33 prop:barrier33 sec:sum33 sec:wedgetransfer thm:contacts33 thm:reciprocity33
+104,theorem,17925,A jump on the opposite side of a switch,thm:switch33,eq:composeC33 eq:releasedwedge lem:highpremium33 prop:barrier33 prop:residual33 sec:wedgetransfer
+105,corollary,18138,Residual reports at a switch,cor:switchatom33,lem:highpremium33 prop:residual29 prop:residual33 thm:switch33
+106,proposition,18188,A width bound below clipping,prop:direct33,prop:barrier33 sec:floor29 thm:reserve33 thm:switch33
+107,theorem,18288,A nonlinear bundle floor,thm:quadratic33,eq:asymallprice eq:cutpremium sec:floor29 thm:floor29 thm:min29
+108,proposition,18407,Short upgrades and plateaus,prop:jump33,eq:asymallprice sec:contact sec:lotterytest sec:nocross29 thm:floor29 thm:quadratic33
+109,proposition,18477,The bundle price below a moving threshold,prop:moving33,eq:asymfloor sec:contact sec:lotterytest sec:maxgap29 thm:floor29 thm:min29 thm:reserve33
+110,theorem,18549,Paired price floors,thm:balance33,cor:gone29 thm:balance33 thm:floor29
+111,proposition,18647,A simultaneous lottery change at a maximum,prop:taper33,eq:asymallprice thm:floor29 thm:one-sided-drop
+112,theorem,18760,A bound of $7/50$ on price gaps under discount and bundle dominance,thm:variable33,eq:K29 eq:localcost33 prop:taper33 sec:lotterytest sec:nocross29 sec:purestrip thm:balance33 thm:floor29 thm:quadratic33
+113,corollary,18919,A bound of $2/15$ on price gaps under discount and bundle dominance,cor:finwidth33,prop:one-sided thm:quadratic33 thm:variable33
+114,proposition,18956,Jumps on both sides of a strict width,prop:stairs33,prop:asymatom29 thm:min29 thm:noplateau29
+115,proposition,19015,The height at a plateau,prop:poststairs33,prop:asymatom29 prop:nocross29 sec:lotterytest
+116,corollary,19055,Plateaus and the largest discrepancy,cor:plateauMaximum33,cor:plateauMaximum33 eq:K29 eq:asymallprice eq:strict-witness prop:asymatom29 prop:nocross29 prop:one-sided prop:poststairs33 prop:stairs33 sec:asymcontact sec:maxgap29 thm:noplateau29 thm:one-sided-drop
+117,proposition,19232,A discrepancy carried to the other good,prop:exposure33,eq:K29 eq:asymfloor eq:barrier33high prop:exposure33 prop:maxgap29 prop:nocross29 sec:lotterytest thm:min29 thm:noplateau29
+118,proposition,19337,An exchange that moves the reverse bundle price,prop:reversebundle33,eq:K29 eq:barrier33high thm:floor29
+119,proposition,19416,A cap at contacts under discount and bundle dominance,prop:cap33high,eq:K29 prop:exposure33 prop:reversebundle33 thm:one-sided-drop
+120,theorem,19520,Excluding a decrease of the discrepancy at low height,thm:descending33,cor:finwidth33 eq:K29 eq:asymallprice eq:barrier33high eq:descending33 eq:local33 eq:revs33 prop:compare33 prop:exposure33 prop:maxgap29 prop:nocross29 prop:reversebundle33 prop:unique sec:audit33 sec:decline37 sec:extension37 sec:highonly33 sec:how sec:lit sec:pressurejump sec:purestrip sec:reciprocity33 sec:rule sec:strict29 sec:terminalsecond thm:asymnarrow thm:balance33 thm:compose33 thm:detcomp thm:quadratic33 thm:rate33 thm:saturation33 thm:switch33 thm:unconditional33 thm:variable33
+121,proposition,19844,A pressure test at the first upgrade,prop:seplift37,eq:pressure37 sec:asymcontact
+122,proposition,19927,A one-half floor on the more expensive side,prop:positive37,cor:plateauMaximum33 eq:asymfloor prop:moving33 prop:one-sided sec:asymendpoint thm:min29 thm:noplateau29 thm:reserve33
+123,proposition,19958,A plateau with a low left floor,prop:thin37,eq:asymfloor prop:moving33 prop:positive37 sec:lotterytest
+124,theorem,20027,The extent of a plateau with a low left floor,thm:plateauWidth37,eq:asymallprice eq:local33 prop:mixjump prop:positive37 prop:thin37 sec:descending33
+125,proposition,20116,A tilt at a moving contact,prop:moving37,eq:K29 eq:asymallprice eq:barrier33high eq:descending33 eq:moving37 eq:revs33 prop:cap33high prop:exposure33 prop:nocross29 prop:reversebundle33 sec:descending33 thm:descending33
+126,corollary,20287,A height bound at a moving contact,cor:moving37,eq:descending33 prop:cap33high prop:moving37 sec:seplift37
+127,proposition,20324,Separate prices near a moving contact,prop:movingwidth37,prop:cap33high prop:exposure33 prop:moving37 prop:reversebundle33
+128,theorem,20398,A positive length of maxima,thm:many37,prop:cap33high prop:exposure33 thm:balance33
+129,theorem,20468,Excluding large sets of simultaneous maxima,thm:bans37,eq:local33 prop:exposure33 sec:bonus37 sec:field sec:lower thm:many37
+130,lemma,20549,Limits along varying price gaps,lem:limit37,cor:finwidth33 eq:local33 prop:exposure33 thm:balance33 thm:bans37 thm:descending33 thm:many37
+131,lemma,20587,A height margin at a contact,lem:margin37,eq:barrier33high eq:descending33 eq:local33 prop:moving37 thm:descending33 thm:floor29
+132,theorem,20630,Separate limits near a contact,thm:twosep37,cor:moving37 eq:K29 eq:barrier33high eq:descending33 eq:local33 lem:limit37 lem:margin37 prop:moving37 prop:reversebundle33 sec:limits37 thm:descending33 thm:twosep37
+133,theorem,20680,Plateaus and singular schedules,thm:layers37,cor:finwidth33 eq:descending33 eq:local33 sec:purestrip thm:floor29 thm:reserve33 thm:twosep37
+134,theorem,20749,A switch back to a discount,thm:phase37,cor:finwidth33 eq:K29 prop:moving33 prop:unique sec:lotterytest thm:balance33 thm:min29 thm:unconditional33
+135,corollary,20837,Plateaus or separate prices after a contact,cor:blocks37,cor:blocks37 thm:layers37 thm:phase37 thm:twosep37
+136,proposition,20880,Prices near the upper end,prop:terminal37,eq:K29 eq:asymallprice prop:moving33 prop:nocross29 prop:seplift37 sec:lotterytest
+137,theorem,20970,Three contacts at a premium,thm:three37,lem:cubic33 sec:purestrip
+138,proposition,21039,Four orientations at a discounted menu,prop:relabeled37,lem:cubic33 prop:compare33 sec:purestrip thm:reciprocity33 thm:three37
+139,proposition,21113,A pressure test for small premiums,prop:premiumlift37,thm:three37
+140,theorem,21198,Gaps in first-item pressure,thm:gap37,
+141,corollary,21283,Pressure near one half,stmt:gap21,sec:purestrip
+142,theorem,21317,An equivalent test for premiums,thm:relative37,eq:cutpremium eq:relative37 prop:premium-contact thm:reciprocity33
+143,corollary,21402,Discounts from a relative condition,cor:centralproj37,eq:relative37 sec:asymproj sec:minus33 sec:rule thm:asymnarrow thm:nosum29
+144,proposition,21456,A reverse price cut and a translation,prop:translate37,
+145,corollary,21511,A switch when second prices are low,cor:tail37,prop:purehigh29 prop:residual29 prop:translate37 sec:separatetail
+146,proposition,21530,Pure revenue before the switch,prop:pre37,cor:tail37 prop:purehigh29 prop:translate37 thm:saturation33
+147,theorem,21588,The other bidder at saturation,thm:paired37,lem:highpremium33 prop:barrier33 sec:rule thm:saturation33
+148,proposition,21709,Slopes that need pressure,stmt:gap28,sec:rule
+149,corollary,21760,A common choice for conditional maximizers,stmt:gap29,
+150,theorem,21805,Simultaneous pressure for all members of a family,thm:simpressure,sec:lowmenus sec:purestrip
+151,theorem,21891,Ties between deterministic optimal replies,thm:reply37,prop:premium-contact prop:unique sec:premium sec:purestrip thm:reply37
+152,corollary,22055,Deterministic unrestricted optimizers with one common allocation,cor:oneplayer37,
+153,proposition,22087,Smooth fractional patches,stmt:gap33,cor:finwidth33 sec:audit37 sec:extension37 sec:how sec:lit sec:shared37 thm:bans37 thm:detcomp thm:gap29 thm:layers37 thm:many37 thm:paired37 thm:phase37 thm:reply37
+154,theorem,22265,Bundle prices on two low strips under discount and bundle dominance,thm:common42,eq:K29 eq:asymallprice eq:later42 prop:maxgap29 prop:moving33 prop:nocross29 prop:positive37 prop:seplift37 sec:wider thm:balance33 thm:floor29 thm:phase37 thm:reserve33 thm:unconditional33 thm:variable33
+155,theorem,22516,A common rank for conditional lotteries,thm:rank42,sec:detproof
+156,corollary,22588,A median of three auctions,cor:median42,thm:common42
+157,corollary,22611,A revenue gap with conditional mixtures,cor:rob42,sec:detproof thm:common42 thm:rank42
+158,lemma,22682,Means of canonical menus,lem:identity42,thm:rank42
+159,theorem,22718,A restriction on nearly optimal utilities,thm:identity42,cor:rob42 lem:identity42 sec:detproof
+160,theorem,22760,A division on a set of report pairs,thm:split42,eq:pair42 lem:identity42 thm:identity42 thm:rank42
+161,corollary,22831,Opposite discrepancies with a common bundle price,cor:crossedsplit42,eq:pair42 thm:rank42 thm:reciprocity33
+162,theorem,22883,Conditional lotteries with a varying bundle price,thm:free42,
+163,lemma,22947,Removing conditional ties,lem:notie42,cor:oneplayer37 sec:premium thm:reciprocity33
+164,theorem,22980,Order on the low strip,thm:ord42,lem:cubic33 lem:notie42 sec:purestrip thm:reciprocity33 thm:reply37
+165,theorem,23102,A singleton floor against high rival values,thm:lowhigh42,lem:cubic33 prop:premiumlift37 sec:field sec:onset sec:purestrip thm:class thm:gap37 thm:three37
+166,proposition,23302,First prices at the ends of the low strip,prop:range42,thm:gap37 thm:lowhigh42 thm:ord42 thm:reply37 thm:three37
+167,proposition,23359,Small second reports at low first prices in two orientations,prop:cross42,thm:lowhigh42
+168,theorem,23397,Common menus on the low strip,thm:commononset42,eq:bracket42 eq:conflict42 prop:cross42 sec:purestrip thm:lowhigh42 thm:unconditional33
+169,theorem,23564,Bundle prices at fixed singleton prices,thm:cuts42,eq:conflict42 eq:cut42 sec:free42
+170,proposition,23631,Bundle dominance can lower revenue at fixed singleton prices,prop:fixedfailure42,eq:descending33 eq:local33 prop:exposure33 thm:cuts42
+171,theorem,23705,A change above the second price,thm:cut42,cor:finwidth33 eq:K29 eq:asymallprice eq:descending33 eq:low42 prop:cap33high prop:moving37 prop:nocross29 prop:seplift37 prop:unique thm:balance33 thm:descending33 thm:phase37
+172,corollary,23839,Heights near a descending contact,cor:cut42,lem:limit37 thm:cut42 thm:twosep37
+173,theorem,23855,Menus above the high second price,thm:cut42high,cor:finwidth33 eq:K29 eq:descending33 eq:local33 thm:cut42 thm:descending33
+174,proposition,23970,Separate pure menus after a one-sided maximum,prop:right42,eq:K29 eq:moving37 eq:revs33 prop:maxgap29 prop:moving37 prop:nocross29 thm:phase37
+175,theorem,24037,A height bound after a one-sided maximum,thm:right42,eq:K29 eq:low42 prop:cap33high prop:right42 sec:stairs33 thm:cut42 thm:cut42high thm:min29 thm:phase37 thm:unconditional33
+176,proposition,24113,The lower end of the reverse width,prop:equal42,cor:plateauMaximum33 eq:asymallprice eq:strict-witness prop:moving37 prop:positive37 sec:nocross29 sec:stairs33 thm:balance33 thm:floor29 thm:unconditional33
+177,proposition,24185,The lower strip above a high first price,prop:flatstrip42,eq:K29 eq:asymallprice prop:equal42 prop:nocross29 prop:positive37 sec:lotterytest sec:phase37 sec:seplift37 thm:phase37
+178,proposition,24269,A first-price jump beside a constant interval,prop:triangle42,cor:finwidth33 eq:K29 prop:flatstrip42 sec:flatstrip42 thm:cut42
+179,corollary,24366,Double plateaus with reverse separation,cor:trianglehigh42,prop:triangle42 sec:right42 thm:cut42high
+180,corollary,24407,The two cases at a double plateau,cor:missingflat42,cor:trianglehigh42 lem:wide prop:equal42 sec:flatstrip42 sec:triangle42 sec:wider thm:phase37
+181,proposition,24452,What blocks a cut on a strict step,prop:obstruction42,cor:missingflat42 prop:flatstrip42 sec:phase37 thm:phase37 thm:reserve33
+182,corollary,24538,Upgrades on a strict step,cor:obstruction42,prop:flatstrip42 prop:terminal37 sec:purestrip
+183,theorem,24566,Sharing the second good at a terminal barrier,thm:coupled42,eq:topcap42 prop:cap33high prop:jump33 prop:terminal37 sec:compose33 thm:nosum29
+184,proposition,24770,The reverse bundle price above the pure strip,prop:crossprice42,eq:composeP33 lem:highpremium33 prop:barrier33 sec:lotterytest
+185,corollary,24805,Points of increase of a schedule,cor:diagonal42,prop:crossprice42 sec:compose33 thm:commonlow29 thm:compose33 thm:nosum29
+186,lemma,24845,Reverse upgrades at a point of increase,lem:extended42,eq:composeP33 lem:highpremium33 prop:barrier33 sec:lotterytest
+187,theorem,24878,A price change on a growing schedule,thm:down42,eq:caplow29 lem:extended42 prop:barrier33 sec:rule sec:separatetail
+188,corollary,25007,A monotone second-price bound,cor:future42,cor:future42 lem:extended42 thm:down42
+189,theorem,25070,A varying second price on a growing schedule,thm:slope42,cor:future42 thm:slope42
+190,theorem,25173,The opposite inequality at the minimum upgrade,thm:up42,eq:composeP33 lem:highpremium33 thm:nosum29 thm:saturation33 thm:slope42
+191,theorem,25259,Contact in one order and the other,thm:axis42,prop:purehigh29 thm:paired37 thm:saturation33
+192,theorem,25326,No-first-item options of a paired menu,thm:tilt42,thm:paired37 thm:saturation33 thm:up42
+193,corollary,25409,The tilt in every orientation,cor:tilt42,thm:slope42 thm:tilt42
+194,theorem,25440,Second values at the first contact,thm:vertical42,sec:separatetail thm:slope42
+195,corollary,25511,Bundle and second price at a contact,cor:vertical42,cor:crossedsplit42 cor:future42 cor:missingflat42 eq:composeC33 eq:later42 prop:fixedfailure42 sec:audit42 sec:highsingle42 sec:how sec:lower sec:same42 thm:axisunique48 thm:common42 thm:commononset42 thm:compose33 thm:continuous48 thm:detcomp thm:lowhigh42 thm:main thm:one48 thm:orbit48 thm:split42 thm:vertical42
+196,theorem,25698,Item prices and own allocations,thm:noties48,eq:fullcover eq:osc48
+197,theorem,25847,A two-sided dilation,thm:dilate48,sec:purestrip
+198,corollary,25950,Deterministic maximizers at the axes,cor:dilate48,thm:dilate48
+199,theorem,26023,Stationarity and boundary constraints,thm:axisgeneral48,cor:zeroprofitprices sec:detproof thm:axisgeneral48 thm:dilate48
+200,theorem,26121,An identity for each good,thm:single48,thm:axisgeneral48 thm:noties48
+201,corollary,26161,Mean utilities from axis utilities,cor:volume48,
+202,theorem,26185,Singleton prices identify a deterministic unrestricted optimizer,thm:axisunique48,cor:volume48 thm:gap29
+203,lemma,26215,One good and the marginal allocations,lem:one48,thm:noties48 thm:single48
+204,theorem,26252,One good determines the other,thm:one48,lem:one48 sec:rule
+205,corollary,26313,Symmetry in one good,cor:one48,thm:gap29
+206,lemma,26343,High singleton prices on the separate region,lem:high48,eq:cutpremium
+207,theorem,26447,The interaction terms of a deterministic unrestricted optimizer,thm:orbit48,lem:high48 thm:dilate48 thm:gap29
+208,corollary,26519,Equal interactions and lotteries,cor:orbit48,cor:one48 cor:orbit48 sec:free42 thm:axisunique48 thm:dilate48 thm:gap29 thm:one48 thm:orbit48
+209,lemma,26689,Revenue with a common bundle field,lem:rankshift48,thm:dilate48
+210,theorem,26754,Singleton prices from a common bundle field,thm:rankshift48,lem:rankshift48 thm:rank42
+211,theorem,26829,The one-fixed-price class without bundle dominance,thm:quantile48,thm:free42
+212,theorem,26857,Two optimizers with the same second-price field,thm:quantileunique48,cor:zeroprofitprices lem:rankshift48 thm:axisunique48 thm:gap29 thm:quantile48 thm:rankshift48
+213,theorem,26937,A dual with a matrix of measures,thm:stress48,cor:zeroprofitprices eq:fullcover eq:weak48 sec:measuredual
+214,proposition,27041,Projections of the dual matrix,prop:projection48,eq:cheapest eq:fullcover eq:weak48 sec:faces thm:noties48
+215,theorem,27099,Tangency at posted prices,thm:tangent48,sec:faces thm:noties48 thm:stress48
+216,theorem,27196,Overlap of curvature and charges,thm:curvature48,eq:cheapest thm:noties48
+217,theorem,27309,Variation of revenue in the rival's report,thm:bv48,cor:zeroprofitprices eq:osc48 sec:purestrip sec:tangent48
+218,theorem,27388,Continuity at regular rival reports,thm:continuous48,eq:dyadic sec:rule thm:bv48 thm:reply37
+219,lemma,27508,One common allocation and the other bidder,lem:unilateral48,lem:one48 thm:axisgeneral48 thm:noties48 thm:single48
+220,theorem,27528,Deterministic replies at a deterministic unrestricted optimizer,thm:ties48,lem:unilateral48 thm:continuous48 thm:reply37
+221,corollary,27577,Continuous canonical prices,cor:continuous48,lem:notie42 thm:continuous48 thm:ord42 thm:ties48
+222,corollary,27594,Any two of the four marginal allocations,cor:two48,cor:two48 lem:one48 sec:audit48 sec:detproof sec:fixed48 sec:how sec:open48 thm:axisgeneral48 thm:axisunique48 thm:block52 thm:continuous48 thm:lawx52 thm:noties48 thm:one48 thm:orbit48 thm:quantileunique48 thm:single48 thm:ties48
+223,theorem,27768,One shared allocation,thm:independent52,thm:axisgeneral48
+224,theorem,27850,The rival's revenue change from one allocation,thm:lawx52,sec:rule thm:independent52 thm:noties48
+225,corollary,27993,A vanishing revenue change,cor:zerochange52,lem:one48
+226,theorem,28025,An obstruction at a pair of rival menus,thm:block52,cor:two48 lem:one48 thm:lawx52 thm:one48 thm:orbit48
+227,theorem,28101,A convex test for ordered changes,thm:convex52,cor:zeroprofitprices eq:cancel52 eq:ycoincide52 sec:detproof thm:axisgeneral48 thm:convex52 thm:noties48 thm:rankshift48 thm:single48 thm:ties48
+228,theorem,28295,Changes of order between first values,thm:sections52,eq:cancel52 thm:axisgeneral48 thm:convex52 thm:ties48
+229,theorem,28409,A comparison at one first value,thm:generalhinge52,eq:cancel52 thm:axisgeneral48 thm:convex52 thm:sections52 thm:single48
+230,corollary,28490,Revenue changes on rival strips,cor:singleprofile52,lem:one48 thm:single48 thm:ties48
+231,theorem,28536,Ordered awards,thm:orderedcharges52,eq:orderedcharges52 sec:detproof thm:convex52 thm:noties48 thm:single48
+232,theorem,28623,Upgrade prices identify a deterministic unrestricted optimizer,thm:upgradeunique52,thm:gap29 thm:orderedcharges52
+233,corollary,28650,Comparable deterministic optimizers,cor:comparable52,thm:orderedcharges52 thm:upgradeunique52
+234,corollary,28690,Upgrade prices of comparable optimizers,cor:largeupgrade52,cor:comparable52 lem:rankshift48 thm:crossedge52 thm:ties48
+235,theorem,28775,A translation identity at the upper edge,thm:upper52,lem:rankshift48 thm:continuous48 thm:dilate48
+236,lemma,28836,First prices tending to one,lem:sepend52,thm:upper52
+237,theorem,28880,Upper-edge supply under discount,thm:supply52,thm:upper52
+238,corollary,28920,Singleton prices with prices at one,cor:supply52,thm:rankshift48 thm:upper52
+239,theorem,28955,The value of upper-edge capacity,thm:support52,thm:rank42 thm:upper52
+240,theorem,29018,A pressure test at the top,thm:end52,sec:detproof thm:axisgeneral48 thm:noties48 thm:single48
+241,corollary,29124,First-price limits at the top,cor:wedge52,thm:rank42 thm:support52
+242,theorem,29207,Conditions at both upper edges,thm:crossedge52,cor:wedge52 cor:zeroprofitprices lem:sepend52 thm:convex52 thm:end52 thm:gap29 thm:reply37 thm:single48 thm:supply52 thm:tangent48 thm:upper52
+243,theorem,29404,Opposite orders of first and bundle prices,thm:law52,thm:law52 thm:noties48
+244,theorem,29509,A low first price,thm:lowprice52,sec:crossprice42 thm:law52
+245,proposition,29595,The first price below $A$,prop:edgeface52,
+246,corollary,29643,Where a discrepancy reaches a high price,cor:highneeded52,thm:axisunique48 thm:convex52 thm:lowprice52 thm:quantile48
+247,theorem,29710,One buyer under a monotone supply cap,thm:quantile52,thm:one48 thm:quantile52
+248,theorem,29850,One buyer under a binary supply cap,thm:projection52,eq:asymallprice eq:projection52 thm:continuous48 thm:projection52 thm:quantile52
+249,corollary,29962,Thresholds for a cap below $A$,cor:lowprojection52,thm:projection52
+250,corollary,30013,General caps by mixing,cor:randomprojection52,eq:projection52 thm:crossedge52 thm:projection52 thm:quantile52
+251,theorem,30062,The region where a singleton price is one,thm:shape52,cor:dilate48 thm:crossedge52 thm:projection52 thm:shape52 thm:supply52 thm:support52
+252,proposition,30167,When only the higher first price reaches one,prop:empty52,cor:dilate48 cor:two48 prop:empty52 sec:audit52 sec:exact52 sec:how sec:model sec:move52 sec:purestrip sec:start52 thm:block52 thm:contacts33 thm:crossedge52 thm:gap29 thm:generalhinge52 thm:law52 thm:lawx52 thm:one48 thm:quantile52 thm:reciprocity33 thm:reserve33 thm:shape52 thm:support52 thm:upgradeunique52
+253,theorem,30425,A common exclusion region,thm:intersection58,
+254,corollary,30476,An area bound for countably many optimizers,cor:intersection58,sec:reciprocity33 thm:intersection58
+255,theorem,30509,Rival demand at higher sums,thm:frontier58,prop:mixjump prop:premium-contact sec:lotterytest thm:rate33 thm:reciprocity33
+256,theorem,30593,A bundle floor at low rival sums at a deterministic optimum,thm:lowfull58,thm:continuous48 thm:frontier58 thm:reciprocity33
+257,theorem,30689,Translation with bundle premiums,thm:upper58,thm:axisgeneral48 thm:noties48 thm:single48
+258,theorem,30821,First-item recipients at the edge,thm:tiltfull58,thm:upper58
+259,theorem,30911,The opposite price at the corner,thm:escape58,prop:premium-contact sec:detproof sec:purestrip thm:dilate48 thm:three37 thm:tiltfull58
+260,theorem,31017,Payment for a change in the rival's revenue,thm:flow58d,sec:detproof sec:purestrip thm:axisgeneral48 thm:flow58d thm:lawx52 thm:noties48 thm:single48 thm:upper58
+261,theorem,31175,A transport law along diagonals,thm:diagonal58d,cor:continuous48 sec:axisgeneral48 sec:purestrip thm:axisgeneral48 thm:flow58d thm:noties48 thm:upper58
+262,theorem,31339,Jumps across diagonals,thm:angular58d,thm:diagonal58d thm:flow58d thm:upper52 thm:upper58
+263,theorem,31464,Two marginals and a moment condition,thm:transport58d,cor:continuous48 thm:flow58d thm:generalhinge52 thm:single48 thm:stress48 thm:upper52
+264,theorem,31661,A local identity on the optimal face,thm:stress58r,eq:cost58r eq:price58r eq:stress58r eq:weak48 prop:projection48 thm:curvature48 thm:generalhinge52 thm:noties48 thm:stress48
+265,corollary,31951,A bound on the hinge function,cor:trace58r,prop:projection48
+266,theorem,31993,Premium menus on the low strip,thm:corner58,cor:continuous48 thm:corner58 thm:dilate48 thm:ord42 thm:reciprocity33
+267,theorem,32082,An atom required by a premium,thm:atomstrip58,cor:dilate48 sec:purestrip thm:atomstrip58 thm:corner58 thm:gap37 thm:reciprocity33 thm:reply37
+268,theorem,32260,The atom at the corner,thm:tents58,thm:corner58
+269,theorem,32341,Binding first-item constraints,thm:pressure58,thm:quantile52
+270,corollary,32418,Masses of the constraint measure,cor:budget58,sec:purestrip thm:pressure58
+271,theorem,32461,A first-price bound if $M>37/72$,thm:jump58,cor:budget58 lem:cubic33 sec:purestrip thm:gap37 thm:localtilt33 thm:lowhigh42 thm:three37
+272,theorem,32611,A first-price bound if $M>1/2$,thm:small58,cor:budget58 sec:asymcontact sec:purestrip thm:jump58 thm:lowhigh42 thm:three37
+273,theorem,32774,A strip of exact contact under discount,thm:strip58,cor:no-zero-reverse eq:asymfloor lem:tilt29 prop:one-sided sec:asymendpoint sec:asymwidth sec:lotterytest sec:purestrip thm:one-sided-drop thm:reserve33
+274,corollary,32839,Pure maximizing menus at a contact,cor:floorpure58,cor:dilate48 sec:asymendpoint sec:purestrip
+275,proposition,32857,Plateaus at short upgrades,prop:jump58,eq:asymallprice prop:jump33 sec:lotterytest thm:strip58
+276,lemma,32895,Upgrades on the strip,lem:cap58,eq:cutpremium thm:strip58
+277,theorem,32924,The first monopoly price under discount,thm:restore58,prop:mixjump thm:reserve33 thm:strip58
+278,theorem,33013,A bundle floor at all rival sums under discount,thm:global58,eq:asymallprice eq:asymfloor sec:lotterytest thm:frontier58 thm:restore58 thm:strip58
+279,corollary,33075,Prices near the floor under discount,cor:central58,prop:edge29 sec:purestrip thm:central29 thm:global58 thm:reciprocity33 thm:reserve33
+280,theorem,33155,A comparison allowing premiums,thm:compare58,thm:localtilt33 thm:restore58 thm:upper52
+281,lemma,33220,A small lottery at an inactive price,lem:tiltedge58,lem:sepend52 thm:crossedge52 thm:upper52
+282,theorem,33279,Exact sums on the price-one sets,thm:exactedge58,lem:tiltedge58 thm:crossedge52 thm:exactedge58 thm:shape52 thm:support52
+283,theorem,33354,The corner of the two upper edges,thm:width58,lem:sepend52 thm:support52
+284,corollary,33425,Agreeing price-one sets,cor:lowedge58,thm:crossedge52 thm:width58
+285,theorem,33453,An empty smaller price-one set,thm:zeroedge58,cor:dilate48 eq:K29 eq:asymallprice lem:sepend52 prop:empty52 sec:lotterytest sec:onset thm:contacts33 thm:crossedge52 thm:exactedge58 thm:reciprocity33 thm:shape52 thm:supply52 thm:unconditional33 thm:upper52 thm:width58
+286,theorem,33614,The upper triangle under zero boundary utility,thm:corner58r,
+287,proposition,33705,The width of the upper triangle,prop:cornerbound58r,sec:field

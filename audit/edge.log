@@ -1,0 +1,8 @@
+Python 3.12.16 SymPy 1.14.0
+Paired variation and deterministic specialization passed.
+Ordered charge and signed-discount formulas passed.
+Upper response, crossing and corner variation formulas passed.
+Binary-cap lottery revenue by two formulas: 91/216
+Price-one layer bound passed.
+Endpoint cubic passed.
+All extension checks passed.

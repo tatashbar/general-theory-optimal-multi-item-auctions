@@ -1,0 +1,8 @@
+diagonal test 5/6 1/2 55/576
+diagonal test 5/6 74/125 1087231/140625000
+diagonal test 1 1/2 31/576
+diagonal test 1 74/125 481607/17578125
+ramp residual ceiling 3483/50000
+Cubic identities, transfer constant and high-barrier sign passed.
+M = 2/3 excluded 377053631676751603699175418 429981696000000000000000000
+M = 2/3 excluded: 47131748698677304253780768 / 53747712000000000000000000

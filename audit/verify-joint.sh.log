@@ -1,0 +1,6 @@
+All rational inequalities in the diagonal comparison passed.
+symmetric gap arithmetic ok
+two thresholds and widths ok
+Switch exclusion constants and higher barrier passed.
+Reverse marginal, inverse price and forward interpolation identities passed.
+The tests check algebra. The continuous optimization and feasibility arguments are in the text.
