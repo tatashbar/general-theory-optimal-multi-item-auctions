@@ -1,0 +1,345 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks,hyperfootnotes=false,pdftitle={A one-sided bundle bound and an upper-edge exclusion},pdfauthor={Tohid Atashbar}]{hyperref}
+\setlength{\emergencystretch}{3em}
+\makeatletter\g@addto@macro\UrlBreaks{\do\_}\makeatother
+\urlstyle{tt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\prog}[1]{\expandafter\nolinkurl\expandafter{\detokenize{#1}}}  % program paths
+\renewcommand{\labelitemi}{$\bullet$}
+\makeatletter   % title footnote marks: *, dagger, double dagger
+\renewcommand{\@fnsymbol}[1]{\ensuremath{\ifcase#1\or *\or \dagger\or \ddagger\else\@ctrerr\fi}}
+\makeatother
+\newcommand{\esssup}{\operatorname*{ess\,sup}}
+\newcommand{\one}{\mathbf 1}
+\allowdisplaybreaks[2]
+\title{\vspace{-3em}A one-sided bundle bound and an upper-edge exclusion}
+\author{Tohid Atashbar\thanks{ORCID 0009-0006-9907-2777. The views expressed in this paper are those of the
+author and do not necessarily represent the views of the IMF, its Executive Board, or IMF management.}}
+\date{Supplement to version 1.1, 22 December 2026\\[1.2ex] {\normalsize This is ongoing work. For the most recent version, check \url{https://github.com/tatashbar/general-theory-optimal-multi-item-auctions}.}}
+
+\begin{document}
+\maketitle
+
+\noindent This note is a supplement to the main text, Atashbar (2026), whose repository is
+\url{https://github.com/tatashbar/general-theory-optimal-multi-item-auctions}. It assumes what its scope paragraph says, and it has not yet been peer reviewed.
+
+\paragraph{Scope.}
+Consider two additive bidders and two goods, with four independent
+uniform values on $[0,1]$, dominant strategies and individual rationality.
+Throughout, assume a deterministic mechanism attains the optimum even
+against lotteries. The first two results permit bundle premiums.
+The subsequent results assume discounts and a common bundle price.
+We exclude the entire range $0<w\le1/4$, $H\le1/2$ in the notation of
+Theorem 251 of the source, including its audit example $w=1/4$, $H\equiv1/2$.
+These restrictions leave general asymmetric determinism open.
+
+\paragraph{Source and dependencies.}
+All external theorem numbers and source labels refer to the earlier paper of the author,
+\emph{A Revenue-Optimal DSIC Auction for Two Bidders and Two Items with Independent Uniform Values},
+version 1.3 (20 December 2026), \url{https://github.com/tatashbar/revenue-optimal-dsic-auction-two-bidders-two-items/tree/7020d174044517f2403c779f59fd1a09c8bd0fb2}, CC BY 4.0. This supplement adapts its price variations and relies on the
+results identified below. Those source proofs are taken as given.
+Write $A=2/3$, $m=1/3$, and
+\[
+       g=(3-\sqrt5)/6,\qquad 1/8<g<2/15 .
+\]
+A triple $(P,B,C)$ offers $X,Y,XY$ at those prices, plus the free empty
+choice. Discount means $C\le P+B$. We use the source's simultaneous
+repair of almost-everywhere feasible menus and its universal no-sale
+area bound (Section E.8.2). Indeed the no-sale region
+has area at least $1/3$ and is contained in the rectangle $[0,P]\times[0,B]$
+and in $\{x+y\le C\}$. Thus $P,B\ge m$ and $C\ge\sqrt{2/3}$.
+All field relations are a.e.
+
+\section{One high singleton comparison}
+\begin{theorem}\label{thm:cap}
+Suppose one bidder's first price obeys $P(t,r)\ge t$ for $t>A$.
+Then this bidder's bundle price satisfies $C(t,r)\ge t+g$.
+The other bidder's prices need no corresponding lower comparison.
+Both bidders may have premium menus.
+\end{theorem}
+\begin{proof}
+For $t\le A$ use $C\ge\sqrt{2/3}>A+g$. For $t>A$ raise $C$ to
+$\max(C,t+g)$, raising $B$ by the same amount up to $A$ if initially below
+$A$. Leave $P$ fixed. Every changed menu is discounted throughout the change
+since $P+B\ge t+m>t+g$. The change adds no item to any choice off ties.
+Indeed the first demand threshold on those menus
+$\max(C-B,\min(P,C-y))$ at second value $y$ cannot fall and the other
+threshold cannot fall either.
+
+Write $(x,y)$ for this bidder's own report, $(t,r)$ for the other bidder's.
+Cap the other bidder's first price against $(x,y)$ at
+$\max(A,x,x+y-g)$, leaving its other two prices unchanged.
+Every new first award is a singleton with $t>A$, $t>x$ and $t+g>x+y$.
+The changed first bidder cannot claim that good. Thus the joint change
+is feasible, even if the second menu now has a premium.
+
+\paragraph{How much the cut pays.}
+We use the price derivative calculation of the source's Proposition 33
+and Theorem 68. At a downward crossing of a first price through $t>A$,
+with other prices $b,c$, the gain rate is at least
+$(3t-2)\min(b,c-t)$.
+Indeed when $c-t\le1$, $c-b\le1$ the derivative of revenue with respect to
+the size of the cut is $(3t-2)(c-t)+3(c-t-b)_+^2/2$.
+If the bundle is inactive and $t\ge b$, the rate is
+$(3t-2)b+(1-t)(3t-1)/2$.
+If inactive and $t<b$, the rate less $(3t-2)b$ is
+$2t-1/2-3tb+3b^2/2\ge 2t-1/2-3t^2/2\ge0$.
+All cuts therefore pay weakly positively.
+
+Fix $t>A$ and an intermediate bundle level $t<s<t+g$.
+Put $U=\{r:C(t,r)<s\}$, $l=s-t$, $B_s$ the intermediate price at $s$,
+$k=s-B_s$ and $e=P-t$. Here $k,e$ depend on $t,r,s$ and $k<t$.
+For $r\in U$ and $k<x<t$, $y=s-x$, the original first bidder strictly
+buys the bundle. In fact $x<P$, $x>C-B$ and $x+y>C$.
+The reverse menu at $(x,y)$ must have offered nothing strictly profitable
+at $(t,r)$, so its three prices were at least $t,r,t+r$.
+Its new first price is strictly below $t$.
+
+For each such $x$ let $V_x=\{r\in U:k<x\}$. If it has positive length,
+the reverse gain rate at $t$ is at least $(3t-2)|V_x|$, since both $b$
+and $c-t$ dominate the essential supremum of $V_x$.
+These comparisons hold under integration by the unit-Jacobian substitution
+$(x,y)=(x,s-x)$ and Fubini. Equality of the original reverse price to the
+integration variable $t$ contributes zero. Each cut is counted at most once
+at each crossed price since $(t,s,x)$ fixes that price and the reverse
+report. Integration in $x$ thus pays at least
+$(3t-2)\int_U(t-k)\,dr$ per $dt\,ds$.
+
+\paragraph{The combined derivative.}
+The forward revenue derivative at $s$ is
+$1-2(s-P)+3(k^2-P^2)/2+k(3B_s-2)_+$ by the discounted sale areas
+(as in the proof of source Theorem 68).
+Adding the preceding rate gives per $r\in U$
+\[
+ 1-2B_s+\tfrac32(B_s-l)^2+k(3B_s-2)_+
+                    -(3t-2)e-\tfrac32e^2 .
+\]
+The first three terms are minimized over $B_s\le A$ at $A$.
+For $B_s=A+b>A$ their difference from the value there is
+$3(t-A)b-3b^2/2$, where $b\le t-A+l$ since $B_s\le s$.
+If $t-A\ge l$ this difference is nonnegative, and
+\[
+ (3t-2)e+3e^2/2\le e-3e^2/2\le l-3l^2/2
+\]
+because $P\le1$, and $0\le e\le l$ since canonical prices satisfy $P\le C<s$. If $t-A<l$, the possible additional
+loss from $b$ is at most $3l^2/2$ by evaluating the concave quadratic
+at its endpoints. Together with the $e$ terms the loss is at most
+$6l^2\le l-3l^2/2$ because $l<2/15$.
+In either case the combined derivative is at least
+\[
+          1-2A+\tfrac32(A-l)^2-l+\tfrac32l^2
+             =\tfrac13-3l+3l^2>0\qquad(0<l<g).
+\]
+The revenue functions are Lipschitz along these price paths by the
+utility integral formula. Integrating gives a strict gain if the
+bundle bound fails on positive area.
+\end{proof}
+
+\section{A bound without any price comparison}
+The next result uses the additional computer-assisted singleton estimate
+in the companion supplement \prog{supplements/singleton_floor.tex}, \emph{A singleton floor
+without a hypothesis on the common threshold}. Its input is $P(t,r)\ge a=11/18$ whenever
+$t>A$, in every bidder and item order. Here and below conclusions using
+that input depend on its proof and certificate.
+
+\begin{theorem}\label{thm:unconditional}
+In every physical order and for almost every $(t,r)$ with $t>A$,
+\[
+ C(t,r)\ge \phi(t),\qquad
+ \phi(t)=\sqrt{2/3+2a(t-A)-(t-A)^2},\quad a=11/18 .
+\]
+In particular $\phi(1)^2=26/27$. This is a bound on limiting prices,
+with no assertion about a specified null slice.
+\end{theorem}
+\begin{proof}
+On $[A,1]$, $\phi$ is strictly increasing with $\phi(1)<1$.
+Repeat the variation of Theorem~\ref{thm:cap}, replacing $t+g$ by
+$\phi(t)$ and making reverse cuts only at $x<a$.
+More precisely, extend $\phi^{-1}$ by $A$ below its range and by
+$1$ above it. Cap the reverse first price at $\phi^{-1}(x+y)$
+on those reports. A new reverse singleton sale requires
+$t>A$, $x<a\le P(t,r)$ and $x+y<\phi(t)$.
+It fits because the forward bundle now costs at least $\phi(t)$.
+The forward price changes stay discounted since
+$P+B\ge 2\sqrt{PB}\ge2/\sqrt3>1$ by the no-sale area bound.
+
+At level $C(t,r)<s<\phi(t)$ put $k=s-B_s$ as before.
+For $k<x<a$, $y=s-x$, the original forward buyer gets the bundle
+and the reverse cut crosses $t$ up to null sets.
+These points lie in the square since $s\ge\sqrt{2/3}>a$ and
+$y<B_s\le1$. The rate calculation of Theorem~\ref{thm:cap} now gives
+at least $(3t-2)(a-k)_+$ per forward slice under integration.
+Dropping the nonnegative correction $k(3B_s-2)_+$, the combined
+rate is therefore at least
+\begin{align*}
+ &1-2s+2P-\tfrac32P^2+\tfrac32 k^2+(3t-2)(a-k)\\
+ &\qquad\ge 1-\tfrac32s^2+(3t-2)a-\tfrac32(t-A)^2
+       =\tfrac32(\phi(t)^2-s^2)>0 .
+\end{align*}
+Indeed $P\in[a,s]$ and $s+a>2A$, so the concave quadratic
+$2P-3P^2/2$ is minimized at $s$. Complete the square in $k$.
+Integrating proves the bound.
+\end{proof}
+
+\section{Common bundle prices}
+Assume from here on that both bidders have discounted menus and the
+two bundle prices coincide as functions of the rival report. Sort the auction with its bidder exchange by source Theorem 155,
+as in Theorem 242. We can give the two bidders the respective menus
+\[
+         L=(P_-,B_+,C),\qquad H=(P_+,B_-,C),
+\]
+where signs denote pointwise minima and maxima.
+Discount and diagonal compatibility imply $P_+(t,r)\ge t$ and
+$B_+(t,r)\ge r$. Otherwise both buyers strictly clear the same singleton
+at equal reports. Theorem~\ref{thm:cap} in both orders yields
+$C(t,r)\ge\max(t,r)+g$.
+
+\begin{lemma}\label{lem:upgrade}
+The two smaller singleton prices satisfy $C-P_-\ge g$ and $C-B_-\ge g$.
+\end{lemma}
+\begin{proof}
+Adapt the source's Proposition 275. Suppose at a regular report $(t,r)$
+we have $C_0-P_-(t,r)<g$, writing $C_0=C(t,r)$.
+Choose $a$ strictly between $\max(A,t,C_0-g)$ and $P_-(t,r)$.
+This is possible by the two bundle bounds. Cutting $P_-$ to $a$
+is profitable in isolation by the cut calculation above.
+It must be blocked on positive area by a reverse bundle, since at a
+new first sale the reverse first price is at least the first value
+of that sale, hence above $t$. Thus for some $J<t+r$ a positive area
+of reverse reports $(u,z)$ satisfies
+\[
+ u>a,\qquad C(u,z)<J,\qquad C(u,z)-B_-(u,z)<t .
+\]
+The last inequality expresses strict first demand by the reverse bundle.
+Consequently $P_-(v,w)\ge a$ almost everywhere on
+$v>t$, $v+w>J$. Indeed the reverse menus there award $X$ to $(v,w)$
+on all those witnesses, which precludes clearing the forward singleton.
+This is the source's equation (40).
+
+Choose regular $(x,y)$ with $\max(A,t,C_0-g)<x<a$, $C_0-x<y<g$.
+The forward buyer takes the bundle, so $S=C(x,y)\ge t+r$.
+The reverse first price $p=P_+(x,y)$ satisfies $p\ge x$ and $S-p>0$.
+Indeed every $C(u,z)<x+y$ has $u<x$ by Theorem~\ref{thm:cap}, so the strip formula of source
+Theorem 84 gives $p\le\max(A,q_+(x),x)$, with $q_+(x)=\esssup_{P_-(u,z)<x}u$. If $p>x$ then
+$p=\max(A,q_+(x))$, and source Theorem 273 bounds $S-p$ below by $1/15$. If $p=x$ then
+$S\ge x+g$ by Theorem~\ref{thm:cap}.
+
+Add to the reverse menu the allocation $(1,\theta)$ at price
+$p+\theta c$, where $\max(0,J-p)<c<S-p$ and $\theta>0$ is small.
+New winners $(v,w)$ have $w>c$, $v+w>p+c>J$ and $v>p-\theta>t$.
+At their reports $P_-\ge a>x$, $B_+\ge m>y$ and
+$C(v,w)\ge v+g>x+y$ for small enough $\theta$.
+There is no conflict.
+For completeness put $D=S-p-c$ and $h=\theta D/(1-\theta)$.
+The lottery gain calculation in the proof of source Proposition 14
+gives $Dh(3p-2-h)/2$ at strict discount, and
+$Dh(3p-2-\theta D)/2$ at separation if $S-p<1$.
+If $S-p=1$ only the positive gains below the top remain.
+These formulas allow $p=1$ and are positive for small $\theta$ since
+$p>A$. They use only the demand areas and the stated feasibility check.
+The comparisons can use countable rational choices and common regular
+slices by Fubini as in the source. This contradicts optimality.
+Exchange goods for the second bound.
+\end{proof}
+
+\section{A stronger upper-edge restriction}
+For the smaller first price use the source's Theorem 251 notation.
+Let $E=\{(x,y):P_-(x,y)=1\}$.
+Writing $u=1-x$, this set has sections $0<u<w$, $y>u+H(u)$
+up to null sets. Here $H(u)$ denotes the boundary height, distinct
+from the sorted menu $H$.
+\begin{theorem}
+If $0<w\le1/4$ then $H(u)>1/2$ on a set of positive length.
+\end{theorem}
+\begin{proof}
+Suppose $H\le1/2$ a.e.
+We use the following ingredients of source Theorems 235, 237 and 251.
+The limiting reply to $L$ at the first upper edge at remaining value
+$r$ has prices $(1,b_r,1+d_r)$.
+Put $x_r=b_r-d_r$ and let $V(r)$ denote its revenue. Let $W(r)$
+be the best response value if $X$ is also forbidden outright.
+With the same additional restriction on $X$, selling just $Y$ at
+$b_r$ is feasible. The source's integrated edge comparison gives
+\begin{equation}\label{eq:source}
+ \frac12\int_0^w[(1-u)^2-H(u)^2]du
+       \le\int_0^1(V-W)dr .
+\end{equation}
+Moreover $x_r\le w$ and for a.e. $(u,r)$ with $0<u<x_r$
+one has $d_r\ge\max(r,H(u))$ and $r<1-u$.
+Define
+\[
+ f(u,d)=(1-3u)(1-d)+3u^2,\qquad
+ F(x,d)=\int_0^x f(u,d)\,du=(1-d)(x-3x^2/2)+x^3 .
+\]
+Direct subtraction gives
+$V(r)-b_r(1-b_r)=F(x_r,d_r)$.
+Hence a pointwise upper bound on $V-W$ is
+\[
+      B(r)=\int_0^w \one_{r<1-u} f(u,\max(r,H(u)))\,du .
+\]
+Indeed $f$ is nonnegative and nonincreasing in its second argument
+in this range. Integrating $B$ and subtracting the left side
+of~\eqref{eq:source} gives, as in source Theorem 251,
+\[
+ S(w)-D_H,\qquad
+ S(w)=-w^2/16+2w^3/3-3w^4/8,\quad
+ D_H=\tfrac32\int_0^w u(1/4-H(u)^2)\,du .
+\]
+
+\paragraph{The improvement at low second values.}
+For $r<1/8$ the limiting demand of the buyer facing $L$ includes no second good:
+the bundle is excluded by Lemma~\ref{lem:upgrade} since $r<g\le C-P_-$, and $Y$ since $B_+\ge m>r$. Thus $W=1/4$.
+Write $x=x_r$ and $d=\min(d_r,1/2)$. On $u<x$ we have $H(u)\le d$,
+so $D_H\ge3x^2(1/4-d^2)/4$. On $x<u<w$ the integrand of $B$
+is at least $f(u,1/2)$. With $F_0(x)=F(x,1/2)$ this yields
+\[
+ B(r)-(V-W)\ \ge F_0(w)-F_0(x)+(d+x-1/2)^2
+\]
+since $(b_r-1/2)^2\ge(d+x-1/2)^2$.
+Averaging over $0<r<1/8$ in~\eqref{eq:source} shows that
+$S(w)$ must be at least the infimum over $0\le x\le w$,
+$0\le d\le1/2$ of
+\[
+ \frac{F_0(w)-F_0(x)+(d+x-1/2)^2}{8}
+     +\frac34x^2(1/4-d^2).
+\]
+
+\paragraph{Exact sign check.}
+In fact the last expression strictly exceeds $S(w)$ throughout
+this compact rectangle. Set $T(w)=F_0(w)/8-S(w)$ and minimize the
+quadratic in $1/2-d$ even over the whole real line.
+After multiplying the difference by $1-6x^2>0$ the resulting value is
+\[
+ Q(w,x)=(1-6x^2)\{T(w)+(x^2-F_0(x))/8\}
+                         -x^2(1-3x)^2/8 .
+\]
+Since $16T''(w)=72w^2-52w-1<0$, it suffices to check $w=x$
+and $w=1/4$. For $0\le x<1/4$ put $z=4x/(1-4x)$.
+Expanding gives
+\begin{align*}
+ 3072(1+z)^4 Q(x,x)/x^2
+    &=61z^4+432z^3+984z^2+832z+192,\\
+ 49152(1+z)^5 Q(1/4,x)
+    &=61z^5+131z^4-65z^3+373z^2+872z+328 .
+\end{align*}
+The first quotient is extended by continuity at zero.
+The second polynomial is positive since $131z^2-65z+373>0$.
+At $x=1/4$ the leading coefficients give strict positivity by limits.
+At $x=0$ the endpoint $w=0$ gives zero but $w>0$ gives strict
+positivity by concavity. This contradiction proves the exclusion.
+\end{proof}
+
+{\sloppy\begin{thebibliography}{9}\small
+\bibitem{main} Atashbar, T. (2026). A general theory of optimal multi-item auctions: Virtual values,
+dominant strategies, and revenue maximization with arbitrarily many bidders and goods. Version 1.1.
+Preprint, not yet peer reviewed. \url{https://github.com/tatashbar/general-theory-optimal-multi-item-auctions}.
+\bibitem{ata} Atashbar, T. (2026). A revenue-optimal {DSIC} auction for two bidders and two items with
+independent uniform values: An exact limit construction and certified revenue bounds. Version 1.3. Preprint,
+not yet peer reviewed. \url{https://github.com/tatashbar/revenue-optimal-dsic-auction-two-bidders-two-items/tree/7020d174044517f2403c779f59fd1a09c8bd0fb2}. This is the source cited by its result numbers above.
+\end{thebibliography}}
+\end{document}

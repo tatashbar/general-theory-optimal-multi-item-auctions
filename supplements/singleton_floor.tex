@@ -1,0 +1,331 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks,hyperfootnotes=false,pdftitle={A singleton floor without a hypothesis on the common threshold},pdfauthor={Tohid Atashbar}]{hyperref}
+\setlength{\emergencystretch}{3em}
+\makeatletter\g@addto@macro\UrlBreaks{\do\_}\makeatother
+\urlstyle{tt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\prog}[1]{\expandafter\nolinkurl\expandafter{\detokenize{#1}}}  % program paths
+\renewcommand{\labelitemi}{$\bullet$}
+\makeatletter   % title footnote marks: *, dagger, double dagger
+\renewcommand{\@fnsymbol}[1]{\ensuremath{\ifcase#1\or *\or \dagger\or \ddagger\else\@ctrerr\fi}}
+\makeatother
+\newcommand{\esssup}{\operatorname*{ess\,sup}}
+\newcommand{\one}{\mathbf 1}
+\allowdisplaybreaks[2]
+\title{\vspace{-3em}A singleton floor without a hypothesis on the common threshold}
+\author{Tohid Atashbar\thanks{ORCID 0009-0006-9907-2777. The views expressed in this paper are those of the
+author and do not necessarily represent the views of the IMF, its Executive Board, or IMF management.}}
+\date{Supplement to version 1.1, 22 December 2026\\[1.2ex] {\normalsize This is ongoing work. For the most recent version, check \url{https://github.com/tatashbar/general-theory-optimal-multi-item-auctions}.}}
+
+\begin{document}
+\maketitle
+
+\noindent This note is a supplement to the main text, Atashbar (2026), whose repository is
+\url{https://github.com/tatashbar/general-theory-optimal-multi-item-auctions}. It assumes what its scope paragraph says, and it has not yet been peer reviewed.
+
+\paragraph{Scope.}
+In the two-bidder two-good continuous uniform auction, any deterministic
+rule that is optimal even against lotteries must, almost everywhere, set the singleton price of an
+item at no less than $11/18$ when the rival values that item above $2/3$. On the low pure strip we
+also show that all four menus are strictly discounted with second price above $1/2$. These are
+necessary conditions. Existence of such a rule remains open.
+
+\paragraph{Dependencies.}
+The source is the earlier paper of the author, \emph{A Revenue-Optimal DSIC Auction for Two Bidders
+and Two Items with Independent Uniform Values}, version 1.3, \url{https://github.com/tatashbar/revenue-optimal-dsic-auction-two-bidders-two-items/tree/7020d174044517f2403c779f59fd1a09c8bd0fb2}.
+We use its pure strip characterization (Section E.8.2) with the no-sale area bound,
+the strip formula of Theorem 84, Lemma 86, Theorems 137 and 140, Proposition 139, the comparison and
+tilt arguments in the proofs of Theorems 165 and 271, the simultaneous repair, the common exclusion
+argument of Corollary 254, and the conditional score field of Section C.1 with the certificate
+stream.z. These source results are taken as premises. The proof adapts
+its variations and score field under CC BY 4.0. The field calculation can also be checked from Appendix B of Atashbar (2026) using the original
+upward rounding mesh $1/D_0$. The program \prog{code/check_upper.py} implements that mesh, and
+\prog{code/check_wide.py} applies the reductions below.
+
+\paragraph{Setting.}
+Let $A=2/3$. We use the notation and numbered results of the source paper.
+A physical order specifies both a bidder and which good comes first.
+Assume a deterministic maximizer among unrestricted lotteries exists.
+As in the pure strip reduction, write $E_t=\{(x,y):p(x,y)<t\}$ for
+the opposing first-price prohibition, with $p$ the rival's first canonical singleton price, $q_i(t)=\operatorname*{ess\,sup}_{E_t}x$
+with empty supremum zero, and $V_i(t)$ for the maximum conditional
+revenue subject to this prohibition alone. At a regular pure report
+$(t,r)$, $0<r<\min(1/3,\sqrt{2/3}-t)$, the chosen menu earns
+$V_i(t)$, with prices denoted by $(P,B,C)$ for the first singleton, second singleton
+and bundle. A discount means $C\le P+B$, including equality unless
+qualified. For these menus, the conditional revenue used below is
+\[
+ F(P,B,C)=P(1-P)(C-P)+B(1-B)(C-B)
+ +C\left[(1-C+P)(1-C+B)-\tfrac12(P+B-C)^2\right].
+\]
+Indeed these are the prices times the areas of the three purchase regions.
+The rival cannot buy the bundle or the second good on the pure strip
+because $C\ge\sqrt{2/3}$ and $B\ge1/3$ for either bidder by the no-sale
+area bound. Thus the only remaining restriction is to give no first
+good on $E_t$ up to null sets.
+
+\begin{theorem}
+In every physical order $V_i(t)>455/1000$ for $0<t\le 11/18$ and
+$q_i(11/18)\le A$. Equivalently the opposite first price satisfies
+$p(x,y)\ge11/18$ almost everywhere on $x>A$. In particular all four
+pure menus have $P=A$ and are discounted for almost every $t<11/18$.
+\end{theorem}
+
+\begin{proof}
+\textbf{Propagating a conditional revenue cap.}
+For $0<t\le11/18$ take a rival $(v,w)$ in
+$\mathcal R=(22/36,1)\times(0,19/36)$.
+At almost every point of $E_t$, the opposing second price is at least
+$1/(3p)>6/11>w$ by the no-sale area bound. Since $v>p$, this rival
+must get the first item. Thus for almost every $(v,w)\in\mathcal R$
+the first buyer's menu is feasible for the pure prohibition $E_t$,
+and its conditional revenue is at most $V_i(t)$. For the other good
+use the transposed rectangle, disjoint from $\mathcal R$.
+
+\paragraph{Pricing the caps in the field certificate.}
+For almost every rival report $z$ the ironed, rounded scores $f_{ij}$
+in the source paper's continuum field satisfy
+$R_i(z)\le\int\sum_j f_{ij}a_{ij}$ for the true allocations $a_{ij}$.
+This inequality is conditional even after the rounding and ironing.
+If also $R_i(z)\le c$, we may multiply both scores by $1-h$
+and add $hc$ to the conditional bound, independently for each bidder
+and each rival cell, for $0\le h\le1$.
+For one item, reducing both scores in this way decreases their maximum
+with zero by at least the sum of the decreases obtained by reducing
+each one alone. Indeed a strict winner is the only score whose
+unilateral reduction can decrease the maximum, and in a tie both
+unilateral decreases vanish. Thus savings calculated separately for
+the two bidders can be added. Within each bidder the two orientations
+have disjoint rival rectangles. When the first good is known to be
+excluded on an entire cell, we may also replace that buyer's first
+score by zero there. The same savings argument applies since only
+positive scores affect the maximum. In the table, a star indicates
+such an exclusion on own cells $i<23$, $i+j+2\le45$, within
+the indicated rival rectangle.
+
+Here are the exact lower bounds on the savings per orientation,
+with common denominator $20D_0 S N^4=33592320000000000000000000$,
+$D_0=10^8$, $S=10^{10}$, $N=36$.
+\[
+\begin{array}{c|r}
+ c &\text{numerator}\\\hline
+ 455/1000 &37347819445914631842814\\
+ 473/1000\ ^* &24833360921521625721772\\
+ 502/1000 &3751458902455579173357\\
+ 467/1000\ ^* &29552777711825264801121\\
+ 505/1000 &2828917937288802323168\\
+ 461/1000\ ^* &34825065021821391128557\\
+ 508/1000 &2040411715975187931850
+\end{array}
+\]
+For reproducibility, use \prog{code/check_upper.py}, adapted from the source checker, and
+\prog{code/check_wide.py}; their output is stored in \prog{certificates/pressure.txt}.
+For each rival cell $k\ge22$, $l<19$, test $h=m/10$ with
+$m\in\{0,1,3,5,7,9\}$. If $(a,b),(d,e)$ are the two ironed
+score intervals in units of $1/(2D_0)$, take the positive part of
+\[
+ \operatorname{cost}(10a,10b,10d,10e)-1-
+ \operatorname{cost}((10-m)a,(10-m)b,10d,10e).
+\]
+For a starred exclusion put zero for both endpoints $(10-m)a,(10-m)b$
+in the second term on the excluded first-good cells.
+Here cost is the ceiling of $S$ times the mean maximum with zero.
+Subtracting one accounts for its upward rounding. Sum over all own
+cells and both goods, subtract $2D_0 S N^2 m c$, take the largest
+result over $m$, and sum over rival cells. The $N^2$ in the penalty
+is the number of own cells. A saving exceeding $1056/10^6$ contradicts
+the field bound below $0.877964$ and the feasible revenue $0.876908$.
+The first row gives this contradiction on its own, proving the
+conditional revenue bound. Each starred row plus three copies of the
+row immediately after it does so too.
+
+\paragraph{The paired test extends beyond $1/\sqrt3$.}
+Suppose $q_i(t)>A$ at a regular pure pair with $t<11/18$. Denote its
+menu by $g$ and the menu with the bidders exchanged by $f$, using
+$E_g,E_f$ for their prohibitions.
+We spell out the extension of the tests of source Theorems 165 and 271.
+Set $d=1/(3t)-t\ge-13/198$. There is positive area of $E_g$ at
+$x>t$ and $y-x<d$. For a strict discount, $P=q_i(t)>A$ and pure
+contact occurs at $(P,\ell)$ with $\ell=C-P$. The elementary comparison
+with separate prices $(P,1/2)$ in Theorem 271 gives $\ell-P<-1/12$.
+That numerical comparison uses only $P\ge A$, $B\le A$, feasibility of the
+separate prices $(P,1/2)$, that is $P\ge q_i(t)$, and optimality on the pure strip. For separate prices use the
+gap test (source Theorem 140) at $(P,1/2)$.
+For a premium, Theorem 137 and the cubic bound give $P>16/25$,
+$B\le17/32$ and pressure at $x>P$ with $y-x$ arbitrarily close to
+$B-P<-1/12$.
+
+Pair these witnesses with points $(x',y')\in E_f$ having $x'>t$.
+The first witness, facing such a point, strictly prefers its first
+singleton to empty and to its second singleton by the product bound.
+It therefore gets the first good. The other buyer must take only the
+second good since its first option is profitable. Consequently
+$y'-x'\ge d$ almost everywhere on this part of $E_f$, by Fubini.
+The preceding witness argument with the buyers exchanged excludes
+$q_j(t)>A$. Thus $f$ is discounted, with prices $(A,b,A+l)$,
+$b\le A$, $l<7/12$ by the same numerical comparison.
+
+If $P\ne A$ in $g$, mix the two bidder relabelings equally and add
+$\delta(y-8/25)$ to the plane pairing the cheaper first singleton
+with empty in the other menu. The strict cell has positive area
+between the first prices. At every interior $x$ it extends vertically
+from zero to height at most $l$ if $P>A$, and at most
+$A+l-x<7/12+A-16/25<16/25$ if $P<A$. In the latter case $g$
+is premium. Below $8/25$ neither buyer in reverse demands either
+good by the pure strip and cubic bound, since the second coordinate
+is below $1/3$. Above $8/25$ the only new winner requires half the
+first good. For $P>A$ it requires $x>A-2\delta$ and $y<l+2\delta$.
+For $P<A$ it requires $x>P-2\delta$ and
+$y-x<B-P+2\delta$. Thus for small $\delta>0$ both cases give
+$x>t$, $y-x<d$, where $E_f$ is absent. The second good is free.
+The derivative of revenue is strictly positive since the strict
+cell's mean height is below $8/25$, and neither upper edge loses
+(the right edge keeps an alternative if the higher first price is one).
+The new plane has valid slopes, the normalization is unchanged, and
+rational increments with simultaneous repair suffice as in Theorem 165.
+This contradiction forces $P=A$, and hence a premium in $g$.
+In any other order the same argument gives $P=A$ if its pressure supremum exceeds $A$. Otherwise the pure strip formula gives $P=A$ and discount, since a premium has $Q=P+s>A$ by Lemma 86. Thus all four first prices equal $A$.
+
+\paragraph{Applying the caps jointly.}
+Write $s=C-A-B>0$ in $g$. The product bound and Theorem 137 give
+$1/2\le B\le1/2+s^2/4\le19/36$. Its revenue is
+\[
+ \frac{17}{36}-\frac{s}{3}
+ -(B-1/2)^2+s^2(-1+3B/2+s)
+ \ \le\ \frac{17}{36}-\frac{7s}{24},
+\]
+using $s\le1/3$. The first cap test therefore forces $s<3/50$.
+
+\paragraph{First awards excluded in the premium orientation.}
+Put $Q=A+s$ and let $U$ be the limiting upper height of $E_g$
+as $x$ tends to $Q$ from below, the essential supremum convention
+of source Proposition 139. Then $Q+U\ge5/4$. Indeed otherwise
+$1/2<U<7/12-s$, since the premium forces $U\ge B+s$. The proposition
+would imply $(A-U)^2-(U-1/2)^2\le s^3/2$, whereas the left side exceeds
+$s/3$. This is the height argument in source Theorem 165 and does
+not use a bound on $t$ beyond the pure strip.
+
+For almost every $(v,w)\in\mathcal R$ the corresponding menu must avoid
+first awards on $E_g$. If discounted, its first price is at least $Q$.
+Its bundle price is at least $Q+U$ or its first upgrade price is at
+least $Q$, by contact at $(Q,U)$. Thus it cannot award the first good
+on $x<23/36$, $x+y<5/4$. If premium, denote its singleton prices by
+$P',B'$. For $P'<A$ the product bound gives $B'>1/2$. On the
+positive-area pressure witnesses with $x>A$, $y-x$ arbitrarily close
+to $B-A$ from Theorem 137, it must assign the second singleton.
+Hence $B'-P'\le B-A$ and $P'\ge A-s^2/4>23/36$.
+This gives the same exclusion, justifying every starred cell.
+
+\paragraph{The four simultaneous bounds.}
+Choose $j\in\{1,2,3\}$ with $(j-1)/50<s\le j/50$.
+Then $B\le b_j=1/2+j^2/10000$. Let
+$(c_1,c_2,c_3)=(1155,1143,1132)/1000$.
+The common no-sale area of the four relabelings is at least
+$1/3$ by source Corollary 254. Their minimum bundle price therefore
+exceeds $c_j$, since direct substitution gives
+$A b_j-(A+b_j-c_j)^2/2<1/3$ in each case.
+For discounted menus $B\le A$. At fixed bundle price increasing
+the second price to $A$ weakly raises revenue. Moreover $F(A,A,C)$
+decreases on $[c_j,2A]$ by the discounted derivative. Substitution
+in the discounted revenue formula gives
+\[
+ \begin{array}{c|cc}
+ j & 1000(17/36-7(j-1)/1200)\text{ is below}
+   &1000F(A,A,c_j)\text{ is below}\\\hline
+ 1&473&502\\
+ 2&467&505\\
+ 3&461&508
+ \end{array}
+\]
+Here $F_B=(2-3B)(C-B)$, and $F_C(A,A,C)<0$ on the stated range by differentiation. Any further premium menu has revenue at most $17/36$ by the same
+formula as $g$. Thus in each case the starred cap applies in the
+orientation of $g$, and the next cap applies in the other three.
+This gives the announced contradiction. Monotonicity and left
+continuity of $q_i$ give the assertion at $11/18$.
+\end{proof}
+
+\begin{corollary}[Strict discount and a uniform gain on the pure strip]
+In every physical order, on almost every pure slice with $0<t\le11/18$,
+write $k=C-B$. Then
+\[
+ B>\frac12+\frac1{4\,000\,000},\qquad
+ A-k\ge\frac83(B-1/2)^2,\qquad
+ V_i(t)\ge\frac{17}{36}+\frac12(A-k)^3>\frac{17}{36}.
+\]
+In particular the two separate offers at $A,1/2$ are strictly
+suboptimal even though they respect the first-good prohibition.
+\end{corollary}
+\begin{proof}
+All four menus are discounted with $P=A$ and $B\le A$. The two
+additional cap tests, each without any cell exclusion, have the same
+denominator as before and the savings numerators below.
+\[
+\begin{array}{c|r}
+ 473/1000&20531173439076975135896\\
+ 498/1000&5251658036176042565030
+\end{array}
+\]
+One copy of the first and three of the second give
+$36286147547605102830986$, again enough for a contradiction.
+
+Suppose one second price is at most $b=1/2+1/(4\,000\,000)$.
+Set $c=1166/1000$. Since $A b-(A+b-c)^2/2<1/3$, the common
+no-sale area forces all four bundle prices above $c$.
+Raising the second price at fixed bundle price to $b$ in the
+selected menu, and to $A$ in each other menu, weakly increases
+revenue as a numerical comparison. Decreasing the bundle price to
+$c$ then increases revenue, since
+\[
+ F_C(A,B,C)=\tfrac53+\tfrac32 C^2-4C+2B-\tfrac32B^2<0
+ \quad (c\le C\le 2A,\ 1/2\le B\le A).
+\]
+But $F(A,b,c)<473/1000$ and $F(A,A,c)<498/1000$ by substitution.
+These are exactly the impossible simultaneous caps.
+
+The separate offers at $A,1/2$ are feasible since $q_i(t)\le A$,
+so $V_i(t)\ge17/36$. The same derivative is at least $-3/8$
+for $1/2\le B\le A$ and every $C$. Integrating to $A+B$ gives
+\[
+ V_i(t)\le F(A,B,A+B)+\tfrac38(A-k)
+ =\frac{17}{36}-(B-1/2)^2+\tfrac38(A-k).
+\]
+This proves the stated positive discount bound.
+
+Finally write the chosen utility as
+$\max\{b_0(y),x+a_0(y)\}$ with $b_0(y)=(y-B)_+$,
+$a_0(y)=-A+(y-C+A)_+$ and threshold $T=b_0-a_0$.
+For the separate menu use $b_1(y)=(y-1/2)_+$ and $a_1=b_1-A$.
+Interpolate the two branches separately with weight $h$ on the
+separate menu. Their maximum is convex, normalized and has admissible
+slopes. Its threshold $T_h=(1-h)T+hA$ avoids $E_t$ because each
+endpoint does. The second good is free. Rational weights and the
+same simultaneous repair therefore permit the comparison.
+
+Writing $b_h=(1-h)b_0+hb_1$, the utility is $b_h+(x-T_h)_+$.
+Integration over $x$ gives revenue
+\[
+ b_h(1)-2\int_0^1 b_h
+ +\int_0^1\big[(1-T_h)-\tfrac32(1-T_h)^2\big]\,dy
+ +\tfrac12(1-T_h(1))^2 .
+\]
+The quadratic terms on $[A,1]$ cancel the last term because $T_h$
+is constant there. Thus the right derivative at zero is
+$17/36-V_i(t)+\tfrac32\int_0^A(T-A)^2\,dy$, which is nonpositive.
+On $[C-A,B]$ the threshold equals $C-y$, so that interval alone
+contributes $(A-k)^3/2$ after multiplication by $3/2$.
+\end{proof}
+
+{\sloppy\begin{thebibliography}{9}\small
+\bibitem{main} Atashbar, T. (2026). A general theory of optimal multi-item auctions: Virtual values,
+dominant strategies, and revenue maximization with arbitrarily many bidders and goods. Version 1.1.
+Preprint, not yet peer reviewed. \url{https://github.com/tatashbar/general-theory-optimal-multi-item-auctions}.
+\bibitem{ata} Atashbar, T. (2026). A revenue-optimal {DSIC} auction for two bidders and two items with
+independent uniform values: An exact limit construction and certified revenue bounds. Version 1.3. Preprint,
+not yet peer reviewed. \url{https://github.com/tatashbar/revenue-optimal-dsic-auction-two-bidders-two-items/tree/7020d174044517f2403c779f59fd1a09c8bd0fb2}. This is the source cited by its result numbers above.
+\end{thebibliography}}
+\end{document}

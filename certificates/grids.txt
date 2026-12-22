@@ -1,14 +1,21 @@
 finite grid 2 2 2 value 25/16 fractional profiles in witness 0 / 16
 finite grid 2 2 3 value 109/81 fractional profiles in witness 0 / 81
-finite grid 2 2 4 value 1257/1024 fractional profiles in witness 38 / 256
-finite grid 2 2 5 value 3637/3125 fractional profiles in witness 77 / 625
-finite grid 2 2 6 value 4333/3888 fractional profiles in witness 122 / 1296
-finite grid 2 2 7 value 2600/2401 fractional profiles in witness 302 / 2401
+finite grid 2 2 4 value 1257/1024 fractional profiles in witness 0 / 256
+finite grid 2 2 5 value 3637/3125 fractional profiles in witness 0 / 625
+finite grid 2 2 6 value 4333/3888 fractional profiles in witness 0 / 1296
+finite grid 2 2 7 value 2600/2401 fractional profiles in witness 0 / 2401
 finite grid 2 2 8 value 8663/8192 fractional profiles in witness 373 / 4096
 finite grid 2 3 2 value 305/128 fractional profiles in witness 0 / 64
 finite grid 2 3 3 value 1490/729 fractional profiles in witness 238 / 729
 finite grid 3 2 2 value 227/128 fractional profiles in witness 0 / 64
 finite grid 3 2 3 value 1160/729 fractional profiles in witness 0 / 729
+finite grid 3 2 4 value 12083/8192 fractional profiles in witness 0 / 4096
+finite grid 3 2 5 value 110107/78125 fractional profiles in witness 3590 / 15625
 finite grid 3 3 2 value 2745/1024 fractional profiles in witness 0 / 512
 finite grid 3 3 3 value 141770/59049 fractional profiles in witness 5897 / 19683
 Parity contradiction found. Relabelling 0 (0, 2, 1) rank 4937
+3 x 3 grid, lowest type active: 267 menus, 2187 slices, maximum net -9 two-active prices 4240
+2 x 2 grid, 8 values, prices and menu choices (344, 722) after pruning and pivot choices (270, 2) all branches excluded
+3 x 2 grid, 5 values, prices and menu choices (85, 9318) after pruning and pivot choices (4401, 4) all branches excluded
+unequally spaced two-by-two unrestricted revenue 1841/1215 minimum fractional profiles 2 / 81
+unequally spaced two-by-two deterministic revenue 613/405

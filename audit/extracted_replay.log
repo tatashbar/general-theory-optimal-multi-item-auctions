@@ -1,0 +1,11 @@
+Deterministic walk enumeration and penalized vertex test passed.
+Paired diameter checks passed, including b=10^18 for one buyer and one good.
+centered score step 1 1 PASS
+centered score step 1 2 PASS
+centered score step 2 2 PASS
+centered score step 2 3 PASS
+centered score step 3 2 PASS
+centered score step 3 3 PASS
+Scores, payments, continuous menu and benchmarks recomputed.
+Grid optima, lottery obstructions, tilted menus and conditional bounds checked.
+All requested checks passed.

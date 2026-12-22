@@ -1,0 +1,3 @@
+eight-point deterministic loss exceeds 5, search nodes 179
+eight-point deterministic revenue 17323/16384 gap 3/16384 witness search nodes 13
+Explicit eight-level deterministic menu 17323/16384 gap 3/16384
