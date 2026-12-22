@@ -23,6 +23,7 @@
 \newcommand{\E}{\mathbb E}
 \newcommand{\R}{\mathbb R}
 \newcommand{\one}{\mathbf 1}
+\newcommand{\esssup}{\operatorname*{ess\,sup}}
 \newcommand{\A}{\mathcal A}
 \newcommand{\D}{\mathcal D}
 \newcommand{\rev}{\mathcal R}
@@ -34,13 +35,13 @@
 \title{\vspace{-3em}A General Theory of Optimal Multi-Item Auctions\\[0.6ex] \large Virtual Values, Dominant Strategies, and Revenue Maximization\\ with Arbitrarily Many Bidders and Goods}
 \author{Tohid Atashbar\thanks{ORCID 0009-0006-9907-2777. The views expressed in this paper are those of the
 author and do not necessarily represent the views of the IMF, its Executive Board, or IMF management.}}
-\date{Version 1.1, 22 December 2026\\[1.2ex] {\normalsize This is ongoing work. For the most recent version, check \url{https://github.com/tatashbar/general-theory-optimal-multi-item-auctions}.}}
+\date{Version 1.2, 22 December 2026\\[1.2ex] {\normalsize This is ongoing work. For the most recent version, check \url{https://github.com/tatashbar/general-theory-optimal-multi-item-auctions}.}}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-\noindent Any finite numbers of goods are sold to any finite numbers of bidders with additive values, independent and uniform on $[0,1]$. We give an implicit allocation and payment rule that maximizes revenue among dominant-strategy incentive compatible and ex post individually rational auctions; only the seller's lottery is averaged. A path and cycle algorithm adjusts virtual values for incentive constraints. At a positive quadratic penalty, one threshold per item turns the adjusted scores into probabilities. As the penalty vanishes, the allocations converge in mean square to the least-norm revenue maximizer, and a measurable completion implements the rule at every report; no pointwise stopping rule is claimed. The continuous dual attains its minimum, allowing singular scores and matrix measures. Nested limits of finite grid calculations specify a best deterministic auction and an optimal auction using lotteries on the lowest possible fraction of profiles. With two goods, rounding the difference between a buyer's values gives a certified interval for deterministic revenue of length at most $13n/(2b)$ at resolution $b$, allowing premiums, discounts and asymmetry, and a cubic lower bound relates lottery frequency to excess revenue over deterministic sales. For three or more goods we prove a limitation of this rounding method. For two bidders and two goods, exact computations with the accompanying certificates place the optimal revenue strictly between 0.87697798291547 and 0.87791789145341. On the grids $\{1/b,\dots,1\}$ with two goods, lotteries first become necessary at $b=8$ for two bidders and at $b=5$ for three bidders. For two bidders at $b=8$ the exact revenue gain from lotteries is $3/16384$. These also rest on exact computations. Whether an asymmetric deterministic rule is optimal for two bidders and two goods remains open. The paper has not yet been peer reviewed.
+\noindent Any finite numbers of goods are sold to any finite numbers of bidders with additive values, independent and uniform on $[0,1]$. We give an implicit allocation and payment rule that maximizes revenue among dominant-strategy incentive compatible and ex post individually rational auctions; only the seller's lottery is averaged. A path and cycle algorithm adjusts virtual values for incentive constraints; at a positive quadratic penalty, one threshold per item turns the adjusted scores into probabilities. As the penalty vanishes, the allocations converge in mean square to the least-norm revenue maximizer; no pointwise stopping rule is claimed. Nested limits of finite grid calculations specify a best deterministic auction and an optimal auction using lotteries on the lowest possible fraction of profiles. With two goods, rounding the difference between a buyer's values gives a certified interval for deterministic revenue of length at most $13n/(2b)$ at resolution $b$. For two bidders and two goods, exact computations with the accompanying certificates place the optimal revenue strictly between 0.87697798291547 and 0.87791789145341. On the grids $\{1/b,\dots,1\}$ with two goods, lotteries first become necessary at $b=8$ for two bidders and at $b=5$ for three bidders. For two bidders at $b=8$ the exact revenue gain from lotteries is $3/16384$. These also rest on exact computations. If a deterministic auction attains the optimum for two bidders and two goods, then where the rival values a good above $2/3$ the price of that good alone exceeds $2/3$ almost everywhere, and the bundle price is at least $(4-\sqrt2)/3$ at almost every rival report (computer-assisted). Whether an asymmetric deterministic rule is optimal for two bidders and two goods remains open. The paper has not yet been peer reviewed.
 \end{abstract}
 
 \noindent\textbf{JEL:} D44, D82, C61, C63. \quad \textbf{Keywords:} optimal auctions, multi-item auctions, dominant-strategy incentive compatibility, virtual values, revenue maximization, lotteries, duality, mechanism design.
@@ -125,7 +126,9 @@ class, Proposition~\ref{prop:symdiam} gives a terminating mean-square search for
 rule; we do not establish this hypothesis in general. There is no claimed finite
 stopping rule for an arbitrary report in the unregularized auction. The
 main results are analytic. The numerical interval and the finite-grid
-examples use the accompanying certificates. The paper has not yet been
+examples use the accompanying certificates. Appendix~\ref{app:reserve} derives necessary conditions that
+a deterministic optimum for two bidders and two goods would have to satisfy
+(Theorems~\ref{thm:reserve} to~\ref{thm:common}); its numerical steps use certificates of their own. The paper has not yet been
 peer reviewed.
 
 \subsection{Relation to the literature}\label{sec:lit}
@@ -187,7 +190,9 @@ Corollary~\ref{cor:orbitgap}), and Section~\ref{sec:bench} gives benchmarks.
 Appendices~\ref{app:lower} to~\ref{app:lottery} give the numerical proofs
 (Propositions~\ref{prop:parity} and~\ref{prop:threebythree} to~\ref{prop:eight} in
 Appendix~\ref{app:lottery}). Appendix~\ref{app:source} records the
-relation to the source work and the verification scope. Section~\ref{sec:how} says how this work
+relation to the source work and the verification scope. Appendix~\ref{app:reserve} gives the reserve
+and the bundle-price floor that a deterministic optimum for two bidders and two goods would have to obey
+(Theorems~\ref{thm:reserve} to~\ref{thm:common}). Section~\ref{sec:how} says how this work
 was carried out and gives the status of every numbered statement.
 
 \section{Incentives, normalization and compactness}\label{sec:incentives}
@@ -2765,6 +2770,1759 @@ necessary price restrictions that a deterministic optimum of this continuous cas
 have to satisfy. They assume that such an optimum exists and take results of the source's
 Annexes as premises. They play no role in the results of this paper.
 
+\section{The two-thirds reserve with two bidders and two goods}\label{app:reserve}
+Suppose a deterministic auction earns as much as any truthful lottery.
+We prove that whenever the rival values an item above $2/3$, the price
+of that item alone must exceed $2/3$ almost everywhere. The conclusion
+allows different menus for the bidders and allows bundle premiums.
+The bundle price is at least $(4-\sqrt2)/3$ at almost every
+rival report. It exceeds this floor by a uniform positive margin
+if either rival value exceeds $2/3$. We also identify where the
+largest purchase threshold first exceeds $2/3$ and rule out a
+jump there. The proof combines a change in two menus
+at once with computable bounds for the revenue lost under particular
+purchase restrictions. Two integer calculations check each continuous
+bound. Whether a deterministic auction can attain the unrestricted
+optimum remains unresolved.
+
+\subsection{Result and proof strategy}\label{sec:Eresult}
+Two bidders have independent values uniform on $[0,1]^2$. Values are
+additive. Utilities are quasilinear, the outside option is zero,
+and truthfulness and individual rationality hold in dominant strategies,
+in expectation over mechanism randomization at every profile.
+A mechanism may withhold goods. An \emph{order} specifies a bidder
+and which physical good is first. There are four orders.
+
+In each order write $(x,y)$ for bidder $i$'s values and $(t,r)$ for
+bidder $j$'s values. The first singleton, second singleton and bundle
+prices offered to $i$ are $P_i(t,r), B_i(t,r), C_i(t,r)$. Write $P_j(x,y)$ for the first
+singleton price offered to $j$ for the same physical good when $i$ reports $(x,y)$, and put
+\[
+ A=2/3,\qquad R=\sqrt{2/3},\qquad
+ E_i(t)=\{(x,y):P_j(x,y)<t\},\qquad q_i(t)=\esssup_{E_i(t)}x ,
+\]
+using zero for an empty essential supremum. A rival report is
+\emph{pure} if $0<r<\min(1/3,R-t)$. On this strip the only possible
+competing award is the first singleton.
+
+\setcounter{theorem}{6}\begin{theorem}\label{thm:reserve}
+Suppose a deterministic auction attains maximum expected revenue
+among all feasible mechanisms, including lotteries. In all four orders,
+\[
+ q_i(A)\le A,\qquad q_i(A+)=A,\qquad q_i(t)>A\quad(A<t\le1).
+\]
+In particular $P_i(t,r)>A$ for almost every $(t,r)$ with $t>A$.
+For some $\eta>0$, on almost every pure report with $t<A+\eta$
+one has
+\[
+       C_i\le P_i+B_i,\qquad P_i=\max(A,q_i(t)).
+\]
+\end{theorem}
+The strict inequality for a singleton says what the bidder would pay
+to buy that item alone. It imposes no such minimum on the price of
+adding the item to a purchase of the other one.
+
+\paragraph{Why both bidders matter.}
+If a first price falls below the proposed floor, it creates an
+obstruction to selling the good to the other bidder. At the first
+onset of this obstruction there are two possibilities. A sudden rise
+in price would require a positive-area set of identical prices in the
+opposite order. A small lottery bounds the cost of removing those
+obstructions. Continuous onset would put all four orders in a region
+where their combined revenue falls below that of a known feasible
+auction. The two arguments meet at the exponent three in the jump
+estimate. Section~\ref{sec:Ebundle} uses the resulting local comparison
+of the two bidders to obtain a global bundle price bound.
+
+\paragraph{Relation to earlier work.}
+The starting point is our earlier text (Atashbar, 2026a), especially the
+one-item prohibition, premium tests, shifts of reports and joint
+score bound. Its Theorems 87 and 277 derive related conclusions with
+additional restrictions on premiums. We adapt those arguments under
+CC BY 4.0 and give the variations used here explicitly. The new certificates use the feasible deterministic lower bound of
+Appendix~\ref{app:lower}. Lemma~\ref{lem:restore} gives an all-report restoration for any numbers of goods and
+bidders. The supplementary note \prog{supplements/singleton_floor.tex} with its price floor $11/18$
+is superseded for that floor. The present proof does not assume the numerical restrictions of that note.
+
+\subsection{Conditional menus and prohibited purchases}\label{sec:Ebasic}
+At a fixed rival report, DSIC forces a common price for every
+allocation actually chosen. Subtracting utility at zero from the
+utility of a bidder preserves incentives and increases revenue weakly,
+so at an optimum utilities at zero vanish almost everywhere. In a
+deterministic mechanism the conditional utility has the form
+\[
+      f(x,y)=\max(0,x-P,y-B,x+y-C).
+\]
+Indeed one can include all chosen options and the outside option.
+The canonical prices $1-f(1,0),1-f(0,1),2-f(1,1)$ leave this
+maximum unchanged by monotonicity and the coordinate slope bounds.
+They are measurable and
+$P,B,C-P,C-B\in[0,1]$. We call $C\le P+B$ a discount, allowing
+equality. The conditional revenue of any normalized menu with
+convex utility and slopes in $[0,1]^2$ is
+\begin{equation}\label{eq:edge}\tag{E.1}
+ {\cal L}(f)=\int_0^1[f(1,y)+f(y,1)]\,dy-3\int_{[0,1]^2} f .
+\end{equation}
+Integration by parts in the payment $v\cdot\nabla f-f$ proves the
+identity. All changed utilities below are convex and normalized with
+the indicated slopes. They give truthful menus by the supporting
+plane inequality. Conditional allocations are gradients off null sets.
+
+\paragraph{Null sets and conditional tests.}
+We use comparisons almost everywhere. To restore feasibility at every
+report, average utility and allocations over joint dyadic cells of
+side $h$. Comparing two own cells with the same rival cell using the
+same rival draw shows that the averaged supporting inequalities err
+by at most $4h$. Averaged utility is therefore equicontinuous up to
+$4h$ in the own coordinates. Joint differentiation and Fubini give
+convergence on a dense set of own types for almost every rival.
+Finite nets then give uniform convergence in own type on each such
+slice. At every profile select a joint cluster point of the averaged
+allocations by nested closed subcubes, always choosing the first
+child visited infinitely often. This is measurable and preserves
+capacity. Pass to the limit in every supporting inequality at each
+base point on the uniformly convergent slices. On any remaining
+rival slice set that bidder's utility and awards to zero. The Cauchy
+test is Borel since the averages are step functions. This restores
+all comparisons and changes no integral. See also Lemma~\ref{lem:restore}.
+
+A \emph{regular} report will mean a report in the common
+full-measure domain of the comparisons being used. At almost
+every rival report a bidder maximizes conditional revenue
+subject to the other bidder's actual claims. Here is a justification
+that includes competitors outside a countable family. The normalized
+convex utility functions with the specified slope bounds form a compact
+metric space in uniform norm. Uniform convergence implies convergence
+of gradients almost everywhere by the supporting inequalities.
+Consequently the integral of positive capacity violations is continuous
+in the utility and measurable in the report. For any closed subset
+of the compact space, maximizing revenue less an integer times that
+integral gives a measurable value by a countable dense subset.
+Taking the integer to infinity gives the constrained maximum there,
+with value minus infinity if infeasible, by compactness. Nested finite
+closed covers of shrinking diameter, retaining the first child with
+unchanged value, select a measurable optimizer. This proves the
+conditional assertion by replacement. For the explicit perturbations
+in mixtures below one can equivalently test rational step sizes and
+select the first strict gain on the measurable set where it is possible.
+
+\paragraph{Common exclusion.}
+Charging a small additional fee for any nonempty purchase changes
+utility to $(f-\epsilon)_+$. By \eqref{eq:edge} its revenue derivative is
+at least $1-3|\{f=0\}|$. Thus the area of the no-sale set is at least
+$1/3$. This also holds for the intersection of the four no-sale sets
+at a common report, by mixing the relabeled optimal auctions. In
+particular $PB\ge1/3$, $P,B\ge1/3$ and $C\ge R$ since the zero
+set lies in the price rectangle and below $x+y=C$.
+This proves the claim about pure reports. On them the conditional
+optimum $V_i(t)$ has the sole extra constraint of no first award on
+$E_i(t)$ and is nonincreasing in $t$.
+
+\setcounter{lemma}{4}\begin{lemma}\label{lem:prices}
+On a pure report a discounted menu has $P=\max(A,q_i(t))$,
+$B\le A$. A premium $s=C-P-B>0$ satisfies
+\[
+ Q=P+s=q_i(t)>A,\qquad P>16/25,\qquad
+ A-P\le\frac{s^3}{3(B+s)^2}.
+\]
+The premium conclusions and the discounted inequality $P\ge A$
+hold even throughout $r<1/3$.
+\end{lemma}
+\begin{proof}
+The first sale threshold is
+\[
+ T(y)=\min(P,C-y)+(y-B)_+ .
+\]
+Under discount it decreases weakly from $P$ to $C-B$.
+The revenue from the three purchase areas is
+\begin{align*}
+ F(P,B,C)&=P(1-P)(C-P)+B(1-B)(C-B)\\
+ &\quad+C[(1-C+P)(1-C+B)-(P+B-C)^2/2].
+\end{align*}
+Its singleton derivatives are $(2-3P)(C-P)$ and $(2-3B)(C-B)$.
+For $r<1/3$, raising $P<A$ slightly adds only second awards
+replacing first purchases. There was no reverse bundle against
+such a purchase and $r<1/3$ precludes its second singleton.
+This is profitable since $C\ge R$. At pure reports $P\ge q_i(t)$
+by the threshold formula. A cut above both $A,q_i(t)$ only
+introduces first purchases at $x>q_i(t)$ and is profitable.
+Reducing $B>A$ only removes first awards and is also profitable.
+At an initially zero upgrade use the derivative just after the cut.
+At a separate price the same first derivatives hold for a cut
+into premiums by the formulas below, provided the other price is
+less than one. With the other price equal to one, cutting a price
+$p>A$ at separation simply reduces a one-good price, giving
+gain rate $2p-1>0$.
+
+For a premium put $U=B+s$. The singleton areas are
+$(1-P)U-s^2/2$ and $(1-B)Q-s^2/2$, and the bundle area is
+$(1-Q)(1-U)$. On $r<1/3$ the reverse buyer receives the first
+item wherever $P_j<t$. Hence $q_i(t)\le Q$.
+If strictly smaller, reduce $C$ a little. Only replacements
+of positive purchases can change the allocation, new first sales
+have $x>q_i(t)$, and the second singleton in reverse is impossible.
+When $C$ is lowered, $Q=C-B$ and $U=C-P$ decrease together. At crossed values $k$ of $Q$
+and $l$ of $U$ the gain rate is $2(k+l)-1-3kl$, positive in the interior of $[1/3,1]^2$ and
+nonnegative on its boundary, by the four corner values.
+This proves equality.
+
+Replace the first offer by $x-P+\delta(y-U)$.
+No first award is added, and the second good is safe as before.
+The derivative from \eqref{eq:edge} on the first singleton cell is
+\[
+ \int_0^U (U-y)[3(1-P-(y-B)_+)-1]\,dy
+       =[(2-3P)U^2-s^3]/2\le0 .
+\]
+This gives the cubic estimate and $A-P<s$.
+For $P\le1/2$, $s\le1-1/(3P)\le1/3$ would give
+$A-P\le s/3\le1/9$, impossible. On $1/2<P<A$ use
+$B>1/2$, giving $A-P\le (1-P)^3/[3(3/2-P)^2]$.
+This decreasing bound at $1/2$ first gives $P\ge5/8$,
+and at $5/8$ gives $P>16/25$.
+\end{proof}
+
+\setcounter{lemma}{5}\begin{lemma}\label{lem:contact}
+If $T(\ell)>A$ at $\ell=C-P$ on the pure strip, then
+$(T(\ell),\ell)$ is in the essential closure of $E_i(t)$.
+Thus a discounted menu with $P>A$ has contact at $(P,\ell)$,
+and a premium has contact at $(Q,U)$.
+\end{lemma}
+\begin{proof}
+Write $f=\max((y-B)_+,x+a(y))$, $a=-P+(y-\ell)_+$.
+Add $\delta(e-|y-\ell|)_+$ to $a$ for $0<\delta<1/2$.
+The resulting slopes are nondecreasing in $[0,1]$, including
+one-sided endpoint cases. Any extra first sale is within $2e$
+of the contact in both coordinates. With no prohibition there the
+gain derivative is at least
+$\int(3T-2)(e-|y-\ell|)_+\,dy>0$ for small $e$, by the right
+edge and area contributions. The top edge cannot lose.
+\end{proof}
+
+\subsection{Three revenue exclusions}\label{sec:Etests}
+Section~\ref{sec:Efields} below gives exact integrals for the numerical
+exclusions. On the pure strip write $s,Q,U$ as in Lemma~\ref{lem:prices}
+and put
+\[
+ H=\lim_{\epsilon\downarrow0}\esssup
+       \{y:(x,y)\in E_i(t),\ x>Q-\epsilon\}.
+\]
+For a premium $H\ge U$. Write $V$ for the chosen pure revenue.
+
+\setcounter{lemma}{6}\begin{lemma}\label{lem:prem}
+For a pure premium,
+\begin{align*}
+ B&\le1/2+s(3P+s-2)/4\le17/32,\qquad Q+H\ge5/4,\\
+ V&\le17/36-s/4,\qquad
+ V\le17/36-s/3\quad(0<s\le27/200).
+\end{align*}
+If $\limsup P\le A$ along such menus and $s$ tends
+to $s_0\le17/200$, every other order at the same reports has
+limiting upper revenue at most $4977/10000+17s_0/100$.
+\end{lemma}
+\begin{proof}
+Consider the utility
+\[
+ \max(0,x-P,x-P+\delta(y-B),y-B+\delta s,x+y-C+\delta s).
+\]
+No first good is added. Below $B$ the first plane is unchanged.
+Between $B$ and $U$ its increase is at most the second singleton
+increase and the tilted plane beats the changed bundle. Above $U$
+the bundle dominates the tilt and its comparison with the second
+singleton is unchanged. The second good is free.
+Compared with reducing all nonempty prices by $\delta s$, the
+first-order utility increment is smaller on the first singleton cell
+by $s$ below $B$ and $U-y$ above it. Formula \eqref{eq:edge} gives
+\[
+ 0\ge s(3PB-1)+(2-3P)(sB+s^2/2)-s^3/2
+    =(2B-1)s+(2-3P-s)s^2/2 .
+\]
+Both upper edges are active almost everywhere because $P,B<1$.
+Now $P+s\le1$ and $s(1-2s)\le1/8$ give the second bound on $B$.
+
+\paragraph{Height of the prohibition.}
+For $H<c<A$, perturb the no-first and first branches
+$(y-B)_+$ and $-P+(y-U)_+$ by subtracting respectively
+\[
+ \delta\min((y-B)_+,A-B),\qquad
+ \delta\min(\max(s,y-B),c-B).
+\]
+The new slopes are ordered in $[0,1]$. The first threshold rises
+weakly below $U$, stays at $Q$ up to $c$, then falls by at most
+$\delta(A-c)$. This is safe by the definition of $H$. Taking the
+revenue derivative and then $c\downarrow H$ gives, when $H<A$,
+\begin{equation}\label{eq:height}\tag{E.2}
+ (H-1/2)^2\ge(B-1/2)^2+\tfrac32 Q(A-H)^2
+                +(2-3P)s(B+s/2)-s^3/2 .
+\end{equation}
+Indeed the common increment $-\min((y-B)_+,c-B)$ contributes
+$(B-1/2)^2-(c-1/2)^2$. The extra subtraction on $x<Q,y>c$
+adds $3Q(A-c)^2/2$ by integrating the area and top terms.
+The remaining adjustment on the first singleton cell is
+$-s$ below $B$ and $y-U$ between $B$ and $U$,
+giving the final two terms. If $Q=1$, retaining the larger
+edge increment gives the same lower bound on the gain.
+
+If $H\le1/2$, then $s\le1/6$ and
+\[
+ 1/36\le\tfrac32Q(A-H)^2
+ \le -s^2+(1-3s)s(1/2-s/2)+s^3/2
+ \le s/2-8s^2/3\le3/128,
+\]
+impossible. If $Q+H<5/4$, write $z=Q-A>0$.
+Then $1/2<H<7/12-z$, so $z<1/12$.
+By \eqref{eq:height},
+\[
+ z/3<(A-H)^2-(H-1/2)^2
+          \le (3P-2)s(B+s/2)+s^3/2 .
+\]
+For $P\ge A$ the right side is at most $3zs(7/12)+s^3/2<z/3$
+because $s\le z$. Otherwise $z\ge 2s/3$ by the cubic estimate,
+and $s<9/25$ gives the contradiction.
+
+\paragraph{Revenue.}
+As a polynomial in $P,B,s$ the premium revenue at $P=A$ is
+\[
+ 17/36-(B-1/2)^2-s/3+s^2(-1+3B/2+s).
+\]
+Its derivative in $P$ is $1-2P+(3B-2)s+3s^2/2$, negative
+above $A$ for $s\le1/3$. For $P<A$ one has $B>1/2$,
+so on $[P,A]$ the derivative is at least $-3/8$.
+By Lemma~\ref{lem:prices}, $A-P\le s^3/[3(1/2+s)^2]<3s/50$.
+Use $s<9/25$ and
+$(9/25)(-1+51/64+9/25)+(3/8)(3/50)<1/12$ for the first
+bound. For $s\le27/200$ the extra term from lowering $P$ is
+at most $s^3/2$. Now $-1+51/64+3s/2<0$.
+
+For the last claim take limits along a convergent subsequence of all
+prices. The common zero set lies in the rectangle of sides
+$A$ and $1/2+s_0^2/4$ and under every bundle-price line. Its
+area is at least $1/3$ by continuity of the polygon areas. Thus
+each bundle price is at least $7/6-s_0/\sqrt3$, by cutting the
+upper corner of this rectangle. For any discounted pure menu with
+$C\ge c$, $1\le c\le5/4$, revenue is bounded by
+\[
+ F(A,A,c)=4/9+z/3-z^3/2,\qquad z=2A-c .
+\]
+Indeed increase $B$ to $A$ and decrease $P$ to $\max(A,C-A)$
+using the derivative signs. If $C>2A$ the result is separate
+with revenue at most $4/9$. Otherwise decrease $C$ to $c$,
+using the displayed polynomial. These moves compare values of the polynomial $F$ only; the intermediate prices need not
+form feasible menus. At $c=7/6$ its value is below $4977/10000$ and the slope
+in $s_0$ on $c=7/6-s_0/\sqrt3$ is at most $7/(24\sqrt3)<17/100$.
+Premium revenues already obey a smaller bound.
+\end{proof}
+
+\paragraph{Propagation to a region of rival reports.}
+For $a\ge A$ define
+\[
+ {\cal W}(a)=\{(v,w):v>a,\ w-v<1/(3a)-a\}.
+\]
+At $(x,y)\in E_i(t)$, the rival first price is below $t$ and
+its second price exceeds $1/(3t)$. If $t\le a$, every rival in
+$\mathcal W(a)$ therefore takes the first item. Fubini implies that
+almost every corresponding forward menu obeys the same first
+prohibition, and earns at most $V_i(t)$. This conclusion also
+passes to a sequence with $\limsup t\le a$ by strictness of both
+wedge inequalities, applying Fubini to countably many reports.
+
+If prohibitions approach a point $(Q,H)$ with $Q\ge A$ and
+$Q+H\ge c$, a discounted response must have $P'\ge Q$ and
+either $C'\ge Q+H$ or $C'-B'\ge Q$. Hence it makes no first
+sale on $x<A,x+y<c$. If a prohibition also approaches $(Q',U')$
+with $Q'\ge A,\ U'-Q'\le d$, then a premium response with
+$P'<A$ must satisfy
+\[
+       1/(3P')-P'\le B'-P'\le d .
+\]
+Otherwise its first singleton strictly beats empty and the second
+singleton at that point. These statements hold also for limits of
+pressure points by the same strict comparisons.
+
+In the premium case $d=B-P\le 1/2-P+(1-P)(2P-1)/4$ by
+Lemma~\ref{lem:prem} and convexity in $s$ on $[0,1-P]$.
+For $P<A$ the cubic bound with $s<9/25$, $B>1/2$ gives
+$P>129/200$. Thus $d<-119/1000<1/(3p)-p$ at $p=23/36$.
+Use the two points $(Q,U),(Q,H)$ to conclude that the response
+in that order cannot give the first item on
+\begin{equation}\label{eq:banp}\tag{E.3}
+               x<23/36,\quad x+y<5/4 .
+\end{equation}
+
+For a discounted pure menu with $P>A$ we will use
+$\ell-P<-1/12$. Otherwise $z=A-\ell\le1/12-(P-A)$.
+Raising $B$ to $A$, the excess of the resulting numerical revenue
+over feasible separate prices $(P,1/2)$ is
+\[
+ \tfrac32(P-A)z^2-z^3/2+z/3-1/36<0 .
+\]
+It increases in $z$ on the stated interval. Substituting
+$z=1/12-v$, $v=P-A$, gives
+$2v^3-3v^2/8-5v/16-1/3456<0$.
+This proves the claim. With $C\ge7/6$ the point $(P,\ell)$
+therefore excludes first sales in the response on
+\begin{equation}\label{eq:band}\tag{E.4}
+                x<22/36,\quad x+y<7/6 ,
+\end{equation}
+since $1/(3p)-p>-1/12$ at $p=22/36$.
+
+\setcounter{lemma}{7}\begin{lemma}[Three exclusions]\label{lem:exclusions}
+Put $r_*=1498/10000<R-A$ and
+\[
+       D(s)=\min\{61/1000,\ s^3/[6r_*(1/2+s-r_*)]\}.
+\]
+The following configurations are impossible. Each statement about
+a sequence includes a constant sequence.
+\begin{enumerate}
+\item A sequence of pure premium menus with sizes tending to
+$s\ge17/200$ and $\limsup t\le A+D(s)$.
+\item A sequence of pure premium menus with sizes tending to
+$0\le s\le17/200$, $\limsup P\le A$ and $\limsup t\le A+D(s)$.
+\item At a single regular $t<A$ all four pure menus are either
+premium or discounted with $P>A,C\ge7/6$. This also holds for
+sequences of common reports tending to $t=A$ from either side,
+where every discounted menu has $P>A$ and limiting lower
+bundle price at least $7/6$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+In the first case use \eqref{eq:banp} and the premium revenue
+bounds on $\mathcal W(A+D(s))$. In the second case
+$D(17/200)<1/600$, so use $\mathcal W(A+1/600)$, \eqref{eq:banp},
+and all four caps in Lemma~\ref{lem:prem}. In the third case
+each order has the prohibition \eqref{eq:band} and revenue at most
+$4977/10000$ on $\mathcal W(A)$. In passing to limits take a
+subsequence with a fixed pattern of premiums and discounts and
+converging prices. The strict contact comparisons just proved
+pass to the limit as weak bounds. Section~\ref{sec:Efields} gives the contradictions; they rest on the certified integer
+computations described there.
+\end{proof}
+
+\subsection{How a jump would be paid for}\label{sec:Ejump}
+The functions $q_i$ are nondecreasing and left continuous by continuity
+from below of their defining sets. We study the first onset of
+$q_i>A$, distinguishing the largest first threshold from the price
+of the singleton. Weights in the smoothing below are deliberately
+unequal. This lets the bound on the price jump use the full width
+of the opposing strip.
+
+\setcounter{lemma}{8}\begin{lemma}\label{lem:jump}
+Suppose $\mu=\inf\{t:q_i(t)>A\}\le A$ and every pure premium
+just to the right of $\mu$ is at most $17/200$.
+Then $P$ has an essential right limit $b$ there, and
+\[
+       q_i(\mu+)=b+\sigma_*,\qquad
+       \sigma_*=\lim_{t\downarrow\mu}(C-P-B)_+\in[0,17/200]
+\]
+in the same sense. If $b>A$, put $s=q_j(b)-\mu$. Then
+$16/25<\mu\le A$, $A-\mu<s\le1-\mu$ and
+\begin{align}
+ (3b-2)(R-\mu)
+ &\le \frac{s^3-(2-3\mu)(1/2+s)^2}{2(1/2+s-R+\mu)},\label{eq:jumpcubic}\tag{E.5}
+\end{align}
+In particular
+\[
+ b\le A+\frac1{162(3/2-R)(R-A)}<0.727.
+\]
+There are regular pure reverse premium menus at $x\uparrow b$ with
+first price exactly $\mu$ and premium tending to $s$.
+If $b\le A$, a strict jump $q_i(\mu+)>A$ requires
+$\sigma_*>0$ and the upper menus are eventually premium.
+\end{lemma}
+
+\begin{proof}
+\textbf{Right limits.}
+Write the upper pure utility as
+\[
+ g(x,y)=\max\{b_g(y),x+a_g(y)\},\quad
+ b_g=(y-B)_+,\quad a_g=-P+(y-C+P)_+.
+\]
+Its first threshold $T_g=b_g-a_g$ is 1-Lipschitz, with
+$T_g(0)=P$. It is constant on $[A,1]$ since $B,C-P\le A$,
+using $17/32+17/200<A$ for premiums.
+For any two regular upper pure menus average their $a$ branches
+and their $b$ branches separately and take the maximum.
+The resulting utility is convex, normalized and has legal slopes.
+Its threshold is the mean of the two thresholds, so it is
+feasible for the smaller first rival value by nesting of $E_i$.
+
+The revenue of a normalized utility equals the two upper-edge
+integrals minus three times the area integral. Integrating first
+in $x$ for $g=b_g+(x-T_g)_+$ gives
+\[
+ b_g(1)-2\int_0^1 b_g+
+ \int_0^1 [(1-T_g)-3(1-T_g)^2/2]\,dy
+ + (1-T_g(1))^2/2 .
+\]
+Consequently the mixed-branch gain above mean revenue is
+$3\int_0^A(T_g-T_{g'})^2/8$, by cancellation on $[A,1]$.
+It is at most half the difference of the two pure optimal values.
+These values are bounded and nonincreasing in $t$, by nesting.
+The thresholds are therefore Cauchy in $L^2[0,A]$ as $t\downarrow\mu$,
+uniformly over regular slices. The common Lipschitz bound and
+constancy above $A$ give uniform convergence to a threshold $T_*$.
+Put $b=T_*(0)$. Since $q_i(t)>A$ above $\mu$,
+$q_i(t)-P=(C-P-B)_+$ there. This proves the limiting assertions,
+including the case $b\le A$.
+
+\paragraph{Crossing the jump.}
+Suppose $b>A$. Fix $0<\lambda<1$, $\alpha=(1-\lambda)/\lambda$,
+$0<r_0<\min(1/3,R-\mu)$, and for small $h>0$ set
+\[
+ T_-=t-\alpha h(1-t),\qquad T_+=t+h(1-t),\qquad
+ H_h=\frac{h(1-\mu)}{\lambda(1+\alpha h)} .
+\]
+The interval $T_-<\mu<T_+$ has length $H_h/(1-h)$
+and $T_+\le\mu+H_h$ there.
+Smooth with weights $\lambda,1-\lambda$, giving $i$ the
+weighted mean of its two conditional menus at $(|T_\pm|,r)$,
+and $j$ the weighted mean of its utilities evaluated at
+$((T_\pm)_+,r)$. A reverse modification specified below is
+made before smoothing and is feasible on its own.
+The first allocation of $j$ does not exceed its ordinary
+weighted mean, since the chain-rule factors $1+\alpha h,1-h$
+have mean one and the allocations are ordered by monotonicity.
+Clamping gives zero first allocation at a negative shifted value.
+The second allocation at first value zero persists at the
+reflected value since a first singleton cannot sell that close
+to zero. This verifies capacity. Convexity and normalization
+hold, since positive first prices are bounded away from zero.
+
+Smoothing costs $o(h)$ for fixed $\lambda$.
+The reflected first-value density is
+\[
+ \lambda\frac{1+\one_{t<\alpha h}}{1+\alpha h}
+ +(1-\lambda)\frac{\one_{t>h}}{1-h}.
+\]
+It integrates to one and differs from one by $O(h^2)$ outside
+an $O(h)$ strip at zero. For $i$ subtract the limiting conditional
+revenue at zero and use bounded convergence. This limit exists
+for almost every $r$. Indeed for $t<1/3$ the reverse first
+singleton cannot win and both reverse awards are nondecreasing
+in $t$, since only the bundle can become more attractive. Thus
+the best responding revenue is nonincreasing there up to null
+sets, by conditional optimization.
+For $j$ apply the same calculation to utility, using the uniform
+Lipschitz bound, including on the top edge. Clamping instead of
+reflecting costs $O(h^2)$ and the right edge is fixed.
+
+\paragraph{Adding an offer.}
+On the crossing with $0<r<r_0$ write $f,g$ for the lower
+and upper pure menus of $i$. The lower menu is discounted
+with first price $A$ and $l=C_f-A\ge R-A$.
+Take $0<w<\min(R-A,1/3,(b-A)/4)$.
+Replace its first plane by $x-A-\delta(l-y)$ for small
+$\delta>0$, calling the result $f_\delta$.
+Above $l$ the bundle dominates this plane. Below $l$ the
+threshold rises by $\delta(l-y)$, at exact loss
+$\delta^2l^3/2$ by horizontal integration since $3A-2=0$.
+Replace the mean by the maximum of
+\[
+ \lambda f_\delta+(1-\lambda)g,\qquad
+ \lambda[x-A-\delta(l-w)]+(1-\lambda)[x+a_g(y)] .
+\]
+Both branches are convex with legal slopes and the maximum
+is normalized. A strict utility gain requires $y<w$ and
+$x>T_g(y)-e(w-y)$, $e=\lambda\delta/(1-\lambda)$,
+by comparison with the tilted first offer paired with each
+branch of $g$. Here the tilted first offer wins in $f_\delta$
+since $x\ge b-w-ew-o(1)>A+\delta$.
+The increment is at most $\lambda\delta(w-y)$ and attains
+it at $x=1$. Thus the gain per slice net of the tilt is at least
+\[
+ \lambda\delta\left\{\int_0^w(w-y)
+ [3T_g(y)-2-3e(w-y)]\,dy-\delta/2\right\}.
+\]
+Additional first capacity is needed only on
+$T_g(y)-e(w-y)<x\le T_g(y)$ with $0<y<w$.
+
+\paragraph{Paying for capacity.}
+Define $D=\{0<y<w,\ T_*(y)-e(w-y)\le x\le T_*(y)\}$.
+Enlarge it horizontally on both sides by a width tending to zero
+that bounds $|T_g-T_*|$ throughout the regular crossing slices.
+On this enlarged set $x>A$, so $P_j\ge\mu$ by definition
+of the onset. Before smoothing change only those reverse menus
+there with $\mu\le P_j\le\mu+H_h$. For $P_j>\mu$ charge an
+entry fee $H_h$, removing purchases only. At $P_j=\mu$,
+a discount requires $\mu=A$ by Lemma~\ref{lem:prices} since $y<1/3$.
+Set $U=C_j-A\ge R-A>r_0$ on such discounts.
+On a premium atom, Lemma~\ref{lem:prices} gives
+$s_x=q_j(x)-\mu>0$, $q_j(x)>A$, $\mu>16/25$.
+Set $U=B_j+s_x$, with $B_j\ge1/(3\mu)\ge1/2$.
+In both atom cases change the reverse first offer to
+\[
+              t-P_j-\tau(U-r),\qquad \tau=H_h/(U-r_0).
+\]
+This is legal for small $h$. Below $U$ the plane falls and above
+$U$ the bundle dominates it. New second allocations can only replace
+first purchases, against which $i$ could not buy the bundle,
+and $y<1/3$ excludes $i$'s second singleton.
+At either shifted report on the crossing with $r<r_0$, the
+changed reverse buyer demands nothing. Indeed $T_+\le\mu+H_h$,
+$r<B_j$, and on the atom $T_++r-P_j-U<0$ for small $h$. The same absence holds on
+the enlarged set where $P_j>\mu+H_h$. Outside the enlarged set
+the reverse buyer can only take the first good on these pure
+slices. This verifies capacity for all changes. The menus are
+measurable and the simultaneous repair applies.
+
+On the premium atom $P_j=\mu$ the reverse loss per $H_h$ tends to
+\[
+             W=\frac{s_x^3-(2-3\mu)U^2}{2(U-r_0)}\ge0.
+\]
+Indeed at height $r<U$ the first singleton region has width
+$1-\mu-(r-B_j)_+$ and reaches the right edge. Integrating
+$(U-r)[3(1-\mu-(r-B_j)_+)-1]$ from zero to $U$ gives the
+revenue derivative in $\tau$, as in Lemma~\ref{lem:prices}.
+On discounted atoms the width is $1-A$ throughout $r<U$,
+so $W=0$. All loss rates are uniformly bounded since
+$U-r_0\ge\min(1/6,R-A-r_0)>0$ on the atom when $\mu=A$,
+and $U-r_0>1/6$ on premiums. The fee loss rate is at most five.
+Off the atom the changed sets have vanishing area.
+Divide by $H_h$ and let $h\downarrow0$. Bounded convergence
+and optimality imply
+\begin{multline*}
+ r_0\lambda\delta\left\{\int_0^w(w-y)
+ [3T_*(y)-2-3e(w-y)]\,dy-\delta/2\right\}
+ \\ \le \int_{D\cap\{P_j=\mu\}} W\,dx\,dy .
+\end{multline*}
+
+For arbitrarily small $w$ and then small $\delta$ the left side
+is positive. The premium atom thus has positive area arbitrarily close
+to $x=b$ from below, because $b-y\le T_*(y)\le b$ for $y<w$
+by $B\ge1/3$. In particular $\mu>16/25$ and
+$s=q_j(b)-\mu>A-\mu$. On the premium atom $s_x\to s$ uniformly
+as $x\to b-$ by left continuity.
+On premiums replace $U$ by $1/2+s_x$ in $W$ for an upper bound,
+using nonnegativity. Divide by $|D|=ew^2/2$, then let
+$\delta\downarrow0$, $w\downarrow0$, $\lambda\downarrow0$
+and $r_0\uparrow R-\mu$ in that order.
+This proves \eqref{eq:jumpcubic}.
+
+\paragraph{Numerical bound.}
+The right side of \eqref{eq:jumpcubic} increases in $s$ where
+positive. Indeed writing $a=1/2+s$, $r^\circ=R-\mu<1/4$,
+the numerator in the quotient rule is proportional to
+$3s^2(a-r^\circ)-s^3-(2-3\mu)a(a-2r^\circ)\ge 3s^2(a-r^\circ)-2s^3>0$.
+Take $s=1-\mu$. The numerator
+$(1-\mu)^3-(2-3\mu)(3/2-\mu)^2$ increases with $\mu$
+by differentiation. The denominator is then $2(3/2-R)$.
+Taking $\mu=A$ for an upper bound proves the numerical inequality.
+Furthermore \eqref{eq:jumpcubic} implies $b\le A+D(s)$, since
+$z(1/2+s-z)$ increases for $r_*\le z\le R-\mu<1/4$,
+where $r_*=1498/10000$ as in Lemma~\ref{lem:exclusions}.
+Thus $b<R$, and the atom sequence can be chosen on the
+reverse pure strip.
+
+\end{proof}
+
+
+\subsection{Comparing orders and proving the reserve}\label{sec:Eorders}
+
+All comparisons in this section are at a common regular pure report
+$(t,r)$, after relabeling the bidders and items into a common order.
+A mixture earns the same unconditional revenue as its two components,
+so a strict conditional gain on a positive measure set is impossible.
+We work in units of the sum of two menus, dividing by two at the end.
+Write $\ell=C-P$.
+
+\setcounter{lemma}{9}\begin{lemma}[A free rectangle]\label{lem:rectangle}
+For two discounted orders $f,g$ let $P_f<P_g$.
+Suppose that for some $e>0$ and $0<w<\min(\ell_f,\ell_g)$,
+both prohibitions are absent almost everywhere on
+$P_g-e<x<P_g$, $0<y<w$. Then
+\[
+             (3P_g-2)w^2\le(3P_f-2)\ell_f^2 .
+\]
+\end{lemma}
+\begin{proof}
+Tilt the first plane of $f$ to $x-P_f-\delta(\ell_f-y)$,
+giving $f_\delta$. It adds no first awards and the second item
+is free. By \eqref{eq:edge} its loss rate is $(3P_f-2)\ell_f^2/2$,
+from the singleton width $1-P_f$ below $\ell_f$. Take
+\[
+       \max\{f_\delta+g,\ 2x-P_f-P_g-\delta(\ell_f-w)\}.
+\]
+A strict gain needs $y<w$ and $x>P_g-\delta(w-y)$ by comparison
+with the tilted offer paired with the first offer or empty.
+This region is free for small $\delta$, by the rectangle below
+$P_g$ and the two thresholds above it. The maximum is normalized
+and convex with legal slopes. On the right edge the increment
+is $\delta(w-y)$ below $w$, even at $P_g=1$. Its interior increment
+is no larger and vanishes below $P_g-\delta w$. Thus the gain
+rate is at least $(3P_g-2)w^2/2$. Optimality proves the result.
+Rational $e,w,\delta$ and limits suffice throughout.
+\end{proof}
+
+\setcounter{lemma}{10}\begin{lemma}[Price comparison]\label{lem:rank}
+Consider discounted orders $f,g$ with $P_f,P_g>A$ and positive
+$\ell_f,\ell_g$. Suppose $v<P_g$, $0<h\le\ell_g$, and $E_g(t)$
+is absent almost everywhere on $x>v,\ y-x<h-P_g$. Then
+\begin{align*}
+ P_f<P_g&\quad\Longrightarrow\quad\ell_f\ge h,\\
+ P_f\ge P_g,\quad C_f<P_g+h
+     &\quad\Longrightarrow\quad (P_g-A)\ell_f\le3(P_f-P_g)^2/16 .
+\end{align*}
+\end{lemma}
+\begin{proof}
+If $P_f<P_g$ and $\ell_f<h$, apply Lemma~\ref{lem:rectangle} with
+$w\uparrow\ell_f$. The prohibition for $f$ is absent above
+$P_f$, so the rectangles exist. The conclusion is impossible.
+For the second case put
+\[
+ a=P_f-P_g,\qquad u=\min(C_f-P_g,B_f),\qquad z=u-\ell_f .
+\]
+Then $0\le z\le a$ and $u<h$.
+Mix the two relabelings equally. In sum units put
+\[
+ a_i=-P_i+(y-\ell_i)_+,\qquad b_i=(y-B_i)_+,
+ \qquad T_i=b_i-a_i.
+\]
+The sum of the utilities is
+\[
+ \max\{b_0(y),x+b_1(y),2x+b_2(y)\},\quad
+ b_0=b_f+b_g,\quad b_1=\max(a_f+b_g,a_g+b_f),\quad
+ b_2=a_f+a_g .
+\]
+For $0\le y\le u$, $b_0=0$, $b_1=-P_g$,
+$T_g=P_g$ and $T_f=P_f-(y-\ell_f)_+\ge P_g$.
+At $u$ the convex function $b_1$ has an upward slope jump of at
+least one. In fact $a_f+b_g$ reaches $-P_g$ and begins or continues
+to rise there if $u=C_f-P_g$, while $a_g+b_f$ begins to rise
+there if $u=B_f$. Both arguments work in case of equality.
+Also $b_2$ has an upward slope jump at $\ell_f$.
+
+For $c>0$ let $H_{v,c}(y)=\min(1,(v+c-y)_+/c)$.
+Choose small $\eta>0$ and increase $b_1$ by
+$\delta H_{u,\eta}$ and $b_2$ by
+$\delta H_{\ell_f,z}$ if $z>0$, or by
+$\delta H_{u,\eta}$ if $z=0$. For fixed $\eta$ choose $\delta>0$
+sufficiently small. The downward slope changes are absorbed by
+the indicated jumps and the new slopes stay in $[0,2]$.
+The maximum remains normalized and convex. The increase in $b_2$
+is no larger than the increase in $b_1$.
+
+To check capacity, set $T_- =\min(T_f,T_g)$.
+Before the change the middle branch is weakly best on
+$T_-\le x\le\max(T_f,T_g)$. The new comparison between
+the full and middle branches can only favor the middle branch.
+In particular, if $x<T_-$, the full branch cannot become
+a strict winner since it previously lost to the middle
+branch. The only new first award is therefore a single unit
+in sum units, and requires
+\[
+ y<u+\eta,\qquad T_-(y)-\delta\le x\le T_-(y).
+\]
+The 1-Lipschitz property of the thresholds gives
+$x\ge P_g-\eta-\delta$ throughout this region. Choose
+$2\eta+\delta<h-u$ and $\eta+\delta<P_g-v$.
+Then $x>v$ and $y-x<h-P_g$, so at least one first unit is
+available in the mixture, even when $x<P_g$. The second good
+is free of competing demand. Divide the new utility by two.
+
+In sum units the utility revenue identity weights the two upper
+edges by one and the interior by $-3$. The top edge does not
+change. On the right edge the full branch was weakly best so
+its increment is a lower bound even if $P_f=1$.
+Write $D_1,D_2$ for the two added functions divided by $\delta$.
+The middle branch wins on a section of width $|T_f-T_g|$
+and the full branch on a section of width $1-\max(T_f,T_g)$.
+The right derivative of revenue, divided by three, is thus at least
+\[
+ \int_0^1\Big[(\max(T_f,T_g)-A)D_2-|T_f-T_g|D_1\Big]dy .
+\]
+Take $\eta\downarrow0$ after taking this derivative.
+Bounded convergence gives the lower bound
+\[
+ (P_g-A)\ell_f+
+ \int_0^z\big[(P_f-A-v)(1-v/z)-(a-v)\big]dv
+ =
+ (P_g-A)(\ell_f+z/2)-az/2+z^2/3,
+\]
+with a zero integral for $z=0$. The last two terms together
+are at least $-3a^2/16$.
+
+Optimality makes the displayed lower bound nonpositive.
+This proves the second implication. All tests can use strict
+rational inner approximations to the free regions.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:reserve}]
+By Lemma~\ref{lem:exclusions}(1)--(2) and subsequence compactness,
+in a common neighborhood $t<A+\epsilon$ every regular pure
+premium has $P>A$ and size below $17/200$. Moreover no sequence
+of such premiums with $\limsup t\le A$ can have $P\to A$.
+Consequently on the reverse strip $x$ near $A$, $0<y<1/8$,
+we have $P_j(x,y)\ge A$, since these reports are pure.
+In particular for $t<A$ there is no prohibition on this rectangle.
+
+\paragraph{Continuous onset is the only candidate.}
+Suppose some $q_i(A)>A$ and take the earliest onset
+$\mu=\min_i\inf\{t:q_i(t)>A\}$ over the four orders.
+Left continuity gives $\mu<A$, and $P_j\ge1/3$ gives $\mu\ge1/3$. For each order changing
+there apply Lemma~\ref{lem:jump}. If $b>A$, its conclusion supplies
+a sequence of reverse pure premiums with first price $\mu\le A$,
+size tending to $s$, and rival first value tending to
+$b\le A+D(s)$. This contradicts Lemma~\ref{lem:exclusions}(1) or (2).
+If $b\le A$ and $q_i(\mu+)>A$, the forward pure premiums
+approaching the onset contradict the same exclusions. Thus
+$q_i(\mu+)=A$. As $P\le q_i(t)$ above the onset, premiums
+cannot even accumulate there. The other orders still have
+$q_i(t)\le A$ on a right interval and necessarily use discounted
+menus with $P=A$. Hence all four orders have discounts with
+$P\to A$ on the right and at least one has $P>A$.
+
+\paragraph{Ruling out continuous onset below $A$.}
+Take a common regular sequence $t\downarrow\mu$, $t<A$, and
+$r$ in the common pure strip. All four $\ell$ exceed $1/8$
+eventually since $R-A>1/8$. Compare the smallest and largest
+prices by Lemma~\ref{lem:rectangle} on the reverse strip above.
+Using $\ell\le B\le A$ gives
+\[
+ 0<P_{\max}-A\le (8A)^2(P_{\min}-A)
+\]
+also in case of equality of prices. For the two bidder orders
+of one physical good, at least one order $g$ satisfies
+\[
+ E_g(t)\cap\{x>t,\ y-x<d_0(t)\}\ \text{is null},
+ \qquad d_0(t)=1/(3t)-t .
+\]
+Otherwise the product of two violating subsets of positive
+area forces both first awards, since each reverse first price
+is below $t$ and the other singleton price exceeds $1/(3t)$.
+By Lemma~\ref{lem:contact}, $\ell_g\ge h=P_g+d_0(t)>1/2$.
+Apply Lemma~\ref{lem:rank} with $v=t$ to every other order $f$.
+If $P_f<P_g$ we have $\ell_f\ge h$. For $P_f\ge P_g$,
+$C_f<P_g+h$ would give
+\[
+ (P_g-A)/8\le 3(P_f-P_g)^2/16=O((P_g-A)^2),
+\]
+impossible eventually. Thus all four bundle prices are at
+least $7/6$, contradicting Lemma~\ref{lem:exclusions}(3).
+
+\paragraph{Behavior at the reserve.}
+We have $q_i(A)\le A$ in every order. All regular pure reports
+with $t<A$ therefore have discounted first price $A$.
+Their reverse counterparts with $x$ approaching $A$ from below
+imply $q_i(t)\ge A$ for $t>A$. Any $q_i(A+)>A$ would give
+onset $\mu=A$, and the jump argument just given applies unchanged.
+Hence all $q_i(A+)=A$. On pure reports just above $A$ the first
+price is at most $\max(A,q_i(t))$ and tends to $A$, excluding
+premiums by the initial compactness argument. For every $t>A$
+the reverse price is consequently below $t$ on almost every
+$(x,y)$ with $x$ in a sufficiently short right interval at $A$
+and $0<y<1/8$. This gives $q_i(t)>A$. Finally, the set
+$P_j(x,y)\le A$ lies in every $E_i(A+1/n)$ for $n\ge3$.
+Its first coordinate is essentially at most $A$.
+\end{proof}
+
+\setcounter{corollary}{5}\begin{corollary}[Strict discount on the pure strip]\label{cor:strict}
+For some $\eta,\gamma>0$, on almost every pure report with
+$t<A+\eta$ one has $P+B-C\ge\gamma$ in every order.
+\end{corollary}
+\begin{proof}
+Otherwise take regular pure reports with $\limsup t\le A$ and
+discount tending to zero. We have $P\to A$. Separate prices
+$(P,1/2)$ are feasible since $P\ge q_i(t)$. Passing to a
+subsequence in the revenue comparison at the limit gives
+$B\to1/2$ by strict maximization of $B(1-B)$. Thus the revenues
+tend to $17/36$.
+
+Along a subsequence the prohibitions must approach a point
+$(A,H)$ with $H\ge7/12$. Indeed if they do not, compactness and
+$q_i(t)\le P\to A$ give $1/2<c<7/12$ and $\xi>0$ such that
+the prohibitions are eventually null for $x>A-\xi,\ y>c$.
+Apply the two-branch variation of \eqref{eq:height} to the feasible
+separate menu $(P,1/2)$ with $s=0$. Its first threshold is
+unchanged up to $c$ and above $c$ drops by
+$\delta\min(y-c,A-c)$, hence is safe for small fixed $\delta$.
+The gain derivative at the limit is
+$\tfrac32 A(A-c)^2-(c-1/2)^2>0$. Fixing a sufficiently small
+step and using continuity contradicts the limiting revenue.
+
+On $\mathcal W(A+1/600)$ the discounted responses now obey
+\eqref{eq:banp} by this point. Premium responses obey it by the
+strict price conclusion of Theorem~\ref{thm:reserve}, since their
+first threshold is never below their singleton price.
+The other three orders have limiting revenue at most $4977/10000$
+by the common zero set calculation in Lemma~\ref{lem:prem}, using
+limiting sides $A,1/2$. This gives exactly the second numerical
+test of Section~\ref{sec:Efields} at size zero, a contradiction.
+\end{proof}
+
+\subsection{Local reciprocity above the reserve}\label{sec:Elocal}
+Put $w=2/25$, $d_i(t)=q_i(t)-A$ and write $p_i(x,y)$ for the
+opponent's first price in order $i$, so $E_i(t)=\{p_i<t\}$.
+The next comparison pays for reduced competing purchases directly.
+It is important that it makes no assumption about densities or
+derivatives of the threshold schedules.
+
+Shrink a common interval $(A,A+\eta)$ so that for all four orders
+$q_i(t)<R-w$ and $t<R-w$ there. On its regular pure reports $\ell_i=C_i-P_i\ge R-q_i(t)>w$, since $C_i\ge R$ and
+$P_i=q_i(t)$, and $\ell_i\le B_i\le A$ by Lemma~\ref{lem:prices}.
+In particular, if $A<x\le\max_i q_i(T)$ for $T$ in this interval
+and $0<y<w$, the reverse report $(x,y)$ is pure.
+By shrinking $\eta$ further we may ensure that all such $x$ are
+in the range of the pure discount hypothesis. This last step uses
+$q_i(A+)=A$ and does not require $q_i(T)\le T$.
+
+\setcounter{lemma}{11}\begin{lemma}\label{lem:compare}
+For any two orders $f,g$ and every $T\in(A,A+\eta)$,
+\[
+ d_f(T)\ \le\ \frac{A^2}{w^2}d_g(T)+\frac{T-A}{w}.
+\]
+\end{lemma}
+\begin{proof}
+Suppose $q_f(T)>q_g(T)$, since otherwise the claim is immediate.
+Choose $q_g(T)<c<q_f(T)$ and put
+$I=\{t\in(A,T):q_f(t)>c\}$. It is a positive-length upper interval
+by left continuity. Take $0<\delta<1$ so small that
+$c-\delta w>q_g(T)+\delta$.
+Write $I_\delta=\{t\in I:q_f(t)>c+2\delta\}$.
+
+\paragraph{Clearing the first good.}
+Work with two copies relabeled into orders $f$ and $g$, and mix them
+equally. In copy $f$ raise the rival's first price $p_f(x,y)$ to
+$\max(p_f(x,y),b(x,y))$, where for $0<y<w$
+\[
+ b(x,y)=\esssup\{t\in I_\delta:x>q_f(t)-\delta(w-y)\}.
+\]
+Use zero for null sets and elsewhere. This function is measurable
+by integrating indicators. A changed menu has $x>c>q_g(T)>A$,
+$p_f<T$, hence $x\le q_f(T)$ almost everywhere.
+It is therefore a discounted pure menu with original first price
+at least $A$. Throughout the change the bundle price stays fixed
+above $R-w>T$, and discount is preserved. First demand can only
+decrease. A new second award must replace a first purchase, against
+which the other bidder could not obtain the bundle. Its value
+$y<w<1/3$ excludes a competing second singleton. This proves
+feasibility before modifying any forward menus.
+
+At any crossed first price $v$, the loss rate is
+$(3v-2)(C-v)$ by the discounted revenue derivative, where $C$
+is the reverse bundle price. This is at most $3(T-A)$ since
+$C-v\le1$. For almost every crossing $p_f(x,y)<v<b(x,y)$,
+\[
+ v\in I,\qquad q_f(v)-\delta(w-y)<x\le q_f(v).
+\]
+Indeed $x\le q_f(v)$ follows by Fubini and $x>c$ then gives
+$v\in I$. A target $t>v$ in the definition of $b$ gives the lower
+bound by monotonicity. Thus the width in $x$ is at most
+$\delta(w-y)$ at each crossed level. Integrating first in $x,y$
+and then in $v$ bounds the entire reverse cost by
+$3(T-A)|I|\delta w^2/2$, without any slope assumption on $q_f$.
+
+\paragraph{Gaining revenue in the mixture.}
+Work in sum units before division by two.
+On $t\in I_\delta$, $0<r<w$, let $f,g$ also denote the two
+forward utilities. In $g$ tilt the first singleton to
+$x-P_g-\delta(\ell_g-y)$, giving $g_\delta$.
+The bundle still dominates above $\ell_g$ and no first awards
+are added. The second good is uncontested in this copy.
+Use the forward utility
+\[
+ \max\{f+g_\delta,\ 2x-P_f-P_g-\delta(\ell_g-w)\}.
+\]
+The maximum is convex, normalized, with slopes in $[0,2]^2$.
+A new strict winner requires $y<w$ and
+$x>P_f-\delta(w-y)>q_g(T)+\delta$, by comparison with the
+two first offers and the tilted offer paired with empty.
+There is full first capacity there. Indeed $E_g(t)$ is absent
+at $x>q_g(T)$, and the changed reverse price in copy $f$ is at
+least $t$ by the definition of $b$ and Fubini.
+Neither reverse buyer can win the second good at this pure
+report. In particular the reverse price rise preserves the
+original lower bounds on the second and bundle prices.
+The construction is feasible almost everywhere, followed by repair.
+
+In sum units the tilt has first-order loss
+$(3P_g-2)\ell_g^2/2$. This follows by integrating the utility
+change $-(\ell_g-y)$ on the singleton section of width $1-P_g$
+below $\ell_g$, with upper-edge weight one and area weight $-3$.
+The additional plane gains $(3P_f-2)w^2/2$ to first order, since
+its incremental utility rate is $w-y$ on $y<w$, $x>P_f$,
+and zero elsewhere off ties. In fact the new plane only wins
+where the tilted first singleton of $g$ wins. Both rates use
+bounded convergence, with slice differences uniformly $O(\delta)$
+by the bounded changes of the planes. The moving intervals
+$I_\delta$ exhaust $I$. Divide the optimality comparison
+by $3\delta w^2/2$ and take $\delta\downarrow0$, obtaining
+\[
+ |I|w\left[c-A-\frac{A^2}{w^2}d_g(T)\right]
+ \le |I|(T-A).
+\]
+Cancel $|I|>0$ and let $c\uparrow q_f(T)$.
+\end{proof}
+
+\setcounter{theorem}{7}\begin{theorem}[Local inverse schedules]\label{thm:inverse}
+For each physical good, let $g,f$ denote the two bidder orders.
+There exists $\epsilon>0$ such that for almost every
+$t,u\in(A,A+\epsilon)$,
+\[
+                q_g(t)<u\quad\Longleftrightarrow\quad q_f(u)>t.
+\]
+In particular on pairs of these high first values with both
+second values below $w$, exactly one bidder gets the first good
+almost everywhere.
+\end{theorem}
+
+\begin{proof}
+Both inequalities $q_g(t)<u$ and $q_f(u)<t$ together are impossible
+almost everywhere by capacity, since both first offers then win
+on the indicated low second values. Equality graphs are null by
+Fubini. It suffices to exclude a sequence of regular pairs
+$t,u\downarrow A$ with
+\[
+                    q_g(t)>u,\qquad q_f(u)>t .
+\]
+At each such pair both $E_g(t)\cap\{x>u\}$ and
+$E_f(u)\cap\{x>t\}$ have positive area. On at least one of them,
+say the former, we have
+\[
+             y-x\ge d_0(u):=1/(3u)-u\qquad\text{almost everywhere}.
+\]
+Otherwise take positive-area violating subsets from both orders,
+using $d_0(t)$ for the second set. On their product both buyers
+would strictly prefer their first singleton to both empty and their
+second singleton, since the respective first prices are below
+$u,t$ and the respective second prices therefore exceed
+$1/(3u),1/(3t)$. This violates capacity. Pass to a subsequence
+with the displayed order fixed, exchanging $t,u$ if necessary.
+
+At the common pure report $(t,r)$ write $P_g=q_g(t)$ and put
+$h=P_g+d_0(u)$, so $h\to1/2$. Then $\ell_g\ge h$.
+Indeed the pure contact is at
+$(P_g,\ell_g)$, with $P_g>u$. Lemma~\ref{lem:contact} covers separate menus as well.
+For discounted and separate menus alike $E_g(t)$ is absent near $x=P_g$ at heights
+below any fixed cutoff strictly smaller than $h$.
+
+We use Lemma~\ref{lem:rank} with $v=u$ and this $h$.
+If $P_j<P_g$ it gives $\ell_j\ge h$. For $P_j\ge P_g$ its
+alternative when $C_j<P_g+h$ is
+\[
+             (P_g-A)\ell_j\le 3(P_j-P_g)^2/16 .
+\]
+We show that this alternative is impossible for all sufficiently
+late pairs.
+
+Put $K=A^2/w^2$. At the opposing first value $u$,
+Lemma~\ref{lem:compare} and $u-A<d_g(t)$ give, if $u<t$,
+\[
+ t-A<d_f(u)\le K d_g(u)+(u-A)/w\le (K+1/w)d_g(t).
+\]
+When $u\ge t$ this bound follows from $t-A\le u-A<d_g(t)$.
+Applying the lemma again at $t$, we obtain simultaneously
+\[
+             0<d_j(t)\le [K+(K+1/w)/w]d_g(t)
+                  \qquad\text{for every order }j.
+\]
+Since $d_g(t)\to0$, division by $d_g(t)$ contradicts
+$\ell_j>w$ in the indicated alternative. Hence every order has
+$\liminf C_j\ge7/6$ at the same regular pure reports, since
+$h\to1/2$. This contradicts Lemma~\ref{lem:exclusions}(3).
+The countable comparisons are made on a common conull domain,
+using Fubini for the two reports and rational limits in the
+height parameters.
+\end{proof}
+\setcounter{corollary}{6}\begin{corollary}\label{cor:twosided}
+After further reducing $\epsilon$, there is a finite constant $M_0$
+such that every order satisfies
+\[
+             (t-A)/M_0\le q_i(t)-A\le M_0(t-A)
+                \qquad (A<t<A+\epsilon).
+\]
+\end{corollary}
+\begin{proof}
+For a pair of orders $f,g$ with the same first good, the theorem
+implies $\min(d_f(t),d_g(t))\le t-A\le\max(d_f(t),d_g(t))$
+at common continuity points. Otherwise the same strict inequalities
+persist on a neighborhood in the two-variable test.
+Pass to all $t$ by left continuity. Lemma~\ref{lem:compare} gives
+the upper bound with $M_0=K+1/w$ in every order.
+If $d_g(t)<(t-A)/M_0$ then choose a positive interval of
+$u$ with $d_g(t)<u-A<(t-A)/M_0$. The upper bound gives
+$q_f(u)<t$. For almost every $t$ this contradicts the theorem
+by Fubini, and left continuity again suffices.
+\end{proof}
+\setcounter{corollary}{7}\begin{corollary}[A price comparison on full coordinate bands]\label{cor:fullband}
+For some $\rho>0$, every order satisfies
+\[
+ P_i(t,r)\ge q_i(t)\quad\text{for a.e. }A<t<A+\rho,\quad 0<r<1 .
+\]
+Consequently on the whole square $0<t,r<A+\rho$ almost every
+menu with $\max(t,r,P_i,B_i)\ge A$ is discounted.
+\end{corollary}
+\begin{proof}
+Take $\rho<\epsilon$ sufficiently small that $q_i(A+\rho)<A+\epsilon$
+for all orders. Let $j$ be the bidder exchange of $i$.
+For almost every $t$ in the band, $q_j(x)<t$ at almost every
+$A<x<q_i(t)$ by the theorem and the nullity of equality graphs.
+But $q_j(x)$ is the essential supremum of $t'$ on $P_i(t',r')<x$.
+Hence for almost every $(t,r,x)$ with these inequalities,
+$P_i(t,r)\ge x$. Fubini proves the first claim.
+
+We localize the premium exclusion argument of Theorem 142 of Atashbar (2026a).
+In the smaller square a menu in the stated class has a singleton
+price at least $A$, apart from null boundaries. Put that good first.
+Then $P_i\ge q_i(t)$, also when $t\le A$ by monotonicity and
+$q_i(A+)=A$. Thus $x>P_i$ precludes an opposing first singleton,
+up to null sets. Suppose $s=C_i-P_i-B_i>0$. For arbitrarily small $0<\alpha<s$ there must be positive-area
+reports $x>P_i+s-\alpha$, $y>B_i+s-\alpha$ with positive opposing
+utility. To see this, lower $C_i$ by $\alpha$. Only a switch
+to the bundle in this region can occur. From the premium sale
+areas the derivative in $s$ at fixed singleton prices is
+$1-2Z+3(P_i+s)(B_i+s)$, where $Z=P_i+B_i+2s$.
+It is at most $1-2Z+3Z^2/4<0$ for $2/\sqrt3\le Z<2$,
+and remains strictly negative when decreasing from $Z=2$.
+Thus a cut would strictly improve revenue absent a competing
+sale on positive area. At these reports
+the opponent cannot have a bundle against the old positive sale.
+It must therefore take the second singleton. This is impossible
+for $y>A$. Indeed if $r\le A$, a competing second price below $r$
+requires $y\le A$ by the exchanged reserve bound. If $r>A$,
+the same price inequality requires $y\le q_{iY}(r)\le B_i$,
+where $iY$ is the order with the second good first.
+It follows that $B_i+s\le A$.
+
+Raise $B_i$ slightly at fixed $P_i,C_i$, preserving the premium.
+New first awards require $x>P_i$ and replace a second singleton,
+so neither an opposing first singleton nor an opposing bundle
+can interfere. Second demand cannot increase. The revenue
+derivative is
+\[
+ (2-3B_i)(P_i+s)-3s^2/2\ge 3sP_i+3s^2/2>0 .
+\]
+Rational increments on measurable sets and simultaneous repair
+give the contradiction.
+\end{proof}
+
+
+\setcounter{corollary}{8}\begin{corollary}[The remaining obstruction on a full band]\label{cor:bandform}
+Write $S(x,y)$ and $D_2(x,y)$ for the opponent's bundle and
+second singleton prices, respectively. For some $\rho>0$, on almost
+every $0<t<A+\rho$, $0<r<1$,
+\begin{align*}
+ \max(A,P_i(t,r))&=\max(A,q_i(t),m(t,r)),\\
+ m(t,r)&=\esssup\{x>A:S(x,y)<t+r,\ S(x,y)-D_2(x,y)<t\}.
+\end{align*}
+The supremum uses area in $(x,y)$, with zero for a null set.
+In particular the truncated first price has a version nondecreasing
+in both rival coordinates on the band.
+\end{corollary}
+\begin{proof}
+The preceding corollary and monotonicity up to $A$ give the
+lower bound involving $q_i(t)$. At $x>\max(A,P_i(t,r))$ the
+opposing first singleton has nonpositive surplus almost everywhere.
+The two strict inequalities in $m$ would make the rival strictly
+prefer the bundle against a positive purchase. This proves the
+other lower bound.
+
+If the price exceeds the right side, lower it by a sufficiently
+small amount holding $B,C$ fixed. A new first singleton requires
+$x$ above the right side. An opposing first purchase is impossible
+there by the two tests, and second demand only decreases.
+At a crossed price $p$ the singleton can win for
+$0<y<d=\min(1,C-p,1-p+B)$ on a section of width
+$1-p-(y-B)_+$. The right edge and interior give gain rate
+\[
+           \int_0^d[3p-2+3(y-B)_+]\,dy .
+\]
+The top edge cannot lose. This is positive at almost every
+crossed price since $p>A$ and $d>0$ after leaving a possible
+zero-width endpoint. Integrate in $p$ to contradict optimality.
+Both suprema increase weakly with the relevant rival values.
+\end{proof}
+
+\subsection{A global lower bound for the bundle price}\label{sec:Ebundle}
+Write
+\[
+        b_*=(4-\sqrt2)/3,\qquad L_*=b_*-A .
+\]
+These are the bundle price and the upgrade price in the single-buyer
+uniform monopoly menu. The argument below extends the bundle floor
+of Theorem 278 of Atashbar (2026a) to arbitrary premiums. The key
+point is that a change involving a small fraction of the second
+item requires control of only a short interval of first values.
+A large second value can be handled directly by the price of
+the competing bundle.
+
+\setcounter{theorem}{8}\begin{theorem}\label{thm:bundlefloor}
+Under the assumptions of Theorem~\ref{thm:reserve}, both bidders satisfy
+\[
+                    C_i(t,r)\ge b_* \qquad\text{almost everywhere}.
+\]
+More generally let $b_*\le c_0<1$. If in every order the essential
+lower limit of $C$ on the pure strip as $t\downarrow A$ is at least
+$c_0$, then almost everywhere
+\[
+          C_i(t,r)<c_0\quad\Longrightarrow\quad
+                   t,r,P_i(t,r),B_i(t,r)\le A .
+\]
+\end{theorem}
+
+\begin{proof}
+\textbf{The limiting price.}
+The hypothesis about the pure strip always holds for $c_0=b_*$.
+Indeed $P\to A$, $B\le A$ there by Theorem~\ref{thm:reserve}. In the
+limit the no-sale set lies in $[0,A]^2$ below the bundle line.
+The area at price $b_*$ is $A^2-(2A-b_*)^2/2=1/3$, and at
+a strictly smaller price it is smaller. This proves the assertion
+by compactness.
+
+\paragraph{Low prices require two low rival values.}
+Fix a regular report $(t,r)$ with $t>A$, and suppose its bundle
+price $C<c_0$. Choose regular pure reports with first value
+$u\downarrow A$, $u<t$, in this same order. At such reports,
+$P=q_i(u)>A$ tends to $A$, $\ell\le A$, and
+$\liminf(P+\ell)\ge c_0$. Lemma~\ref{lem:contact} and small
+neighborhoods of $(P,\ell)$ therefore give a positive area of
+reports $(x,y)$ satisfying
+\[
+   A<x<A+\rho,\qquad 0<y<A+\rho,\qquad x+y>C,\qquad
+                        P_j(x,y)<u ,
+\]
+with $\rho$ from Corollary~\ref{cor:fullband}. The rival's menu there is discounted,
+so at $(t,r)$ it must give the first item to the rival.
+But $B\ge1/3$ implies $C-B<A<x$, so the forward bundle beats
+both empty and the second singleton. This forces both first
+awards. Thus $t\le A$, and the exchanged argument gives $r\le A$.
+
+\paragraph{A singleton above $A$ would create an improving lottery.}
+Suppose $C<c_0$ and $P_i(t,r)>A$. Write $P=P_i(t,r)$.
+By Corollary~\ref{cor:bandform} and $q_i(t)\le A$ we have
+$m(t,r)=P$. For $A<x<d<P$ there is consequently a positive
+area of witnesses $(u,z)$ with
+\begin{equation}\label{eq:witness}\tag{E.6}
+ u>d,\qquad S(u,z)<H<t+r,\qquad S(u,z)-D_2(u,z)<t
+\end{equation}
+for some $H<t+r$, using a countable union. Here $S,D_2$ are
+the rival's prices as in Corollary~\ref{cor:bandform}.
+
+Choose $(x,y)$ in the positive-area region
+\[
+          A<x<\min(P,A+\rho),\qquad C-x<y<c_0-x .
+\]
+We may take $x$ as close to $A$ as needed and $d$ strictly
+between $x$ and $P$. Here $0<y<1/3$. The forward buyer takes
+the bundle at $(t,r)$, since $x<P$, $y<B$ and $x+y>C$.
+Write $p=P_j(x,y)$ and $S=S(x,y)$ for this reverse menu.
+By the preceding paragraph $S\ge c_0$ and by capacity
+$S\ge t+r$. The reverse menu is discounted by Corollary~\ref{cor:fullband}. By Corollary~\ref{cor:bandform} applied in reverse,
+\[
+                p=q_j(x)>A .
+\]
+Indeed a reverse witness with first coordinate above $A$ would
+require a forward bundle price below $x+y<c_0$, which the
+preceding paragraph excludes. Shrink the interval of $x$ so
+$p<A+\rho<1$ and $p<c_0$, using $q_j(A+)=A$.
+
+Fix $0<a<S-p$ with $p+a>H$. Offer the rival the additional
+allocation $(1,\theta)$ for payment $p+\theta a$ at this
+reverse menu. At rival values $(v,w)$ a new strict winner
+satisfies
+\[
+            w>a,\qquad v>p-\theta>A,\qquad v+w>H
+\]
+for $0<\theta<\min(1,p-A,p+a-H)$, by comparison with the
+original first singleton and empty. If $v>p$ the old rival
+already took the first item by discount. No competing bundle
+was possible and $y<1/3$ excludes the competing second singleton.
+It remains to consider $p-\theta<v\le p$.
+
+For almost every such $(v,w)$ with $w\le A$, the forward menu
+is discounted since $v<A+\rho$. Against almost every witness
+in \eqref{eq:witness} the rival at $(v,w)$ must take the first
+item, since its bundle beats empty and its second singleton.
+Thus $P_i(v,w)\ge d$ almost everywhere on this region by
+discount and capacity on the product with the positive-area
+witness set. If $w>A$, the same rival must even take the bundle
+against the witnesses. Indeed $P_j(u,z)>A$ since $u>d>A$,
+and hence
+\[
+           S(u,z)-P_j(u,z)<H-A<t+r-A\le A<w.
+\]
+This again forces $P_i(v,w)\ge d$, even for a premium forward
+menu, since a profitable first option would imply a nonempty
+sale. In both cases $x<d$, $y<1/3$ and $x+y<c_0\le C_i(v,w)$
+show the forward buyer demands nothing. This verifies feasibility.
+
+For clarity, on the old rival first singleton region the utility
+gain rate is $(w-a)_+$. The region has width $1-p$ below
+$S-p$ and zero above, by discount. The right edge contributes
+at least the integral of this rate below $S-p$ and the top edge
+cannot lose. Formula~\eqref{eq:edge} gives a gain rate of at least
+\[
+                    (3p-2)(S-p-a)^2/2>0 .
+\]
+All arguments hold on regular slices. One may fix rational
+$d,H$ on a smaller interval of $x$ and test rational $a,\theta$.
+The positive-area set of improving reverse menus contradicts
+conditional optimality. Thus $P\le A$ and by exchange $B\le A$.
+
+Finally at $C<b_*$ both singleton prices are at most $A$,
+contradicting the no-sale area as in the first paragraph.
+\end{proof}
+
+
+\subsection{Uniform separation above the reserve}\label{sec:Esep}
+
+We now prove that one can use $c_0>b_*$ in
+Theorem~\ref{thm:bundlefloor}. The argument rederives the part of the
+common threshold theorem of Atashbar (2026a) needed here, using the new
+reserve and bundle floor. This avoids assuming the earlier analytical
+threshold theorem. We use its integer witness as a fourth
+computation, with the two checks specified in Section~\ref{sec:Efields}.
+
+For each order let $M_i$ be the smaller of $A$ and the essential
+infimum of $P_j(x,y)$ on the set
+\[
+        D_X=\{x>A\}\cup\{x>L_*,\ x+y>b_*\}.
+\]
+This is the first-item demand region of the menu $(A,A,b_*)$.
+Put $M=\min_i M_i$. On pure reports $t<M_i$ this menu is feasible,
+and the optimal auction offers exactly this menu there. In fact this
+last assertion holds whenever the monopoly menu is feasible at
+$t,r\le A$ with $t+r<b_*$. By Corollary~\ref{cor:bandform} applied
+twice and the global bundle floor, both prices are then at most
+$A$. A premium has revenue at most $1/2$ by decreasing the
+premium to zero in the revenue formula of Corollary~\ref{cor:fullband}.
+For a discount we can increase both prices to $A$ numerically,
+since $C\ge b_*>A$. Now $F(A,A,C)$ decreases strictly from its
+maximum at $b_*$ to $C=2A$, by the polynomial in Lemma~\ref{lem:prem},
+and the maximum exceeds $1/2$. Hence the optimal menu is $(A,A,b_*)$.
+For the pure assertion $t+r<R$ and $r<1/3$, so the sole competing
+first purchase avoids $D_X$.
+
+\setcounter{lemma}{12}\begin{lemma}\label{lem:discountlow}
+Every discounted price for a singleton is at least $15/32$.
+Consequently a first price strictly below $15/32$ requires
+the second rival value above $A+\rho$ almost everywhere, for
+some common $\rho>0$.
+\end{lemma}
+\begin{proof}
+Write $p,b$ for the prices and $d=p+b-C\ge0$, $k=p-d$.
+Suppose $p<15/32$. For $d>0$ raise $p,C$ by $\epsilon$,
+keep the second singleton and empty, and add the two offers
+\[
+ (1-\epsilon/d,0)\ \text{at}\ p-\epsilon k/d,\qquad
+ (1-\epsilon/d,1)\ \text{at}\ C-\epsilon k/d .
+\]
+For $0<\epsilon<d$ they leave a nonbuyer of item one unchanged,
+up to ties. Indeed below $x=k$ both are dominated, and above
+$k$ the best utility among offers containing item one falls
+by $\epsilon\min(1,(x-k)/d)$. A buyer previously taking just
+item one cannot gain the second since $y\le C-p\le b$.
+This is a feasible reduction of allocations. For $d=0$ just
+raise the two prices together.
+
+At level $0<s<1$ the limiting utility loss divided by $\epsilon$
+exceeds $s$ on the old first demand with $x>k+ds$.
+Its area is
+\[
+ 1-p+(1-b)d+d^2/2-(1-b)ds-d^2s^2/2
+\]
+by the vertical sections. Its right and top lengths are
+$1$ and $1-k-ds$ respectively, with the same limiting lengths
+at separation. Integrating three times the area minus these
+lengths gives revenue derivative
+\[
+  1-2p+(1-3b/2)d+d^2\ \ge\ 1-2p-1/16>0.
+\]
+This proves the price bound. If a first price were smaller
+with first rival value at most $A$ and second rival value below
+$A+\rho$, the second price
+would exceed $A$ by $pb\ge1/3$, forcing discount by Corollary~\ref{cor:fullband}. If the first coordinate exceeds $A$, the reserve
+already excludes a low price.
+\end{proof}
+
+\setcounter{lemma}{13}\begin{lemma}\label{lem:localtilt}
+In every order $P_j(x,y)>16/25$ almost everywhere on $y<M$.
+Moreover $M<23/36$.
+\end{lemma}
+\begin{proof}
+Write $p,b,c$ for this menu and $(v,w)$ for its customer's
+values. A second award replacing a first purchase is safe if
+$w>L_*$ and $v+w>b_*$. The opposing second singleton price
+is at least $M$ there and an opposing bundle was impossible.
+Suppose $p\le16/25$. In a discounted menu, raising $p$ slightly
+can add the second good only through the bundle, giving
+$w>c-p-\epsilon>L_*$ and $v+w>c\ge b_*$. This is profitable.
+For a premium $s=c-p-b>0$ we have $x\le A$ and $b\le A$
+by the reserve and Corollary~\ref{cor:fullband}, so $p\ge1/2$.
+Put $d=b_*-p\in(L_*,0.362)$ and $U=b+s$. Since $b>d$,
+replace the first singleton plane by the maximum of
+\[
+        v-p-\epsilon(U-d),\qquad v-p+\epsilon(w-U).
+\]
+The bundle dominates both above $U$. First sales can only
+decrease. On new second awards $v>p$ and $w>d$, including
+a switch to the second singleton or bundle, so they are safe.
+The derivative of revenue is
+\[
+ \int_0^U (U-\max(w,d))[2-3p-3(w-b)_+]\,dw
+       =\tfrac12[(2-3p)(U^2-d^2)-s^3].
+\]
+Nonpositivity bounds $A-p$ by $s^3/[3(U^2-d^2)]$.
+This ratio increases up to $s=1-p$, since $b>d$.
+There $(b+1-p)^2-d^2>(25/48+0.36)^2-0.362^2>0.64$
+with the first inequality understood using $d<0.362$.
+Starting with $p\ge1/2$ and iterating
+$p\ge A-(1-p)^3/1.92$ three times gives $p>16/25$.
+
+If $M\ge23/36$, any report in $D_X$ gives a reverse first
+price at least $23/36$. The same follows when its second
+coordinate is below $23/36$ by the preceding calculation.
+On rival reports with both values below $23/36$ and sum below
+$R$, the monopoly response is feasible since both reverse
+singletons avoid the corresponding monopoly demands and the
+bundle is impossible. The uniqueness calculation at the start
+of this section forces that response. These are exactly the
+conditions for the fourth certificate in Section~\ref{sec:Efields},
+a contradiction.
+\end{proof}
+
+\setcounter{theorem}{9}\begin{theorem}\label{thm:common}
+The four thresholds $M_i$ coincide, with common value $M<23/36$.
+There exists $\beta>0$ such that almost everywhere
+\[
+      C_i(t,r)<b_*+\beta\quad\Longrightarrow\quad
+             \max(t,r,P_i(t,r),B_i(t,r))\le A .
+\]
+\end{theorem}
+\begin{proof}
+Suppose the thresholds differ. Fix an order with threshold
+strictly above $M$ and another with threshold $M$.
+On a right interval at $M$, at a common pure report the first
+order offers $f=(A,A,b_*)$. The other offers a discount
+$g=(A,B,C)$ by Theorem~\ref{thm:reserve}. The common zero set has
+area at least $1/3$, already the entire zero area of $f$.
+Thus $B=A$, since otherwise a positive area of that set would
+be lost. We have $C>b_*$ since $D_X$ now meets $E_g(t)$ in
+positive area. Write $c=C$. It is a nondecreasing function of
+$t$ up to null sets by the strictly decreasing formula for
+$F(A,A,c)$ and nesting of the constraints.
+
+If $M<15/32$, restrict to $t<15/32$. By
+Lemma~\ref{lem:discountlow} the prohibition for $g$ lies at heights
+above $A$. Lower $B,C$ together a little. The first threshold
+there stays $C-B$, so this is feasible. It strictly increases
+revenue by $F_B=0$ and $F_C<0$. Hence $M\ge15/32$.
+
+\paragraph{Comparing the monopoly menu with its first change.}
+Restrict to $t<16/25$, so by Lemma~\ref{lem:localtilt} all
+prohibitions for $g$ have $y\ge M$. Let
+\[
+ K(c)=\{x,y<A,\ b_*<x+y<c\},\quad
+ \mu(c)=\frac1{|K(c)|}\int_{K(c)} y\,dx\,dy
+       = A-\frac{(A-L_*)^3-(2A-c)^3}
+                    {3((A-L_*)^2-(2A-c)^2)} .
+\]
+If $\mu(c)<M$, choose $\mu(c)<a<M$. In the sum of $f$ and $g$
+subtract $\delta(A-a)$ from every pair of planes using the
+$f$ bundle. In its pairing with empty in $g$ add back
+$\delta(y-a)$. This is a legal convex menu in sum units.
+The exceptional plane never exceeds the old maximum, since
+above $A$ the second singleton of $g$ covers its excess.
+Off the old $f$ bundle region an unchanged winner remains.
+On that region $f$ has no prohibition. At a prohibition for
+$g$, holding the $f$ component fixed, a best no-first choice
+in $g$ still beats any first choice, as the extra increment
+for empty is nonnegative there. Hence at most one first unit
+is awarded. Second units are free.
+
+The derivative from the common subtraction is zero by
+$F_C(A,A,b_*)=0$. The exceptional pair is active on $K(c)$
+with no upper-edge contribution. Thus the extra derivative
+is $3|K(c)|(a-\mu(c))>0$, impossible. The expression for $\mu$
+follows by triangle subtraction. It increases with $c$ by the
+ordering of the sums, and $\mu(1)<15/32$, $\mu(2A)<51/100$.
+Therefore $M<51/100$ and $c>1$ throughout this interval.
+
+\paragraph{Ruling out a large initial change.}
+Let $c_*$ be the right limit of $c$ at $M$, so $c_*\ge1$.
+Fix a small $\tau>0$ and take $h>0$ sufficiently small that
+$c_*\le c\le c_*+\tau^2$ almost everywhere on $M<t<M+h$.
+On this strip of pure reports decrease $B,C$ for the chosen
+order $g$ together by $\tau$. This preserves discount and
+$C-B$. Any newly competing first award needs $x>c_*-A$,
+$y<A$, and $c_*-\tau<x+y\le c_*+\tau^2$, since the old first
+threshold is unchanged for $y\ge A$. The reverse first price
+$p=P_j(x,y)$ must obey $M\le p<M+h$ by membership in $D_X$,
+and $y\ge M$ by Lemma~\ref{lem:localtilt}. Also $x\le A$
+by Theorem~\ref{thm:reserve}. Thus the area requiring reverse changes
+is at most $(\tau+\tau^2)(A-M)$.
+
+On this set of reverse reports with the indicated price range
+raise $p$ and the reverse bundle price by $h$ for a discounted
+menu. This only removes awards and, with $b$ the reverse
+second price and $d$ its discount size, the revenue derivative
+at crossed first price $p'$ is
+\[
+      1-2p'+(2-3b)d+3d^2/2\ge1-2p'-1/6.
+\]
+For a premium instead charge an entry fee $h$. Here $b\le A$
+by Corollary~\ref{cor:fullband}, as both reverse report coordinates
+are at most $A$. The fee loss rate is
+at most $3pb-1\le2p-1$ initially, since the no-sale set lies in $[0,p]\times[0,b]$. Along the fee change, the no-sale area is at most
+$(p+h)(b+h)$ and both upper edges remain active almost everywhere,
+so the rate is at most $2M-1+O(h)$.
+These changes suppress the reverse first singleton on the whole
+forward strip. No reverse bundle or second singleton can appear
+there and the reverse modifications add no purchases elsewhere.
+
+The forward gain per unit cut tends uniformly to at least $1/6$
+as $\tau\downarrow0$, since $-F_C(A,A,c)=3|K(c)|\ge1/6$
+for $c\ge1$ and $F_B=0$. Comparing total gain and loss, dividing
+by $h\tau$ and taking $h\downarrow0$ then $\tau\downarrow0$,
+optimality requires
+\[
+      \min(1/3,R-M)/6\le(2M-1+1/6)(A-M).
+\]
+The minimum accounts for the cap on the pure-strip width.
+The left side exceeds $0.051$ while the right side is at most
+$(0.02+1/6)(A-15/32)<0.037$. This proves the common threshold
+claim.
+
+Finally in every order $E_i(A)$ now contains positive area with
+$x>L_*$ and $x+y>b_*$, since $M_i<A$ and its part at $x>A$
+is null. Both strict inequalities hold with fixed positive
+margins on a smaller set of positive area. If pure prices along
+$t\downarrow A$ converged to $C=b_*$, the area argument in
+Theorem~\ref{thm:bundlefloor} would force $B\to A$. Then $C-B\to L_*$
+and all those reports would take the first good despite being
+prohibited. Thus the lower limit strictly exceeds $b_*$ in
+every order. Apply Theorem~\ref{thm:bundlefloor} with a common
+$c_0=b_*+\beta<1$.
+\end{proof}
+
+\setcounter{corollary}{9}\begin{corollary}[Allocation beyond the pure strip]\label{cor:wide}
+There are constants $\epsilon>0$ and $w_0>L_*=(2-\sqrt2)/3$
+such that when both first values lie in $(A,A+\epsilon)$ and
+both second values lie in $(0,w_0)$, exactly one bidder buys
+the first item and neither buys the second, almost everywhere.
+\end{corollary}
+\begin{proof}
+Shrink $\beta$ so $b_*+\beta<1$ and take $w_0=L_*+\beta/2$.
+For $A<t<A+\epsilon$, $r<w_0$ we may require $t+r<b_*+\beta$
+and $q_i(t)<A+\beta/2$ in every order. A bundle witness in
+Corollary~\ref{cor:bandform} with $x>A$ is impossible by
+Theorem~\ref{thm:common}. Thus $P_i=q_i(t)$ and
+$C_i-P_i>b_*+\beta-A-\beta/2=w_0$, since $C_i\ge b_*+\beta$.
+The other value is below both this upgrade and $1/3\le B_i$.
+Only the first singleton or empty can win. Now apply
+Theorem~\ref{thm:inverse} after reducing $\epsilon$ again.
+\end{proof}
+
+
+\subsection{Continuous revenue certificates}\label{sec:Efields}
+This section supplies the numerical parts of
+Lemmas~\ref{lem:exclusions} and~\ref{lem:localtilt}.
+All computations bound integrals on the original unit cubes. The
+cells specify a field to integrate, with no discretization of the
+buyers' reports or incentive constraints.
+
+\subsubsection{A bound for arbitrary truthful mechanisms}
+Write $N=36$, $D=10^8$, $L=10^6$ and $S=10^{10}$ locally.
+Let $(i,j)$ be the zero-based buyer cell and $(k,l)$ the zero-based
+rival cell. For each bidder and rival report choose a matrix of
+integers $H$ on the own grid vertices, zero at boundary vertices.
+On the vertical face at $i/N$ define the normal component
+\[
+ F^1_{ij}=b_{ij}+(H_{i,j+1}-H_{i,j})/D,\qquad
+ b_{ij}=\frac{3i}{2N}-\frac N2
+ \begin{cases}
+ 0&i=0,\\
+ 1/i&i>j,\\
+ i/[j(j+1)]&0<i\le j .
+ \end{cases}
+\]
+Interpolate linearly across the cell in the first coordinate.
+For the second coordinate exchange $i,j$ and use $-H^{\mathsf T}$
+with the physical rival report fixed. Traces on lower and upper
+faces are zero and one respectively, and interior normal components
+agree. Mixed differences of $H$ cancel in the divergence. For
+the term in cases the forward differences in the two components
+cancel off the diagonal, vanish on its positive cells, and are
+both one at $(0,0)$. Hence the divergence is three except in that
+first cell, where it is $3-N^2$. Integration by parts in own
+coordinates gives, for utility $f$ and allocation $X$,
+\[
+       \int F\cdot X-{\cal L}(f)=\int(3-\operatorname{div} F)f\ge0 .
+\]
+This step uses individual rationality and the envelope identity.
+
+Round each $b_{ij}$ upward to mesh $1/D$; this preserves the inequality since allocations
+are nonnegative. On any original
+own-coordinate interval where the resulting affine score decreases,
+replace it by its mean. This preserves the inequality since the
+allocation is nondecreasing in that coordinate, so its covariance
+with the decreasing score is nonpositive. Perform this operation
+before further subdivision. On an area where first awards are
+forbidden the corresponding score may then be set to zero.
+
+Suppose conditional revenue is also bounded by $c$ at this rival
+report. For a supplied integer $0\le h\le L$, multiply \emph{both}
+own scores by $1-h/L$ and add $(h/L)c$ to the bound. This is a
+convex combination of the two conditional bounds. Use $h=0$ when
+no cap is specified. Sum over bidders and integrate. For each good,
+capacity bounds its total score contribution by the maximum of
+zero and the two scaled scores. No symmetry of the mechanism has
+entered this calculation.
+
+\paragraph{Exact integration.}
+Within a product subcell the two scores of a given good are
+independent uniforms on affine endpoint intervals $[a,b],[c,d]$,
+possibly points. In units clearing endpoint denominators, put
+$z=\max(0,b,d)$. Their expected maximum with zero is
+\[
+       z-\int_0^z\Phi_{a,b}(t)\Phi_{c,d}(t)\,dt ,
+\]
+where $\Phi$ is the uniform distribution function. Integrate the
+piecewise quadratic exactly and round the result up to mesh $1/S$
+in these units. The second implementations start from
+$\mathbb E[Y_+]+\mathbb E[(X-Y_+)_+]$, using a difference of
+squares after the first integration and cubics after the second.
+Point intervals use the corresponding exact limits. Finally multiply
+by the subcell volume and restore units. These computations use
+integers and fractions throughout.
+
+\subsubsection{Three families of fields}
+All witness files here are zlib-compressed signed little-endian
+32-bit integers in lexicographic order, last index fastest.
+Orient each cited wedge with the indicated good first.
+The cells for the exchanged good have the two coordinates exchanged.
+The conditions on own cells below use upper endpoints so the
+excluded sets hold up to null boundaries.
+
+\paragraph{Four orders.}
+In \prog{reserve/certificates/sym22.z} the first entries give $h$ for
+$k\ge24,\ l<k-6$ in order, a subset of $\mathcal W(A)$.
+Use those weights also for the transposed region and the other
+bidder. The cap is $4977/10000$. Set the first score to zero
+on $i<22,\ i+j+2\le42$ in its region by \eqref{eq:band}.
+The remaining integers are the strict upper triangle of an
+antisymmetric matrix of size $N(N-1)$ with zero diagonal.
+Its row $(i-1)N+k$ and column $(j-1)N+l$ give $H_{ij}$
+at interior vertices. This representation gives the same bound
+for the two goods. The integrated weight per order is
+$11761/8100000$.
+
+\paragraph{Small premiums and the limiting separate menu.}
+Relabel the affected order as the first bidder and first good.
+Split cell 24 after $3/50$ of its width, i.e.\ at $A+1/600$.
+Use $k\ge24,\ l<k-7$ above that cut, a subset of
+$\mathcal W(A+1/600)$, and its transpose.
+In \prog{reserve/certificates/small.z} the first $2N^2$ entries give $h$ by
+bidder and physical rival cell, ignored outside the indicated
+regions. The remaining array gives $H$ with dimensions
+$(2,35,35,36,36)$ indexed by bidder, interior own vertices and
+physical rival cells. These matrices apply on the entire domain.
+Only in the affected order set the first score to zero on
+$i<23,\ i+j+2\le45$ by \eqref{eq:banp}. The cap there is
+$17/36-s/3$. In the other three orders it is
+$4977/10000+17s/100$. The integral of the weight in the first
+region is $259159009/16200000000$ and in the remaining three
+combined it is $767612513/32400000000$. The bound is affine
+in $s$, so its two endpoint checks suffice.
+
+\paragraph{Larger premiums.}
+Use the same affected order. For $j_0=17,\ldots,71$ and
+$j_0/200\le s\le(j_0+1)/200$ set
+\[
+ a=\frac{\lceil3600(A+D((j_0+1)/200))\rceil}{3600},\qquad
+ d=\lfloor36(1/(3a)-a)\rfloor ,
+\]
+where $D(\cdot)$ is the function of Lemma~\ref{lem:exclusions},
+nondecreasing by differentiation. The size bound $s<9/25$
+suffices. On $v>a,\ l<k+d$ in the affected order we are inside
+$\mathcal W(A+D(s))$. Use the same first-score prohibition as
+for small premiums and cap revenue by
+\[
+       17/36-\frac{j_0}{200}
+       \begin{cases}1/3&j_0<27,\\1/4&j_0\ge27.\end{cases}
+\]
+In \prog{reserve/certificates/large431.z} the first 270 entries give weights on
+$k\ge24,\ l<k-7$, followed by one $35$ by $35$ interior matrix
+per listed cell. Use them only above the cut and within the
+indicated wedge cells. Elsewhere, including for the other bidder,
+use the triangular field \prog{certificates/stream.z}
+with zero weights. Its original integral is below $0.877964$.
+One implementation subtracts the guaranteed savings from this
+rounded ceiling, subtracting one rounding unit from each old
+rounded-up cell value when lower bounding the savings. The other
+recomputes the absolute integral, including both portions of
+each split cell.
+
+\subsubsection{The active threshold check}
+For completeness this fourth test reproduces the integer witness
+of Theorem 93 of Atashbar (2026a). Suppose $M\ge23/36$. After
+the same rounding and averaging, take the triangular field
+\prog{reserve/certificates/newfield.z} and add $z_{ijkl}/D$ to the first score,
+and $z_{jilk}/D$ to the second, where \prog{reserve/certificates/prices.z} stores
+$z$ in row-major order. Use bidder exchange for the other field.
+The first singleton alone is impossible in the following cells
+by Lemma~\ref{lem:localtilt} and the monopoly response calculation.
+\begin{align*}
+ &i<23,\qquad
+       [l<23\ \text{or}\ (k\ge8,\ k+l\ge32)],\\
+ &k<23,\quad l<23,\quad k+l\le27,\quad
+                  [i<24\ \text{or}\ j\ge8].
+\end{align*}
+Indeed $8/36>L_*$ and $32/36>b_*$ ensure membership in
+$D_X$ for the first line's second alternative. For the second line
+$(k+l+2)/36\le29/36<R$, and the monopoly menu sells the
+first singleton alone only at $x>A,\ y<L_*$. A bundle cannot sell for
+$i+j\le27$, since $x+y<29/36<b_*\le C$ by Theorem~\ref{thm:bundlefloor}. The two programs check
+$z_{ijkl}\ge0$ whenever the first singleton has not been excluded
+and $z_{ijkl}+z_{jilk}\ge0$ whenever $i+j\ge28$. Thus a
+deterministic allocation has nonnegative total correction on
+each bidder's purchased set. Integrating the maxima as before,
+once using the distribution functions and independently by
+exact Simpson integration on each quadratic piece, gives
+\[
+       \frac{1471794429624923374898178}{1679616000000000000000000}
+          <0.876908 .
+\]
+The programs \prog{reserve/code/check_threshold.py} and
+\prog{reserve/code/replay_threshold.py} adapt the original checkers of Atashbar (2026a) to the paths of this
+repository. These calculations are conditional on the
+displayed cell restrictions.
+
+\subsubsection{Results and interpretation}
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Restriction & First check & Independent replay\\
+\midrule
+All four orders & $0.876967642843$ & $0.876967642843$\\
+Small, $s=0$ & $0.876912936191$ & $0.876912936191$\\
+Small, $s=17/200$ & $0.876802020254$ & $0.876802020254$\\
+Largest of 55 interval bounds & $0.876936918152$ & $0.876936873281$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The table reports the three new tests. Each entry is rounded upward. Each is below $0.87697786058277$,
+itself strictly below the revenue of the feasible deterministic
+construction in Appendix~\ref{app:lower}. The program
+\prog{code/lower.py} checks this benchmark using
+rational arithmetic. This completes the numerical exclusions.
+Run \texttt{sh reserve/verify.sh} for the two sets of checks.
+The files under \prog{reserve/certificates/} include the individual
+interval results. The checks certify the arithmetic given the
+mathematical restrictions. The proofs of those restrictions are
+analytical.
+
+\paragraph{What remains.}
+The largest number in the table bounds only mechanisms subject
+to its indicated restrictions. None of these conditional ceilings, nor the threshold computation, is an
+upper bound on the revenue of every deterministic auction. The two-thirds reserve does not
+order a singleton price relative to every rival value above the
+reserve. The local inverse relation allows different schedules
+for the two bidders. Moreover, the bundle obstruction in
+Corollary~\ref{cor:bandform} leaves room for different bundle prices
+and for premiums outside the proved region. To establish strict
+necessity of lotteries one still has to rule out all deterministic
+optimizers consistent with these restrictions, or to refute it by
+exhibiting one attaining unrestricted revenue. The existence of a
+best deterministic auction used in that equivalence follows from Proposition~\ref{prop:selectdet}.
 
 \setcounter{section}{10}
 \renewcommand{\thesection}{\arabic{section}}
@@ -2805,8 +4563,7 @@ data are added and the sentences on Okada and Mikami (2026) and Thelen (2026) ar
 program of Appendix~\ref{app:upper} was rerun from a copy that reads its input array already decompressed;
 its two outputs agree with the stored ones digit for digit. For version~1.1 the added text was again
 read in separate readings, one for each part, and every quick check of \prog{verify.sh}, including those of the ten new programs, was run
-again from a copy and gave the stored outputs; the threshold program, unchanged since version~1.0
-together with its input and output, was not run a second time. These readings led to further
+again from a copy and gave the stored outputs; the threshold program, unchanged since version~1.0 together with its input and output, was not run a second time. For version~1.2 the new appendix was read in two separate readings, one for each half, and the three supplementary notes in a third; the eight checks of \prog{reserve/verify.sh} were run again from a copy and gave the stored outputs. These readings led to further
 corrections: the abstract now names the class of auctions, states that the threshold rule needs a positive
 penalty, says that nested limits specify the deterministic and the least-randomized optimal auctions, and
 states the grid convention of the finite examples; the coupling of purchases after
@@ -2819,8 +4576,7 @@ its near-tie step is written out; a threshold in the proof of Theorem~\ref{thm:t
 Section~\ref{sec:accuracy} the nearest-integer step of the one-dimensional test is corrected, the remark on
 subgroups is restricted to what is proved, the lottery frequency in Corollary~\ref{cor:orbitgap} is
 defined and two steps of the payment bound are written out; the robustness check of
-Appendix~\ref{app:lottery} says that its density is constructed; and Appendix~\ref{app:source} names the
-two supplementary notes and their assumptions. The author has read the statements of the results and
+Appendix~\ref{app:lottery} says that its density is constructed; and Appendix~\ref{app:source} names the two supplementary notes and their assumptions. The readings of version~1.2 led to the following corrections in Appendix~\ref{app:reserve}: the bidder whose first singleton price defines the prohibited set is named; in the proof of Lemma~\ref{lem:prices} the joint decrease of the two upgrades is stated; in the proof of Lemma~\ref{lem:prem} the case $H<A$ of the edge derivative is named and the intermediate prices are said to be used only as values of a polynomial; the two bounds on the onset value in the proof of Theorem~\ref{thm:reserve} are derived separately; the proof of Lemma~\ref{lem:exclusions} says that its contradictions rest on certified integer computations; the menu $(A,A,b_*)$ of Section~\ref{sec:Esep} is derived as the menu of the optimal auction rather than as the unique best deterministic reply; the lower bound on the upgrades at the start of Section~\ref{sec:Elocal} is derived; the constant of Corollary~\ref{cor:twosided} is renamed $M_0$, so that $M$ denotes only the common threshold; Corollary~\ref{cor:fullband} is cited by number; the common value of the four thresholds is stated; the rounding of the field weights, the fee loss rate in the proof of Theorem~\ref{thm:common} and a bundle exclusion in the threshold check are justified; and the conditional revenue ceilings are said not to bound every deterministic auction. The three supplementary notes of version~1.2 were corrected likewise: one title now states the result, the hypotheses of the two premium comparisons are completed, a tilted plane and a missing bound are written out, a displayed implication is made unambiguous, the reply whose limiting revenue is used is named, and the cited lemma of an earlier note is located. The author has read the statements of the results and
 followed the overall structure of the proofs, but has not checked every argument line by line. The
 line-by-line verification was delegated to a second AI system, \mbox{Claude Fable~5.2}, which checked the
 arguments in separate readings and corrected them where needed. The author is responsible for the content
@@ -2842,7 +4598,7 @@ Propositions~\ref{prop:threebythree} to~\ref{prop:eight}, the completeness of th
 checked by reading the enumeration ranges, which the slice test justifies. Every number that a program of the repository produces was recomputed and agrees with
 the text. Two numbers are quoted and are not produced by a program of the repository: the Bayesian interval
 of Section~\ref{sec:bench}, taken from Atashbar (2026b), and the value $0.8765143484197$ for Jiarui Fang's
-earlier rule in Appendix~\ref{app:source}, taken from Atashbar (2026a). The proofs have not been formally
+earlier rule in Appendix~\ref{app:source}, taken from Atashbar (2026a). In Appendix~\ref{app:reserve} the bound $0.876908$ of the threshold check is the revenue of the feasible auction of Atashbar (2026a), taken from that text; the programs only test the computed bound against it. The proofs have not been formally
 verified.
 \begin{itemize}
 \item Theorem~\ref{thm:main} (construction and global optimality): proved in Sections~\ref{sec:incentives}
@@ -2898,6 +4654,23 @@ one-buyer, two-good menu is proved there by an explicit calibration.
 on three unequally spaced values and the revenue with lotteries on at most $k$ profiles (unnumbered) are
 computer-assisted, by \prog{code/check_unequal.py} and by \prog{code/frontier.py} with
 \prog{certificates/frontier.json.gz}. The robustness check outside the uniform model is analytic.
+\item Appendix~\ref{app:reserve}: all its statements are necessary conditions on a deterministic auction
+that attains the optimum for two bidders and two goods. Arguments of Atashbar (2026a) (its Theorems 87, 142,
+277 and~278 and the integer witness of its Theorem~93) are adapted with the variations written out, so no
+statement is conditional on a result of that text taken as a premise. Lemmas~\ref{lem:prices}
+to~\ref{lem:prem}, \ref{lem:jump} to~\ref{lem:rank} and~\ref{lem:compare}, and the price bound $15/32$ of
+Lemma~\ref{lem:discountlow}: proved; analytic. Lemma~\ref{lem:exclusions}: proved; computer-assisted, by \prog{reserve/code/check_reserve.py} and
+\prog{reserve/code/check_large.py} with their replays \prog{reserve/code/replay_reserve.py} and
+\prog{reserve/code/replay_large.py}, the certificates of \prog{reserve/certificates/} and the benchmark of
+\prog{code/lower.py}. Lemma~\ref{lem:localtilt}: proved; computer-assisted, by
+\prog{reserve/code/check_threshold.py} and \prog{reserve/code/replay_threshold.py}. Theorems~\ref{thm:reserve},
+\ref{thm:inverse} and~\ref{thm:bundlefloor}, Corollaries~\ref{cor:strict} to~\ref{cor:bandform} and the second assertion of Lemma~\ref{lem:discountlow}:
+proved; computer-assisted through Lemma~\ref{lem:exclusions}. Theorem~\ref{thm:common} and Corollary~\ref{cor:wide}:
+proved; computer-assisted through Lemmas~\ref{lem:exclusions} and~\ref{lem:localtilt}. Followed in outline
+only, not re-derived in full: the restoration and measurable selection of Section~\ref{sec:Ebasic}, the mixture
+step (accepted as standard), the smoothing step in the proof of Lemma~\ref{lem:jump}, the numerical steps of
+Lemma~\ref{lem:exclusions}, the contents of the witness files, the full algebra of the replay programs and
+their index convention, and the proof of the benchmark of Appendix~\ref{app:lower}.
 \end{itemize}
 
 \textbf{What remains open:} There is no finite stopping rule for the allocation at an arbitrary report in
@@ -2910,8 +4683,7 @@ not know whether a deterministic auction attains the optimal revenue in the cont
 problem; a bidder-symmetric optimizer there must use lotteries (Theorem 67 of Atashbar, 2026a, through computer-assisted steps), but an asymmetric
 deterministic optimum is neither proved nor excluded, and neither averaging over permutations nor the finite
 examples of Appendix~\ref{app:lottery} answer it. The two supplementary notes named in
-Appendix~\ref{app:source} derive necessary price restrictions for such an optimum under stated premises and
-leave the question open.
+Appendix~\ref{app:source} derive necessary price restrictions for such an optimum under stated premises and leave the question open. The same holds for Appendix~\ref{app:reserve} and its three supplementary notes: their necessary conditions do not decide whether a deterministic auction attains the optimum.
 
 \textbf{Limits:} The results cover any finite numbers of bidders with additive values and of goods, with
 values independent and uniform on $[0,1]$, dominant-strategy incentive compatibility and participation
@@ -2928,13 +4700,13 @@ and~\ref{cor:intensity} are for two goods; the finite enumeration behind Theorem
 exponential, and no claim is made that it resolves a gap of the size of the numerical examples at practical
 cost. Proposition~\ref{prop:noquant} concerns a single representative map and does not preclude other
 deterministic approximations. The robustness check of Appendix~\ref{app:lottery} gives one constructed
-density, not every smooth density.
+density, not every smooth density. The conditional revenue ceilings of Appendix~\ref{app:reserve} and its threshold computation bound only auctions subject to the stated restrictions; they do not bound every deterministic auction.
 
 \textbf{Programs and saved outputs:} The repository root holds \prog{code/} (the programs),
 \prog{certificates/} (the certificates and expected outputs), \prog{audit/} (the comparison with the source
 repository) and \prog{verify.sh}, which runs all checks and compares each output with the stored one;
 \prog{paper/} holds this text. The checks need a POSIX shell and \prog{diff}. The quick checks
-(\prog{sh verify.sh quick}) use Python~3.11 or later and its standard library and take about a quarter of an
+(\texttt{sh verify.sh quick}) use Python~3.11 or later and its standard library and take about a quarter of an
 hour on one thread, of which \prog{code/check_grids.py} takes about five minutes; the full
 run adds the threshold program (C++17 with OpenMP and zlib), whose two runs took 23 and 79 seconds on eight
 threads. \prog{code/scores.py} computes graph walks,
@@ -2959,8 +4731,7 @@ unequally spaced values; and \prog{code/check_upper.py} and \prog{code/check_wid
 \prog{certificates/stream.z}, give the field bound and the savings of the supplementary note
 \prog{supplements/singleton_floor.tex}. The grid certificates \prog{certificates/grid_2_2_4.json.gz} to
 \prog{certificates/grid_2_2_7.json.gz} of version~1.0 were replaced by integral witnesses with the same values.
-\prog{verify.sh} compares nine outputs with the stored ones. Their saved outputs are in
-\prog{certificates/}.
+\prog{verify.sh} compares nine outputs with the stored ones. Their saved outputs are in \prog{certificates/}. The programs of Appendix~\ref{app:reserve} are in the folder \prog{reserve/}: \prog{reserve/code/check_threshold.py} and \prog{reserve/code/replay_threshold.py} give the threshold check of Lemma~\ref{lem:localtilt}; \prog{reserve/code/check_reserve.py}, \prog{reserve/code/check_large.py}, \prog{reserve/code/replay_reserve.py} and \prog{reserve/code/replay_large.py} give the bounds of Lemma~\ref{lem:exclusions} and the table of Appendix~\ref{app:reserve}; their certificates are in \prog{reserve/certificates/}, and \prog{reserve/search/} holds the optional search programs. \texttt{sh reserve/verify.sh} runs eight checks, including \prog{code/lower.py} and \prog{code/check_upper.py}, and compares each output with the stored one. They use Python~3.11 or later and its standard library only; each check takes between about half a minute and five minutes.
 
 \textbf{Earlier work:} The one-good result of Section~\ref{sec:bench} is the uniform auction of Myerson
 (1981), and the one-buyer, two-good menu verifies the calibration in Annex~E.2 of Atashbar (2026a). The
@@ -2989,6 +4760,17 @@ inclusion added to its proof, and that Appendix~\ref{app:source} now refers to S
 calibration and to the two supplementary notes. The statement numbers of version~1.0 are kept, new statements
 take the next free numbers, and the benchmarks and this section are now Sections~\ref{sec:bench}
 and~\ref{sec:how}.
+
+\textbf{Changes from version 1.1:} Version~1.2 adds Appendix~\ref{app:reserve}, with
+Theorems~\ref{thm:reserve} to~\ref{thm:common}, Lemmas~\ref{lem:prices} to~\ref{lem:localtilt},
+Corollaries~\ref{cor:strict} to~\ref{cor:wide} and equations (E.1) to (E.6), and three supplementary notes,
+\prog{supplements/premium_onset.tex}, \prog{supplements/mixed_ranks.tex} and \prog{supplements/first_jump.tex},
+together with the programs and certificates in \prog{reserve/}. No statement of version~1.0 or~1.1 changed or was
+renumbered. Otherwise the abstract was shortened and gained one sentence on Appendix~\ref{app:reserve}; the
+introduction gained one sentence in the paragraph that lists the results and one in the reading guide; and in
+this section the account of the checks and corrections, the status list, the open question, the limits and the
+list of programs were extended; the command \texttt{sh verify.sh quick}, printed without its spaces in version~1.1, is now printed with them.
+
 
 }
 

@@ -1,0 +1,205 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks,hyperfootnotes=false,pdftitle={A comparison of the four bundle prices just above the monopoly threshold},pdfauthor={Tohid Atashbar}]{hyperref}
+\setlength{\emergencystretch}{3em}
+\makeatletter\g@addto@macro\UrlBreaks{\do\_}\makeatother
+\urlstyle{tt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\prog}[1]{\expandafter\nolinkurl\expandafter{\detokenize{#1}}}  % program paths
+\renewcommand{\labelitemi}{$\bullet$}
+\makeatletter   % title footnote marks: *, dagger, double dagger
+\renewcommand{\@fnsymbol}[1]{\ensuremath{\ifcase#1\or *\or \dagger\or \ddagger\else\@ctrerr\fi}}
+\makeatother
+\newcommand{\esssup}{\operatorname*{ess\,sup}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\lo}{\mathrm{lo}}
+\newcommand{\hi}{\mathrm{hi}}
+\allowdisplaybreaks[2]
+\title{\vspace{-3em}A comparison of the four bundle prices just above the monopoly threshold}
+\author{Tohid Atashbar\thanks{ORCID 0009-0006-9907-2777. The views expressed in this paper are those of the
+author and do not necessarily represent the views of the IMF, its Executive Board, or IMF management.}}
+\date{Supplement to version 1.2, 22 December 2026\\[1.2ex] {\normalsize This is ongoing work. For the most recent version, check \url{https://github.com/tatashbar/general-theory-optimal-multi-item-auctions}.}}
+
+\begin{document}
+\maketitle
+
+\noindent This note is a supplement to Appendix~E of the main text, Atashbar (2026), whose repository is
+\url{https://github.com/tatashbar/general-theory-optimal-multi-item-auctions}. It assumes what its scope paragraph says, and it has not yet been peer reviewed.
+
+\paragraph{Scope and dependencies.}
+Consider a deterministic optimizer among all randomized DSIC, ex-post IR
+auctions with two additive bidders and two goods, with independent
+uniform values. We use as premises the pure strip characterization,
+the common threshold $M$ and the simultaneous repair argument of the earlier paper of the author,
+\emph{A Revenue-Optimal DSIC Auction for Two Bidders and Two Items with Independent Uniform Values}, version 1.3,
+\url{https://github.com/tatashbar/revenue-optimal-dsic-auction-two-bidders-two-items/tree/7020d174044517f2403c779f59fd1a09c8bd0fb2}.
+The following comparisons adapt the source's mixture and tilt arguments
+under CC BY 4.0. They give necessary conditions only. The part of the common threshold used in Appendix E of the main
+text, Atashbar (2026), is rederived there as Theorem 10.
+
+Write $A=2/3$, $L=(2-\sqrt2)/3$, $q=A+L$, and $G(k)=5/6+3k^2/4$.
+The four physical orders arise by interchanging the bidders or the
+goods or both. Against a fixed pure report $(t,r)$, where
+$0<r<\min(1/3,\sqrt{2/3}-t)$, the reverse bidder can only buy
+the first good. Assume that $0<t<16/25$. By source Theorem 92
+there is no reverse demand for either good when $y<M$ in the
+buyer's coordinates $(x,y)$. Theorem 94 provides a right
+neighborhood of $M$ in which all four conditional menus have first
+price $A$, second price $B\le A$, and bundle price $C$ with $L<k=C-B$, $C\ge G(k)$, and $k<A$ on a possibly smaller
+neighborhood since $k-L\le K\sqrt{t-M}$. Their prices converge essentially
+to $(A,A,q)$ as $t\downarrow M$. The comparisons below apply
+wherever two orders have the specified menu form.
+
+\begin{theorem}
+Compare two physical orders on the pure strip with $t<16/25$
+and prices $(A,B_i,C_i)$ satisfying $B_i\le A$, $L\le k_i=C_i-B_i<A$
+and $C_i\ge G(k_i)$. Use subscripts $\lo,\hi$ for the smaller and
+larger values of $B,C,k$ separately. Put
+\[
+ z=A-k_{\hi},\qquad h=C_{\hi}-k_{\hi},\qquad
+ d=C_{\hi}-C_{\lo},\qquad
+ T_i(y)=\max\{k_i,\min(A,C_i-y)\}.
+\]
+Then for almost every such report,
+\begin{align}
+ \frac32 d z(z+d)
+ &\le (h-M)_+
+ \left[3z(C_{\hi}-q)+\frac32(k_{\hi}-L)^2-(2-3B_{\hi})k_{\hi}\right],
+ \label{eq:middle}\\
+ \int_{B_{\lo}}^{B_{\hi}}(M-y)\min_i T_i(y)\,dy&\le 0.
+ \label{eq:second}
+\end{align}
+In particular unequal second prices require $B_{\lo}+B_{\hi}\ge2M$.
+\end{theorem}
+\begin{proof}
+Relabel the optimal auction in the two specified orders and mix equally.
+Work in sum units, dividing by two at the end. Denote the two extreme
+thresholds by $T_1^*=\min_i T_i$ and $T_2^*=\max_i T_i$.
+The sum of the utilities is
+\[
+ U=\max\{b_0(y),x+b_1(y),2x+b_2(y)\}
+\]
+where
+\begin{align*}
+ b_0(y)&=(y-B_{\lo})_++(y-B_{\hi})_+,\\
+ b_1(y)&=\max\{-A,y-C_{\lo},2y-C_{\lo}-h\},\\
+ b_2(y)&=\sum_i\max\{-A,y-C_i\}.
+\end{align*}
+Indeed the two terms $y-A-B_i$ in the middle branch are dominated
+by $y-C_{\lo}$ by discount. The expression for its last term follows
+from $\min(C_1+B_2,C_2+B_1)=C_{\lo}+h$.
+The middle branch wins strictly on $T_1^*<x<T_2^*$, up to ties.
+In particular
+\[
+ T_2^*(y)=\max\{k_{\hi},\min(A,C_{\hi}-y)\},
+ \qquad B_{\lo}\le h\le B_{\hi}.
+\]
+
+Write $b_0=\max\{0,y-B_{\lo},2y-B_{\lo}-B_{\hi}\}$.
+Set $u=(h-M)_+$ and choose $0<\epsilon<1$. Change the affine
+terms as follows, leaving all others unchanged.
+\begin{enumerate}
+\item Subtract $\epsilon u$ from the last term of $b_0$.
+\item Add $\epsilon(y-h-\epsilon u)$ to the middle term of $b_1$.
+\item Subtract $\epsilon(1+\epsilon)u$ from the last term of $b_1$
+and all of $b_2$.
+\end{enumerate}
+Let $\Delta_j$ be the resulting change in $b_j$. For $y\ge M$
+one has $\Delta_1\ge\Delta_2$ by using the old winning term
+in $b_1$. Also
+\[
+ \Delta_0\ge-\min\{(y-B_{\hi})_+,\epsilon u\}
+ \ge-\min\{(y-h)_+,\epsilon u\}.
+\]
+For $y\le h$ we have $\Delta_1\le0$. For $y\ge h$, relative
+to the old winning last term, the first and second terms
+of the new $b_1$ are bounded above by $-(y-h)$ and
+$-(1-\epsilon)(y-h)-\epsilon^2u$, respectively. Each of these
+is at most $-\min\{y-h,\epsilon u\}$, as is the change to the
+last term. Hence $\Delta_0\ge\Delta_1\ge\Delta_2$ on $y\ge M$.
+First demand can only decrease there. Below $M$ the two goods are
+free. All slopes remain in the square $[0,2]^2$, the origin stays
+normalized and the altered maximum is convex. This gives a feasible
+conditional change in the mixture.
+
+Use the revenue identity giving weight one on each upper edge and
+weight $-3$ in the square. The tilted affine term in $b_1$ has no upper-edge
+contribution since $T_2^*\le A$ and $h\le A$. Its gain derivative is
+\[
+ 3\int_{C_{\lo}-A}^{h}(h-y)(T_2^*(y)-T_1^*(y))\,dy .
+\]
+On that interval $T_1^*(y)=C_{\lo}-y+(y-B_{\lo})_+$ and
+$T_2^*(y)=\min(A,C_{\hi}-y)$. Integration gives
+\[
+ \frac32d z(z+d)+\frac12\big[d^3-(h-B_{\lo})^3\big]
+ \ \ge\ \frac32 d z(z+d)
+\]
+since $0\le h-B_{\lo}\le d$. All other changed terms have
+derivative $-u$. At a fixed $y$, the combined length of their
+winning cells is $1-T_2^*$ below $h$, $1-T_1^*$ between $h$
+and $B_{\hi}$, and one above $B_{\hi}$. They cover both upper
+edges up to ties. Thus their combined revenue derivative is
+\[
+ -u\left[3\int_0^hT_2^*(y)\,dy+
+ 3\int_h^{B_{\hi}} T_1^*(y)\,dy-1\right].
+\]
+The bracket is at most $3\int_0^{B_{\hi}}T_2^*(y)\,dy-1$.
+Using $T_2^*=k_{\hi}$ above $h$, direct integration gives
+the bracket in \eqref{eq:middle}. Optimality proves that inequality.
+
+For \eqref{eq:second}, when the two second prices are unequal,
+instead write $b_0=\max(0,y-B_{\lo},2y-B_{\lo}-B_{\hi})$.
+Add $\epsilon(y-M)$ only to its middle affine term. The zeroth
+branch can only increase on $y\ge M$, so first demand cannot
+increase there. The same slope and normalization checks apply.
+Neither upper edge changes to first order. The gain derivative
+is three times the integral in \eqref{eq:second}. The weight is
+positive and nonincreasing, so its weighted mean of $y$ is at most
+the midpoint of the interval. This proves the stated consequence.
+
+In both tests the unperturbed active branches are unique off null
+ties in the square and on the two upper edges, with coincident
+affine terms left unchanged together. Bounded convergence justifies
+the derivatives. The price comparisons are measurable, and rational
+positive step sizes suffice. A strict gain on a positive area of
+rival reports therefore contradicts optimality by simultaneous repair.
+\end{proof}
+
+\begin{corollary}
+Let $C_{\min}(t),C_{\max}(t)$ denote the smallest and largest of the
+four bundle prices on the pure strip just above $M$.
+If $M\ge15/32$, then
+\[
+ \mathop{\mathrm{ess\,liminf}}_{t\downarrow M}
+ \frac{C_{\min}(t)-q}{C_{\max}(t)-q}
+ \ \ge\ \frac{2M-q}{A-L}\ \ge\ \frac{15/16-q}{A-L}>0.16 .
+\]
+If $M<15/32$ the ratio is one throughout a right neighborhood
+up to null sets.
+\end{corollary}
+\begin{proof}
+In the first case apply \eqref{eq:middle} to two orders realizing the
+extreme prices. The price hypotheses hold near $M$ by Theorems 93--94.
+Since $q=G(L)$ and $G'(L)>0$,
+$0\le k_{\hi}-L=O(C_{\max}-q)$.
+Drop the nonpositive term $-(2-3B_{\hi})k_{\hi}$.
+After division by $C_{\max}-q>0$, take the essential upper limit
+of $d/(C_{\max}-q)$ using $z\to A-L$ and $h\to A$. This gives
+an upper bound of $2(A-M)/(A-L)$, as required.
+In the second case source Theorem 168 makes the four menus coincide on
+$M<t<15/32$, so $C_{\min}=C_{\max}$ there.
+\end{proof}
+
+{\sloppy\begin{thebibliography}{9}\small
+\bibitem{main} Atashbar, T. (2026). A general theory of optimal multi-item auctions: Virtual values,
+dominant strategies, and revenue maximization with arbitrarily many bidders and goods. Version 1.2.
+Preprint, not yet peer reviewed. \url{https://github.com/tatashbar/general-theory-optimal-multi-item-auctions}.
+\bibitem{ata} Atashbar, T. (2026). A revenue-optimal {DSIC} auction for two bidders and two items with
+independent uniform values: An exact limit construction and certified revenue bounds. Version 1.3. Preprint,
+not yet peer reviewed. \url{https://github.com/tatashbar/revenue-optimal-dsic-auction-two-bidders-two-items/tree/7020d174044517f2403c779f59fd1a09c8bd0fb2}. This is the source cited by its result numbers above.
+\end{thebibliography}}
+\end{document}

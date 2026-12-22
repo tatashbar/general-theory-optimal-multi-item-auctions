@@ -1,0 +1,206 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks,hyperfootnotes=false,pdftitle={How the upper price-one region must begin},pdfauthor={Tohid Atashbar}]{hyperref}
+\setlength{\emergencystretch}{3em}
+\makeatletter\g@addto@macro\UrlBreaks{\do\_}\makeatother
+\urlstyle{tt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\prog}[1]{\expandafter\nolinkurl\expandafter{\detokenize{#1}}}  % program paths
+\renewcommand{\labelitemi}{$\bullet$}
+\makeatletter   % title footnote marks: *, dagger, double dagger
+\renewcommand{\@fnsymbol}[1]{\ensuremath{\ifcase#1\or *\or \dagger\or \ddagger\else\@ctrerr\fi}}
+\makeatother
+\newcommand{\esssup}{\operatorname*{ess\,sup}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\lo}{\mathrm{lo}}
+\newcommand{\hi}{\mathrm{hi}}
+\allowdisplaybreaks[2]
+\title{\vspace{-3em}How the upper price-one region must begin}
+\author{Tohid Atashbar\thanks{ORCID 0009-0006-9907-2777. The views expressed in this paper are those of the
+author and do not necessarily represent the views of the IMF, its Executive Board, or IMF management.}}
+\date{Supplement to version 1.2, 22 December 2026\\[1.2ex] {\normalsize This is ongoing work. For the most recent version, check \url{https://github.com/tatashbar/general-theory-optimal-multi-item-auctions}.}}
+
+\begin{document}
+\maketitle
+
+\noindent This note is a supplement to Appendix~E of the main text, Atashbar (2026), whose repository is
+\url{https://github.com/tatashbar/general-theory-optimal-multi-item-auctions}. It assumes what its scope paragraph says, and it has not yet been peer reviewed.
+
+\paragraph{Setting.}
+Consider two additive bidders with independent uniform values on $[0,1]^2$.
+Assume an individually rational, deterministic dominant-strategy auction
+attains the optimum among all such auctions allowing lotteries. Assume also
+that the canonical menus are discounted and the bundle price $C$ is the
+same function of the rival's report for both bidders. Write $P_-,P_+$
+for the smaller and larger singleton prices of the first good,
+$B_-,B_+$ for the corresponding prices of the second good.
+Fix either ordering of the goods. All set and price comparisons are
+up to null sets. Put
+\[
+ E=\{(x,y):P_-(x,y)=1\},\qquad u=1-x,\quad s=x+y-1 .
+\]
+The sections of $E$ at $s$ have the form $0<u<U(s)$.
+If $E$ has positive area, write $\eta$ for the first $s$ at which
+these sections begin, and $\lambda=U(\eta+)$ for their initial width.
+
+\begin{theorem}
+If $E$ has positive area then
+\[
+           \lambda>0,\qquad\text{and}\qquad \eta\le 1/2\ \Longrightarrow\ \lambda>29/100.
+\]
+There is no additional assumption on the eventual width or on the
+heights of later sections.
+\end{theorem}
+
+\paragraph{Dependencies.}
+{\sloppy Numbered source results refer to the earlier paper of the author,
+\emph{A Revenue-Optimal DSIC Auction for Two Bidders and Two Items with Independent Uniform Values}, version 1.3,
+\url{https://github.com/tatashbar/revenue-optimal-dsic-auction-two-bidders-two-items/tree/7020d174044517f2403c779f59fd1a09c8bd0fb2}, CC BY 4.0. We use its edge identities and structure theorems as premises.
+We also use the upgrade bound from the companion supplement \emph{A one-sided bundle bound and an upper-edge
+exclusion} (the file \prog{supplements/upper_edge.tex}, Lemma 1, which assumes discounts and a
+common bundle price).
+The result strengthens the last exclusion of that supplement. This note does not use the results of
+Appendix E of the main text, Atashbar (2026).\par}
+
+\begin{proof}
+Use the sorted optimal auction from source Theorems 155 and 242, with
+$(P_-,B_+,C)$ for one bidder and $(P_+,B_-,C)$ for the other.
+By source Theorems 251, 282 and 283 the region $E$ has $C=x+y$ and can
+be written as $0<u<w$, $H(u)<s<1-u$ for a nondecreasing $H$,
+where $0<w<1/2$ by the common corner and source Proposition 287.
+Thus $\eta\le H\le1-w$, $\lambda=|\{u:H(u)=\eta\}|$ and
+$H=\eta$ on $0<u<\lambda$. Also $\eta\ge g=(3-\sqrt5)/6>p=127/1000$
+since $C-P_-\ge g$ by the companion upgrade bound.
+
+\paragraph{The exact edge replies.}
+Let $V(r)$ denote the limiting revenue of the other bidder's reply to the
+bidder facing $(P_-,B_+,C)$, as that bidder's first value tends to one with second value $r$.
+Let $W(r)$ be the best revenue with the same restrictions when first
+sales are forbidden. Write the limiting prices as $(1,b_r,1+d_r)$
+and $x_r=b_r-d_r$. By source Theorems 235, 237 and 283,
+\[
+       \int_\eta^1 rU(r)\,dr\le\int_0^1(V-W)\,dr .
+\]
+Indeed the left side is $\int_E(C-1)$ by the unit Jacobian,
+with the separate exception absent by source Lemma 236.
+For $r>\eta$ we have $d_r=r$ and $x_r=U(r)$.
+For $r<\eta$ either $x_r=0$ or $d_r=\eta$, $x_r\le\lambda$.
+Selling just the second good at $b_r$ remains feasible.
+Writing
+\[
+ F(x,d)=(1-d)(x-3x^2/2)+x^3 ,
+ \qquad V(r)-b_r(1-b_r)=F(x_r,d_r),
+\]
+where the equality follows by integrating the purchase regions,
+we obtain $V-W\le F(x_r,d_r)$. For $r<p$ there is no competing
+second demand by the same upgrade bound, so $W=1/4$ there.
+
+\paragraph{Bounding all sections above onset.}
+Set
+\[
+ S(l,h)=(3h^2/4-1/4)l^2+2l^3/3-3l^4/8,\qquad
+ G(l,h)=S(l,h)-hF(l,h).
+\]
+Write $D(u,h)=\partial_u G(u,h)$. Integration in the other order gives
+\begin{align*}
+ \int_\eta^1\{F(U(r),r)-rU(r)\}\,dr
+ &=\int_0^w\!\int_{H(u)}^{1-u}
+           [1-2r-3u(1-r)+3u^2]\,dr\,du\\
+ &=\int_0^w D(u,H(u))\,du,\qquad
+ D(u,h)=\partial_u G(u,h)\\
+ &=\int_0^w (1-u-H(u))
+       \frac{3u^2-u-(2-3u)H(u)}{2}\,du .
+\end{align*}
+If $\eta\ge1/2$, the integrand is strictly negative for
+$0<u<w$, since $3u^2+u/2-1<0$ there and $H\le1-w$.
+Thus $\lambda=0$ is impossible in this case, as it would
+give $V=W$ below onset.
+
+Suppose henceforth that $\eta\le1/2$ and $\lambda\le a=29/100$.
+We claim the post-onset integral is at most $G(\lambda,\eta)$,
+strictly so for $\lambda=0$. The initial interval already contributes
+$G(\lambda,\eta)$. On $\lambda<u<w$, $D(u,h)$ is convex in $h$.
+Interpolate between $\eta$ and $1-w$. The upper endpoint term
+$D(u,1-w)$ is strictly negative. The weight
+$(1-w-H(u))/(1-w-\eta)$ of the lower endpoint is nonincreasing
+in $u$, so its integral against $D(u,\eta)$ is an average of
+integrals over initial intervals. This follows by integrating
+its superlevel indicators. All those integrals are nonpositive.
+Indeed for $\lambda<v\le w$,
+\[
+             G(v,\eta)-G(\lambda,\eta)<0 .
+\]
+To check this, $D(u,\eta)$ is negative through $a$ and can change
+sign at most once on $[0,1/2]$, from negative to positive.
+The endpoint comparison is
+\[
+ G(a,h)-G(1/2,h)=
+ -\frac{21}{800000000}
+ (3260000 h^2-2352800h+183383)>0
+ \quad(1/8\le h\le1/2),
+\]
+by checking the two endpoints of the convex quadratic.
+This proves the claim, including strictness when $\lambda=0<w$.
+
+\paragraph{The cost below onset.}
+Now $0<\lambda\le a$. Since $\partial_x F(x,\eta)>0$ for
+$0\le x\le a$, the contribution below onset is at most
+$\eta F(\lambda,\eta)$ before the extra restriction $W=1/4$
+on $r<p$. There, if first sales occur, the gain over $W$ is
+$F(x_r,\eta)-(\eta+x_r-1/2)^2$. Its derivative in $x_r$ is
+$(1-x_r)(2-3(\eta+x_r))$. Thus with
+$m=1/2$, $A=2/3$, $x=\min(\lambda,A-\eta)$, a necessary inequality is
+\[
+  S(\lambda,\eta)\ge
+    p\{F(\lambda,\eta)-\max(0,F(x,\eta)-(\eta+x-m)^2)\}.
+\]
+We show the strict reverse inequality.
+
+When the maximum is zero it suffices to take $\eta=m$ since $S$
+increases and $F$ decreases with $\eta$. When $x=\lambda$ and the
+maximum takes its second argument, minimize
+$p(\eta+\lambda-m)^2-S(\lambda,\eta)$ over all real $\eta$.
+Its quadratic coefficient $p-3\lambda^2/4$ is positive.
+When $x=A-\eta<\lambda$ and the maximum takes the second argument,
+the difference of the right and left sides is concave in $\eta$
+on $[A-\lambda,m]$. Indeed $F(A-\eta,\eta)=x/3+x^2/2-x^3/2$
+has second derivative $1-3x>0$ there. The endpoint $A-\lambda$
+was already covered by the unrestricted quadratic minimum, so only
+$m$ remains.
+
+\paragraph{Exact signs.}
+In the three cases it suffices to check, respectively, positivity of
+the polynomials
+\begin{align*}
+ T_1(l)&=[pF(l,m)-S(l,m)]/l ,\\
+ T_2(l)&=(1/4-2l/3+3l^2/8)(p-3l^2/4)-3p(m-l)^2/4 ,\\
+ T_3(l)&=p[F(l,m)-F(1/6,m)+1/36]-S(l,m).
+\end{align*}
+Here $T_2$ is the quadratic minimum multiplied by
+$(p-3l^2/4)/l^2$. Take $c=0$ for the first two polynomials and
+$c=1/6$ for the third. On $c\le l\le a$, use
+$l=(c+az)/(1+z)$ with $z\ge0$.
+Multiplying $(1+z)^{\deg T_j}T_j(l)$ by the respective positive
+integers $120000000$, $9600000000$ and $324000000000$ gives
+\begin{align*}
+ &7620000+21720300z+15134284z^2+2131489z^3,\\
+ &76200000+334264000z+355761480z^2+130598160z^3+13804093z^4,\\
+ &799250000+3778640000z+5357193300z^2+2399396772z^3+49705887z^4 .
+\end{align*}
+All coefficients are positive and the leading coefficients give
+strict positivity at $l=a$. This contradicts the necessary inequality.
+\end{proof}
+
+{\sloppy\begin{thebibliography}{9}\small
+\bibitem{main} Atashbar, T. (2026). A general theory of optimal multi-item auctions: Virtual values,
+dominant strategies, and revenue maximization with arbitrarily many bidders and goods. Version 1.2.
+Preprint, not yet peer reviewed. \url{https://github.com/tatashbar/general-theory-optimal-multi-item-auctions}.
+\bibitem{ata} Atashbar, T. (2026). A revenue-optimal {DSIC} auction for two bidders and two items with
+independent uniform values: An exact limit construction and certified revenue bounds. Version 1.3. Preprint,
+not yet peer reviewed. \url{https://github.com/tatashbar/revenue-optimal-dsic-auction-two-bidders-two-items/tree/7020d174044517f2403c779f59fd1a09c8bd0fb2}. This is the source cited by its result numbers above.
+\end{thebibliography}}
+\end{document}

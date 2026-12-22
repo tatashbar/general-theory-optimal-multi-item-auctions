@@ -1,0 +1,9 @@
+Symmetric mass per orientation 11761/8100000
+Symmetric field 874077050399 trillionths
+Symmetric bound 876967642843 trillionths
+Small masses 259159009/16200000000 1219967/160000000 97460647/10800000000 456374509/64800000000
+Small component 0 429324716516 trillionths
+Small component 1 428242477886 trillionths
+Small field 857567194401 trillionths
+Small bound at 0 876912936191 trillionths
+Small bound at 17/200 876802020254 trillionths

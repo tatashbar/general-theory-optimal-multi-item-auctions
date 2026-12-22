@@ -1,0 +1,232 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks,hyperfootnotes=false,pdftitle={A necessary jump when premiums begin above the reserve},pdfauthor={Tohid Atashbar}]{hyperref}
+\setlength{\emergencystretch}{3em}
+\makeatletter\g@addto@macro\UrlBreaks{\do\_}\makeatother
+\urlstyle{tt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\prog}[1]{\expandafter\nolinkurl\expandafter{\detokenize{#1}}}  % program paths
+\renewcommand{\labelitemi}{$\bullet$}
+\makeatletter   % title footnote marks: *, dagger, double dagger
+\renewcommand{\@fnsymbol}[1]{\ensuremath{\ifcase#1\or *\or \dagger\or \ddagger\else\@ctrerr\fi}}
+\makeatother
+\newcommand{\esssup}{\operatorname*{ess\,sup}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\lo}{\mathrm{lo}}
+\newcommand{\hi}{\mathrm{hi}}
+\allowdisplaybreaks[2]
+\title{\vspace{-3em}A necessary jump when premiums begin above the reserve}
+\author{Tohid Atashbar\thanks{ORCID 0009-0006-9907-2777. The views expressed in this paper are those of the
+author and do not necessarily represent the views of the IMF, its Executive Board, or IMF management.}}
+\date{Supplement to version 1.2, 22 December 2026\\[1.2ex] {\normalsize This is ongoing work. For the most recent version, check \url{https://github.com/tatashbar/general-theory-optimal-multi-item-auctions}.}}
+
+\begin{document}
+\maketitle
+
+\noindent This note is a supplement to Appendix~E of the main text, Atashbar (2026), whose repository is
+\url{https://github.com/tatashbar/general-theory-optimal-multi-item-auctions}. It assumes what its scope paragraph says, and it has not yet been peer reviewed.
+
+\paragraph{Scope.}
+Suppose a deterministic auction attains the unrestricted optimum
+in the two-bidder two-good continuous uniform DSIC model. If, at a first value $t_0$ between $2/3$ and $\sqrt{2/3}$, a discounted interval
+of pure menus ends and pure bundle premiums appear with a positive limiting size, the largest first-item threshold must jump by at least
+one third of this size. The result allows premiums on a sparse set
+of reports to the right of the change.
+
+\paragraph{Setting and dependencies.}
+Use the reserve (Theorem 7), the price relations (Lemma 5), the conditional tests of Section E.2 and
+the contact result (Lemma 6) of Appendix E of the main text, Atashbar (2026). We adapt the paired
+comparison and smoothing arguments of the earlier paper of the author, \emph{A Revenue-Optimal DSIC Auction for Two Bidders and Two Items with Independent Uniform Values},
+version 1.3, \url{https://github.com/tatashbar/revenue-optimal-dsic-auction-two-bidders-two-items/tree/7020d174044517f2403c779f59fd1a09c8bd0fb2}, under CC BY 4.0. We use simultaneous repair of
+almost-everywhere feasible menus as in those texts.
+
+Fix the bidder and good order. Write $(x,y)$ for the buyer's values
+and $(t,r)$ for the rival's. Put $A=2/3$, $R=\sqrt{2/3}$.
+The rival is pure if $0<r<r_*(t)=\min(1/3,R-t)$.
+On a pure report the only restriction on the buyer beyond the usual
+incentive and allocation conditions is no first award on
+$E_t=\{(x,y):p(x,y)<t\}$, where $p$ is the rival's first singleton
+price. Write $q(t)=\esssup_{E_t}x$ with null supremum zero.
+This function is nondecreasing and left continuous.
+
+At regular pure reports with $t>A$, the first singleton, second
+singleton and bundle prices $P,B,C$ satisfy
+\[
+ Q=q(t)>A,\qquad P>A,\qquad
+ B\ge1/3,\qquad Q=P+s,\qquad s=(C-P-B)_+.
+\]
+A discount includes $s=0$ and a premium means $s>0$.
+
+\begin{theorem}
+Let $A<t_0<R$. Suppose the pure menus are discounted almost
+everywhere in an interval immediately to the left of $t_0$, and
+pure premium reports have positive area in every right neighborhood
+of $t_0$. The premium sizes on these reports have an essential
+right limit $s_*$, possibly zero, and
+\[
+              q(t_0+)-q(t_0)\ge s_*/3 .
+\]
+In particular continuity of $q$ at this transition forces
+$s_* =0$. The estimate does not exclude continuous emergence
+of premiums from zero.
+\end{theorem}
+
+\begin{proof}
+\textbf{Right limit along the premiums.}
+A pure menu has utility
+$\max\{(y-B)_+,x-P+(y-C+P)_+\}$
+and first threshold $T(y)=\min(P,C-y)+(y-B)_+$.
+For two premium menus, average the two no-first-item branches
+and the two first-item branches separately, then take the maximum.
+This is a normalized convex utility with admissible slopes. Its
+mean threshold avoids the prohibited set at the smaller rival
+first value by nesting. Integrating revenue first in $x$, the gain
+above the two-menu mean is
+\[
+ \frac38\int_0^1(T_1-T_2)^2\,dy
+              -\frac18(T_1(1)-T_2(1))^2.
+\]
+Indeed the utility is $(y-B)_++(x-T(y))_+$ before mixing,
+and the threshold-dependent part of revenue is
+$\int_0^1[(1-T)-3(1-T)^2/2]\,dy+(1-T(1))^2/2$.
+The gain cannot exceed half the absolute difference of the pure
+optimal revenues. These values are bounded and nonincreasing in
+$t$, and for premiums $T(1)=Q=q(t)$ also has a right limit.
+Hence the thresholds along regular premium reports are Cauchy
+in $L^2$ from the right. Their common Lipschitz bound gives
+uniform convergence. In particular $P=T(0)$ and $s=Q-P$
+have the asserted limits.
+
+\paragraph{An ordered pair.}
+Suppose $e_*=q(t_0+)-q(t_0)<s_*/3$.
+Take any two sufficiently close regular pure reports near $t_0$,
+ordered by first value, the earlier one discounted and the later
+one premium. Necessarily the later report is to the right of
+$t_0$ up to null sets. Denote their utilities by $f,g$, with
+earlier first price $Q_f$ and upgrade $l=C_f-Q_f$ and later
+prices $(P,B,P+B+s)$. Put
+\[
+       Q=P+s,\quad e=Q-Q_f,\quad D=Q_f-P=s-e,
+       \quad U=B+s,\quad v=B+D.
+\]
+By left continuity and the preceding limits, $e<s/3$ with a
+uniform positive margin. In particular $D>0$.
+The earlier menu has a contact at $(Q_f,l)$ in the essential
+closure of the earlier prohibition. The later threshold is
+$P+\min(s,(y-B)_+)$, so nesting and continuity imply $l\ge v$.
+
+Work in sum units. For $y<U$ replace the later first plane $x-P$ by $x-P-\delta(U-y)$, producing $g_\delta$.
+No first awards are added. The loss per unit of $\delta$ is at most
+\[
+              [(3P-2)U^2+s^3]/2+\delta U^3/2 .
+\]
+Indeed for $y<U$ the old first singleton region has width
+$W=1-P-(y-B)_+$. With $z=\delta(U-y)$ the right edge loses
+at most $z$ and the area utility falls by at least
+$Wz-z^2/2$ on that horizontal slice, by integrating the
+truncated loss across the region. Above $U$ nothing changes.
+The formula follows from the revenue identity.
+
+For $w<v$ close to $v$, take
+\[
+       \max\{f+g_\delta,\ 2x-Q_f-P-\delta(U-w)\}.
+\]
+This maximum is normalized and convex with slopes in $[0,2]^2$.
+Strict gain over the first branch requires $y<w$ and
+$x>Q_f-\delta(w-y)$ by comparison with the earlier first
+singleton or empty paired with the tilted offer.
+Here the later tilted singleton wins, since for $y<w$
+its threshold is at most $Q_f-\min(D,v-w)+\delta$.
+Take $2\delta<\min(D,v-w)$.
+Thus the original later first singleton won here as well,
+so both prohibitions are absent up to null sets. The second good
+is free in both components. This verifies feasibility after
+division by two against the averaged rival demands.
+
+The utility increment is at most $\delta(w-y)_+$ and reaches
+that bound on the right edge since $w<l$. It contributes at least
+$\delta(3Q_f-2)w^2/2-\delta^2 w^3$ to revenue.
+At $w=v$ the excess of the two linear coefficients, multiplied
+by two, would be
+\[
+ 3D v^2-(3P-2)(U^2-v^2)-s^3
+  =s(3v^2-s^2)-e[3v^2+(3P-2)(U+v)] .
+\]
+This is uniformly positive. Indeed $s\le1/3$, $v\ge1/3$,
+$3P-2\le1-3s$, $U+v=2v+e\le 2v+s$, and
+\[
+ 3(3v^2-s^2)-[3v^2+(1-3s)(2v+s)]
+          =6v^2-2v+s(6v-1)\ge0 .
+\]
+The bracket multiplying $e$ is at least $1/3$.
+Since $s/3-e$ has a uniform positive lower bound, a sufficiently
+small fixed $v-w>0$ and then a sufficiently small fixed $\delta>0$
+give a uniform strictly positive gain on every such ordered pair.
+
+\paragraph{Why sparse transitions also yield a contradiction.}
+For small $h>0$ smooth the rival's first value by averaging
+the shifts $T_\pm=t\pm h(1-t)$. Give the buyer its two menus at
+$(|T_\pm|,r)$ in equal mixture and give the rival its utility
+averaged at $((T_\pm)_+,r)$. The first marginal of the rival
+is bounded by the ordinary average because own first demand
+is nondecreasing and the factors at the two shifts are $1\mp h$.
+At a negative shift the clamped first award vanishes. A second
+purchase at first value zero persists under reflection because
+a first singleton cannot win at a value below $1/3$.
+Utilities remain normalized with legal slopes.
+The reflected first-value density is $1/(1+h)$ below $h$
+and $1/(1-h^2)$ above it. Its integrated absolute difference
+from one is $O(h^2)$, giving that bound on the buyer's loss.
+For the rival apply the same estimate to utility on the square
+and top edge. The right edge is unchanged, and clamping instead
+of reflecting costs $O(h^2)$ by the Lipschitz bound.
+
+Take a fixed positive-length interval of $r$ strictly inside the
+pure range for all first values in a neighborhood of $t_0$.
+When both shifts lie in this neighborhood and $r$ lies in the
+fixed interval, sample the buyer's two component menus independently
+from the full pure strips at their respective first values, uniformly
+in the second coordinate. This changes no mean revenue or feasibility
+up to null sets since each menu attains the same value at its given
+first coordinate and the rival demands depend there only on that
+coordinate. For each sampled discounted-to-premium pair use the
+strict improvement just constructed. Integrate the resulting
+utilities and allocations over the samples. The weights are
+independent of the buyer's report and the rival's actual demands
+are no larger than the mean demands used in the check. Hence
+the comparison is feasible, with ordinary simultaneous repair.
+
+Let $p_*(t)$ be the fraction of the pure strip with premium menus.
+Optimality and the uniform gain imply
+\[
+   \int_J [1-p_*(T_-)]p_*(T_+)\,dt=O(h^2)
+\]
+on a fixed interval $J$ around $t_0$ inside that neighborhood.
+Change variable to $u=-\log(1-T_-)$, with bounded Jacobian
+in both directions. Put $a(u)=p_*(1-\exp(-u))$ and
+$k=\log((1+h)/(1-h))$.
+On any fixed compact interval $[c,d]$ in the interior of the
+limiting transformed interval we have
+\[
+  \int_c^d[a(u+k)-a(u)]\,du
+  \le\int_c^d[1-a(u)]a(u+k)\,du=O(h^2).
+\]
+Divide by $k$ and let $h$ tend to zero. For Lebesgue points
+$c,d$ this gives $a(d)\le a(c)$. Choose $c$ on the discounted
+left where $a(c)=0$ and $d$ on the right with $a(d)>0$.
+Such points exist by hypothesis. This is a contradiction.
+\end{proof}
+
+{\sloppy\begin{thebibliography}{9}\small
+\bibitem{main} Atashbar, T. (2026). A general theory of optimal multi-item auctions: Virtual values,
+dominant strategies, and revenue maximization with arbitrarily many bidders and goods. Version 1.2.
+Preprint, not yet peer reviewed. \url{https://github.com/tatashbar/general-theory-optimal-multi-item-auctions}.
+\bibitem{ata} Atashbar, T. (2026). A revenue-optimal {DSIC} auction for two bidders and two items with
+independent uniform values: An exact limit construction and certified revenue bounds. Version 1.3. Preprint,
+not yet peer reviewed. \url{https://github.com/tatashbar/revenue-optimal-dsic-auction-two-bidders-two-items/tree/7020d174044517f2403c779f59fd1a09c8bd0fb2}. This is the source cited by its result numbers above.
+\end{thebibliography}}
+\end{document}
