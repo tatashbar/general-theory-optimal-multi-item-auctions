@@ -1,0 +1,4 @@
+unit demand False price grid 1024 posted menus [(Fraction(18368745679141, 17592186044416), Fraction(617, 512), Fraction(121, 256)), (Fraction(22386751172183469, 18014398509481984), Fraction(867, 512), Fraction(495, 1024))]
+certified millionths 2286856 2444491
+unit demand True price grid 1024 posted menus [(Fraction(4360112893, 4294967296), Fraction(1147, 1024), None), (Fraction(473545721, 402653184), Fraction(407, 256), None)]
+certified millionths 2191231 2444491

@@ -1,0 +1,8 @@
+Uniform grids, finite graph enumeration and zero-cycle rounds passed.
+Linear density 3 calls, D 3843/8192 gap 35/4096 grid revenue 79/128 lift at 4/5 1/40 1/80 upper 6915/8192
+Heterogeneous bidders 8 calls, D 1191124510507/901943132160 gap 373840447/21474836480 grid revenue 8471021/5505024
+Heterogeneous items additive 9 calls, gap 930116479808765/7881299347898368
+Heterogeneous items unit demand 5 calls, gap 2724797145/34359738368
+Nonmonotone center, positive cycle and repair, eta 1/16
+Weighted two-by-two matching, realization and deviations passed.
+Signed values, subsidies and refined histogram passed.

@@ -1,0 +1,45 @@
+Statement,Status,Formula or reason (LaTeX)
+T1,Modified,"Use Theorem~\ref{thm:box}. Base correction $\lambda(s-t)/\pi_{(s,z)}$, weighted norm, budget $(2mK+m)/\kappa$, revenue width $\delta+E_g+2\Xi+\tau m/2$. Only symmetries preserving primitives are guaranteed."
+T2,Modified,Keep (7)--(8) on physical boxes with the true measure and rival marginal. The additive optimizer formula is unchanged. For unit demand use Theorem~\ref{thm:boxdual} and matching.
+T3,Modified,Section~\ref{sec:gexcl} gives deletion on inactive boxes. Replace $p^{n-k}$ by $\prod_{i\notin S}\varpi_i$ in (10). The initial segment needs positive masses along the chain.
+T4,Modified,Proposition~\ref{prop:garrays} adds $m\xi_b+(2mK+\lambda)v_b$ to the weighted relaxed upper tests. Use $\lambda=0$ for deterministic revenue and the new lower certificate in (11). Equality (12) survives.
+T5,Modified,"Proposition~\ref{prop:gentilt} gives the interval $[T_h-2K(1-s)-J_h,T_h+2K(1-s)]$. The original telescoping sum and interior uniformity give the sharper $13n/(2b)$."
+T6,Modified,"Add $2km\xi_b+(2m+4kmK)v_b$ to the weighted relaxed pair maximum, use $k(V_0-L_k)\to0$ and replace (14) by the lower-corner estimate of Proposition~\ref{prop:gdiam}."
+T7,Uniform only,"The reserve uses the uniform field exclusions of L8, the jump comparison L9 and the uniform price derivatives of L10--L11."
+T8,Uniform only,"The inverse schedule uses the uniform crossing comparison L12, L8 and the lower bound $P_B\ge1/3$."
+T9,Uniform only,The bundle line cuts off uniform area $1/3$. The lottery gain uses $3p-2$.
+T10,Uniform only,The pure prices and transfer costs use uniform areas and the fourth numerical certificate through L14.
+P1,Modified,"Proposition~\ref{prop:boxface} uses $P_\tau(S+\tau\chi)$, $L^2(g)$ and the stopping numerator $4(mK+m)C_s$."
+P2,Modified,"Proposition~\ref{prop:gexcl} gives $p_i=1-\sum_j c_j/A$, normalized box $[0,p_i]^m$ and price bound $a\cdot q+Q_{p_i}(w\odot q)$. The mass may vanish."
+P3,Uniform only,The separate discrete three-point distribution gives the integer objective lattice with denominator 2187.
+P4,Modified,"Replace (9) by the density comparison of Proposition~\ref{prop:gexcl}, with auxiliary face weights $c_j/A$ and corner weight $p_i$."
+P5,Modified,"Use the nested objectives with true cell weights, weighted distances and slack $2m\xi_b$ in Proposition~\ref{prop:garrays}. Divide the recovered integrals by cell masses."
+P6,As stated,The obstruction is geometric on the stated physical domain. Equivalent densities preserve its null sets. Unequal coordinate dilations would change the physical contrasts.
+P7,Modified,For a supplied symmetry group add $(2m+4kmK)p_b$ to the T6 correction and use slack $2m(\xi_b+Hh)$ as in Proposition~\ref{prop:gdiam}.
+P8,Uniform only,The fixed equal three-point masses give the objective lattice in units of $1/59049$.
+P9,Uniform only,The integral assignments and eliminations of zero net revenue use equally weighted finite priors. The first grid may depend on the masses.
+P10,Uniform only,The eight-point gap uses equal profile weights in the exact dual and branching witnesses.
+L1,Modified,Lemma~\ref{lem:boxrestore} normalizes at $a_i$ with $0\le u_i\le(t_i-a_i)\cdot x_i$. The two measures have the same null sets.
+L2,Modified,Lemma~\ref{lem:boxrepair} uses $y/r_*$ and mean-cycle slack $\kappa=h^2w_* /(2r_*)$.
+L3,Modified,Lemma~\ref{lem:boxstop} uses $J_s=K+W(N+B_w)/\min\pi$ and $C_s=4dJ_s^2/\tau$ in the round bound.
+L4,Modified,"Lemma~\ref{lem:boxtransfer} replaces the uniform loss by $E_g$ with $T=\min(1,dJL)$, $e=m(W/w_*)h/L$. Add $\Xi$ for each change of input."
+L5,Uniform only,"The singleton derivative $(2-3P)(C-P)$, bound $P_B\ge1/3$ and cubic diagonal integral use flat densities."
+L6,Uniform only,The localized tent has positive derivative above $2/3$ by the uniform right edge minus three times area.
+L7,Uniform only,"The premium regions, two-branch height perturbation and common zero-set area $1/3$ use uniform mass."
+L8,Uniform only,The cell masses and continuous score integrals of the three numerical exclusions use uniformity.
+L9,Uniform only,"The endpoint smoothing cost, squared-threshold identity and cubic atom bound use flat densities."
+L10,Uniform only,The coefficients $3P-2$ use uniform singleton widths. Relabeling uses symmetry.
+L11,Uniform only,Paired perturbations compare affine section widths under the uniform edge identity and symmetric relabelings.
+L12,Uniform only,The reverse payment rate $(3v-2)(C-v)$ and crossing-width integral use uniform measure.
+L13,Uniform only,The fee and fractional-offer derivatives count uniform vertical areas and upper edge lengths.
+L14,Uniform only,The localized tilt and fourth integer witness use flat own densities and independent equal cell masses.
+C1,Modified,"Use a uniform auxiliary interior coupled to upper faces with weights $c_j/A$ and corner mass $p_i$, as in Proposition~\ref{prop:gexcl}."
+C2,Modified,Section~\ref{sec:gexcl} replaces the binomial multiplier by a sum over $k$-subsets with weights $\prod_{i\notin K}\varpi_i/\binom{n-r}{k-r}$.
+C3,Modified,Proposition~\ref{prop:gentilt} gives $\gamma\le\Gamma_h+2Kn\rho/(lh^2)$. For Lipschitz densities $\rho\ge l\gamma^3/(16KnC^2)$.
+C4,Modified,"The same proposition gives $\gamma\le\Gamma_h+K(1+376/(lh^2))\nu$ and, for Lipschitz densities, $\nu\ge\gamma^3/[8K(1+376/l)C^2]$ for positive gaps."
+C5,Modified,"Use $g=|G|$, the corrected P7 maximum and the $a_j$ after Proposition~\ref{prop:gdiam}. A trivial group is admissible."
+C6,Uniform only,"The separate-menu limit $B\to1/2$, height perturbation and small-premium certificate at $s=0$ require uniformity."
+C7,Uniform only,The two-sided comparison uses T8 and L12 at the common uniform threshold.
+C8,Uniform only,Uses T7--T8 and premium derivatives from uniform cell areas.
+C9,Uniform only,The singleton cut derivative $3p-2+3(y-B)_+$ comes from the uniform edge formula.
+C10,Uniform only,Uses the threshold inverse from T8 and the separation at the specific uniform bundle floor from T10.

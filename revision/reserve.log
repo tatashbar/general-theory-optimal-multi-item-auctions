@@ -1,0 +1,13 @@
+Feasible revenue and base field checked.
+check_threshold passed
+Conditional certificate 1471794429624923374898178 / 1679616000000000000000000
+replay_threshold passed
+1471794429624923374898178 1679616000000000000000000
+check_reserve passed
+Total ceiling 876802020254
+check_large passed
+Largest ceiling 876936918152
+replay_reserve passed
+Small bound at 17/200 876802020254 trillionths
+replay_large passed
+Maximum in trillionths 876936873281

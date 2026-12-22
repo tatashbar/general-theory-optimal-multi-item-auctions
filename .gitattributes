@@ -7,3 +7,9 @@ audit/** -text
 search/** -text
 reserve/** -text
 verify.sh -text
+weighted_code/** -text
+ironingcheck/** -text
+buyer/** -text
+revision/** -text
+verify_revision.sh -text
+build_paper.sh -text

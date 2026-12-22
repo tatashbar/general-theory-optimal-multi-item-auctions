@@ -1,0 +1,13 @@
+Deterministic walk enumeration and penalized vertex test passed.
+Paired diameter checks passed, including b=10^18 for one buyer and one good.
+centered score step 1 1 PASS
+centered score step 1 2 PASS
+centered score step 2 2 PASS
+centered score step 2 3 PASS
+centered score step 3 2 PASS
+centered score step 3 3 PASS
+Scores, payments, continuous menu and benchmarks recomputed.
+Grid optima, lottery obstructions, tilted menus and conditional bounds checked.
+K 64 multiplier 1 upper 154619366160837650896/176120502681600000000 ceiling in 1e-16 units 8779180379718014
+K 128 multiplier 4 upper 4947818891390187310632/5635856085811200000000 ceiling in 1e-16 units 8779178914534012
+All requested checks passed.

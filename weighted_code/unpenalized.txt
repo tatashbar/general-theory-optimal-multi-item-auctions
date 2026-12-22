@@ -1,0 +1,6 @@
+matching False pivots 96 grid optimum 2283/640
+raw lower -308887/1920 upper 599/128
+lifted example (((Fraction(0, 1), Fraction(0, 1)), Fraction(0, 1)), ((Fraction(0, 1), Fraction(3, 104)), Fraction(45, 832)))
+matching True pivots 124 grid optimum 7/2
+raw lower -38627/240 upper 369/80
+lifted example (((Fraction(0, 1), Fraction(0, 1)), Fraction(0, 1)), ((Fraction(0, 1), Fraction(3, 52)), Fraction(45, 416)))

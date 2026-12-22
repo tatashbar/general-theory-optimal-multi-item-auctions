@@ -1,0 +1,31 @@
+v1.0 11 statement numbers and 13 equation numbers preserved
+v1.1 25 statement numbers and 14 equation numbers preserved
+v1.2 44 statement numbers and 20 equation numbers preserved
+All 44 scope entries match. The current paper has 60 results and 20 tagged equations.
+Uniform grids, finite graph enumeration and zero-cycle rounds passed.
+Linear density 3 calls, D 3843/8192 gap 35/4096 grid revenue 79/128 lift at 4/5 1/40 1/80 upper 6915/8192
+Heterogeneous bidders 8 calls, D 1191124510507/901943132160 gap 373840447/21474836480 grid revenue 8471021/5505024
+Heterogeneous items additive 9 calls, gap 930116479808765/7881299347898368
+Heterogeneous items unit demand 5 calls, gap 2724797145/34359738368
+Nonmonotone center, positive cycle and repair, eta 1/16
+Weighted two-by-two matching, realization and deviations passed.
+Signed values, subsidies and refined histogram passed.
+matching False pivots 96 grid optimum 2283/640
+raw lower -308887/1920 upper 599/128
+lifted example (((Fraction(0, 1), Fraction(0, 1)), Fraction(0, 1)), ((Fraction(0, 1), Fraction(3, 104)), Fraction(45, 832)))
+matching True pivots 124 grid optimum 7/2
+raw lower -38627/240 upper 369/80
+lifted example (((Fraction(0, 1), Fraction(0, 1)), Fraction(0, 1)), ((Fraction(0, 1), Fraction(3, 52)), Fraction(45, 416)))
+matching False exact continuous revenue 68561/898560 upper 599/128
+matching True exact continuous revenue 2131/14976 upper 369/80
+Independent threshold integration passed.
+unit demand False price grid 1024 posted menus [(Fraction(18368745679141, 17592186044416), Fraction(617, 512), Fraction(121, 256)), (Fraction(22386751172183469, 18014398509481984), Fraction(867, 512), Fraction(495, 1024))]
+certified millionths 2286856 2444491
+unit demand True price grid 1024 posted menus [(Fraction(4360112893, 4294967296), Fraction(1147, 1024), None), (Fraction(473545721, 402653184), Fraction(407, 256), None)]
+certified millionths 2191231 2444491
+Uniform grids, finite graph enumeration and zero-cycle rounds passed.
+One good, two bidders: efficient 52/15, optimal 209/60, gain 1/60
+Two goods, one buyer: revenue and score bound 88/9
+Balance verified on all 66 monomials of total degree <= 10
+Verified 82 dimensions, including 78 capped lists.
+Requested replication checks passed.

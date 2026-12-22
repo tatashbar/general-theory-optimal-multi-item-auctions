@@ -1,0 +1,80 @@
+\newlabel{eq:support}{{1}{2}{Unit-uniform baseline}{equation*.6}{}}
+\newlabel{eq:water}{{2}{2}{Unit-uniform baseline}{equation*.7}{}}
+\newlabel{thm:box}{{11}{3}{Heterogeneous values and general joint densities}{theorem.9}{}}
+\newlabel{thm:main}{{1}{3}{Construction and global optimality}{theorem.13}{}}
+\newlabel{eq:value}{{3}{4}{Construction and global optimality}{equation*.14}{}}
+\newlabel{lem:restore}{{1}{6}{Relaxing and restoring comparisons}{lemma.20}{}}
+\newlabel{lem:boxrestore}{{15}{7}{Normalization, completion and matching}{lemma.22}{}}
+\newlabel{eq:weak}{{4}{8}{How a walk changes scores}{equation*.25}{}}
+\newlabel{lem:repair}{{2}{9}{A truthful repair with no extra loss in the gap}{lemma.30}{}}
+\newlabel{lem:stop}{{3}{9}{Finite stopping}{lemma.31}{}}
+\newlabel{lem:boxrepair}{{16}{10}{Weighted cycle repair}{lemma.33}{}}
+\newlabel{lem:boxstop}{{17}{10}{Weighted stopping bound}{lemma.34}{}}
+\newlabel{eq:Ltwo}{{5}{11}{Upper comparison}{equation*.37}{}}
+\newlabel{eq:slope}{{6}{11}{Lower comparison}{equation*.39}{}}
+\newlabel{lem:loss}{{4}{11}{Transfer error}{lemma.40}{}}
+\newlabel{lem:boxtransfer}{{18}{12}{Two weighted comparisons}{lemma.42}{}}
+\newlabel{prop:allface}{{1}{14}{All optimal allocations by changing the center}{proposition.45}{}}
+\newlabel{prop:boxface}{{11}{15}{The weighted optimal face}{proposition.47}{}}
+\newlabel{cor:finitebox}{{11}{15}{A finite certificate without a penalty}{corollary.48}{}}
+\newlabel{eq:balance}{{7}{16}{An attained continuous dual and the meaning of a score}{equation*.50}{}}
+\newlabel{eq:dualobj}{{8}{16}{An attained continuous dual and the meaning of a score}{equation*.51}{}}
+\newlabel{thm:dual}{{2}{16}{Virtual surplus and curvature}{theorem.52}{}}
+\newlabel{thm:boxdual}{{12}{18}{Attainment and allocation at a score margin}{theorem.55}{}}
+\newlabel{eq:boundary}{{9}{19}{Exclusion, bundle prices and recursion}{equation*.58}{}}
+\newlabel{prop:excl}{{2}{19}{A common exclusion region}{proposition.59}{}}
+\newlabel{prop:jointlaw}{{4}{20}{A joint restriction on optimal menus}{proposition.60}{}}
+\newlabel{cor:jointcouple}{{1}{20}{One coupling for all optimal menus}{corollary.61}{}}
+\newlabel{thm:recursive}{{3}{21}{Deleting inactive bidders}{theorem.62}{}}
+\newlabel{eq:propagate}{{10}{21}{Deleting inactive bidders}{equation*.63}{}}
+\newlabel{prop:gexcl}{{12}{22}{A common box and a coupling}{proposition.65}{}}
+\newlabel{thm:gap}{{4}{24}{Finite obstructions and least lottery frequency}{theorem.67}{}}
+\newlabel{eq:gaptest}{{11}{24}{Finite obstructions and least lottery frequency}{equation*.68}{}}
+\newlabel{eq:cost}{{12}{24}{Finite obstructions and least lottery frequency}{equation*.69}{}}
+\newlabel{cor:amplify}{{2}{26}{Binomial amplification}{corollary.71}{}}
+\newlabel{prop:selectdet}{{5}{26}{Constructing two optimal auctions}{proposition.73}{}}
+\newlabel{prop:garrays}{{13}{27}{Weighted finite obstructions and selection}{proposition.75}{}}
+\newlabel{thm:tilt}{{5}{28}{Two goods, including bundle premiums}{theorem.77}{}}
+\newlabel{cor:cubic}{{3}{30}{A cubic bound on lottery frequency}{corollary.82}{}}
+\newlabel{cor:intensity}{{4}{31}{How far the probabilities must be from zero or one}{corollary.83}{}}
+\newlabel{prop:noquant}{{6}{32}{A limit of common representative rounding}{proposition.86}{}}
+\newlabel{prop:gentilt}{{14}{33}{A weighted deterministic interval and lottery bounds}{proposition.88}{}}
+\newlabel{thm:diameter}{{6}{36}{Diameter and effective recovery}{theorem.92}{}}
+\newlabel{eq:paymenterror}{{{14}}{36}{From allocation error to payment error}{AMS.95}{}}
+\newlabel{prop:symdiam}{{7}{38}{Symmetric diameter}{proposition.100}{}}
+\newlabel{cor:orbitgap}{{5}{39}{Orbit denominators and asymmetric lotteries}{corollary.101}{}}
+\newlabel{prop:gdiam}{{15}{40}{Weighted diameter and orbit tests}{proposition.104}{}}
+\newlabel{thm:iron}{{13}{42}{The ironed scores}{theorem.107}{}}
+\newlabel{thm:ddt}{{14}{43}{One-buyer scores and convex order}{theorem.110}{}}
+\newlabel{cor:ddt}{{12}{44}{The finite-menu test}{corollary.111}{}}
+\newlabel{prop:gkexp}{{16}{46}{Two truncated exponentials}{proposition.115}{}}
+\newlabel{eq:menuR}{{13}{58}{Reproducible integral}{equation*.143}{}}
+\newlabel{prop:parity}{{3}{61}{Three-point obstruction}{proposition.149}{}}
+\newlabel{prop:threebythree}{{8}{62}{Three bidders and three items}{proposition.151}{}}
+\newlabel{prop:twogoods}{{9}{63}{Two goods suffice on finite grids}{proposition.152}{}}
+\newlabel{prop:eight}{{10}{63}{Exact two-bidder eight-point gap}{proposition.153}{}}
+\newlabel{thm:reserve}{{7}{67}{}{theorem.159}{}}
+\newlabel{eq:edge}{{{E.1}}{68}{Conditional menus and prohibited purchases}{AMS.164}{}}
+\newlabel{lem:prices}{{5}{69}{}{lemma.167}{}}
+\newlabel{lem:contact}{{6}{69}{}{lemma.168}{}}
+\newlabel{lem:prem}{{7}{70}{}{lemma.170}{}}
+\newlabel{eq:height}{{{E.2}}{70}{Height of the prohibition}{AMS.173}{}}
+\newlabel{eq:banp}{{{E.3}}{71}{Propagation to a region of rival reports}{AMS.177}{}}
+\newlabel{eq:band}{{{E.4}}{72}{Propagation to a region of rival reports}{AMS.179}{}}
+\newlabel{lem:exclusions}{{8}{72}{Three exclusions}{lemma.180}{}}
+\newlabel{lem:jump}{{9}{72}{}{lemma.185}{}}
+\newlabel{eq:jumpcubic}{{{E.5}}{72}{}{AMS.187}{}}
+\newlabel{lem:rectangle}{{10}{75}{A free rectangle}{lemma.193}{}}
+\newlabel{lem:rank}{{11}{76}{Price comparison}{lemma.194}{}}
+\newlabel{cor:strict}{{6}{78}{Strict discount on the pure strip}{corollary.198}{}}
+\newlabel{lem:compare}{{12}{78}{}{lemma.200}{}}
+\newlabel{thm:inverse}{{8}{79}{Local inverse schedules}{theorem.203}{}}
+\newlabel{cor:twosided}{{7}{80}{}{corollary.204}{}}
+\newlabel{cor:fullband}{{8}{81}{A price comparison on full coordinate bands}{corollary.205}{}}
+\newlabel{cor:bandform}{{9}{81}{The remaining obstruction on a full band}{corollary.206}{}}
+\newlabel{thm:bundlefloor}{{9}{82}{}{theorem.208}{}}
+\newlabel{eq:witness}{{{E.6}}{83}{A singleton above $A$ would create an improving lottery}{AMS.212}{}}
+\newlabel{lem:discountlow}{{13}{84}{}{lemma.214}{}}
+\newlabel{lem:localtilt}{{14}{84}{}{lemma.215}{}}
+\newlabel{thm:common}{{10}{85}{}{theorem.216}{}}
+\newlabel{cor:wide}{{10}{87}{Allocation beyond the pure strip}{corollary.219}{}}
