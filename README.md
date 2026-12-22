@@ -3,6 +3,7 @@
 **Work in progress.** This text is still being revised. The latest version is always in this repository: check here for updates.
 
 Tohid Atashbar. Version 1.0, 21 December 2026. Not yet peer reviewed.
+DOI (all versions): [10.5281/zenodo.25513089](https://doi.org/10.5281/zenodo.25513089). Version 1.0: [10.5281/zenodo.25513090](https://doi.org/10.5281/zenodo.25513090).
 
 ## What this is
 
@@ -62,6 +63,6 @@ Text, certificates and saved outputs: CC BY 4.0. Programs: MIT. See `LICENSE`.
 
 ## How to cite
 
-Atashbar, T. (2026). *A General Theory of Optimal Multi-Item Auctions. Virtual Values, Dominant Strategies, and Revenue Maximization with Arbitrarily Many Bidders and Goods.* Version 1.0, 21 December 2026. https://github.com/tatashbar/general-theory-optimal-multi-item-auctions. See `CITATION.cff`.
+Atashbar, T. (2026). *A General Theory of Optimal Multi-Item Auctions. Virtual Values, Dominant Strategies, and Revenue Maximization with Arbitrarily Many Bidders and Goods.* Version 1.0, 21 December 2026. https://doi.org/10.5281/zenodo.25513089 (all versions); https://github.com/tatashbar/general-theory-optimal-multi-item-auctions. See `CITATION.cff`.
 
 > This repository is part of the **experiments** I run in [my AI Studio](https://github.com/tatashbar/Economic-Modeling-Studio) using different AI models. I choose each problem, propose an approach, and guide the work step by step. I follow the main reasoning and decide whether to accept it, reject it, or suggest an alternative. I generally review the text and code at a high level, looking more closely when needed. So if you ask me about a specific detail later, I'll probably need to revisit it to refresh my memory. Any errors are mine. The results have not yet been peer reviewed.
