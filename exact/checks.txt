@@ -1,0 +1,13 @@
+PASS  sign -1, f > 1/5, mean 1/2, R(3/8) = 537488355/2147483648, unique optimal price in (0, 1/2), sale at 1/2 = 1
+PASS  sign +1, f > 1/5, mean 1/2, R(5/8) = 560269605/2147483648, unique optimal price in (1/2, 1), sale at 1/2 = 0
+PASS  flux, seams, dual integral, primal revenue and region probability
+      conditional revenue = 2*sqrt(2)/27 + 4/9
+      unconditional contribution = 4*sqrt(2)/243 + 8/81
+PASS  (9/10, 1/10) q = (1, 0) payment = 2/3
+PASS  (4/5, 4/5) q = (1, 1) payment = 4/3 - sqrt(2)/3
+PASS  (9/10, 2/3 - sqrt(2)/3) q = (1, 1/2) payment = 1 - sqrt(2)/6
+PASS  (2/3, 2/3 - sqrt(2)/3) q = (2/3, 1/3) payment = 2/3 - sqrt(2)/9
+PASS  (2/3 - sqrt(2)/6, 2/3 - sqrt(2)/6) q = (1/2, 1/2) payment = 2/3 - sqrt(2)/6
+PASS  (1/3, 1/3) q = (0, 0) payment = 0
+PASS  unsupported region explicitly rejected
+PASS  separated supports, derivatives, revenues and 300 profiles

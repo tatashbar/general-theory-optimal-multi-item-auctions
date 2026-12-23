@@ -15,6 +15,11 @@
 \newtheorem{flemma}[ftheorem]{Lemma}
 \newtheorem{fcorollary}[ftheorem]{Corollary}
 \renewcommand{\theftheorem}{F.\arabic{ftheorem}}
+\newtheorem{gtheorem}{Theorem}  % Appendix G: one counter for all statements
+\newtheorem{glemma}[gtheorem]{Lemma}
+\newtheorem{gproposition}[gtheorem]{Proposition}
+\newtheorem{gcorollary}[gtheorem]{Corollary}
+\renewcommand{\thegtheorem}{G.\arabic{gtheorem}}
 \theoremstyle{definition}
 \newtheorem{definition}{Definition}
 \newtheorem{assumption}{Assumption}
@@ -45,13 +50,13 @@
 \title{\vspace{-3em}A General Theory of Optimal Multi-Item Auctions\\[0.6ex] \large Virtual Values and Dominant Strategies for Any Number of Additive\\ or Unit-Demand Bidders with General Value Densities}
 \author{Tohid Atashbar\thanks{ORCID 0009-0006-9907-2777. The views expressed in this paper are those of the
 author and do not necessarily represent the views of the IMF, its Executive Board, or IMF management.}}
-\date{Version 1.4, 23 December 2026\\[1.2ex] {\normalsize This is ongoing work. For the most recent version, check \url{https://github.com/tatashbar/general-theory-optimal-multi-item-auctions}.}}
+\date{Version 1.5, 23 December 2026\\[1.2ex] {\normalsize This is ongoing work. For the most recent version, check \url{https://github.com/tatashbar/general-theory-optimal-multi-item-auctions}.}}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-\noindent We construct a revenue-maximizing auction among dominant-strategy incentive compatible and ex post individually rational auctions for any finite numbers of additive bidders and goods. Each value may have a different continuous positive density on its own compact interval. The construction also works for a joint density positive almost everywhere on a box. A weighted path and cycle calculation adjusts virtual values for incentive constraints. A finite stage gives a truthful auction and a certified revenue interval, accounting for errors in the input law. The rule is the limit of these stages and is implicit in general. The exact allocation is recovered in mean square and completed at every report. The continuous dual attains its minimum. We also solve the unit-demand problem with nonnegative values by replacing itemwise optimization with matching. For one good the scores can be chosen to be Myerson's ironed virtual values under independence. For one buyer we derive menu tests and explicit score certificates, including a menu with a strictly fractional allocation. The earlier numerical bounds and reserve results for two bidders and two goods concern independent unit uniforms. For that example we derive further conditions that a deterministic auction would have to satisfy in order to be optimal among all truthful auctions, without assuming that the two bidders are treated alike. Whether lotteries are necessary in that continuous example remains open. The paper has not yet been peer reviewed.
+\noindent We construct a revenue-maximizing auction among dominant-strategy incentive compatible and ex post individually rational auctions for any finite numbers of additive bidders and goods. Each value may have a different continuous positive density on its own compact interval. The construction also works for a joint density positive almost everywhere on a box. A weighted path and cycle calculation adjusts virtual values for incentive constraints. A finite stage gives a truthful auction and a certified revenue interval, accounting for errors in the input law. The rule is the limit of these stages and is implicit in general. The exact allocation is recovered in mean square and completed at every report. The continuous dual attains its minimum. We also solve the unit-demand problem with nonnegative values by replacing itemwise optimization with matching. For one good the scores can be chosen to be Myerson's ironed virtual values under independence. For one buyer we derive menu tests and explicit score certificates, including a menu with a strictly fractional allocation. The earlier numerical bounds and reserve results for two bidders and two goods concern independent unit uniforms. For that example we derive further conditions that a deterministic auction would have to satisfy in order to be optimal among all truthful auctions, without assuming that the two bidders are treated alike. Whether lotteries are necessary in that continuous example remains open. For one buyer and one good there is a smooth positive computable density for which no optimal auction, lotteries included, has an allocation that one program computes at all rational reports. An exact zero test, which no program can perform, would give the rule at every report, and for two bidders and two uniform goods it is explicit when one bidder reports both values at most 1/3. The paper has not yet been peer reviewed.
 \end{abstract}
 
 \noindent\textbf{JEL:} D44, D82, C61, C63. \quad \textbf{Keywords:} optimal auctions, multi-item auctions, dominant-strategy incentive compatibility, virtual values, revenue maximization, lotteries, duality, mechanism design.
@@ -74,7 +79,9 @@ positive densities.
 \paragraph{Main finding.}
 Theorem~\ref{thm:box} gives the general construction.
 Theorem~\ref{thm:boxdual} supplies the corresponding optimality conditions
-without a grid. The rule is implicit in general. We give a stopping
+without a grid. The rule is implicit in general. For general laws there is a reason: with one buyer,
+one good and a suitable smooth density, no program evaluates any optimal auction at all
+rational reports (Theorem~\ref{thm:exact}). We give a stopping
 criterion for revenue, a description of forced sales and ties in the
 limit, and exact solutions in benchmark economies. A single multiplier per
 item clears fractional demand at positive penalty in the additive model.
@@ -84,6 +91,10 @@ Section~\ref{sec:detopt} returns to two bidders and two uniform goods. It
 collects in Theorem~\ref{thm:detopt} what a deterministic auction would have
 to satisfy in order to be optimal against lotteries. The proofs are in
 Appendix~\ref{app:detopt}. The question itself stays open.
+Section~\ref{sec:exactrule} asks whether one program can compute an optimal
+auction at every report. Theorem~\ref{thm:exact} answers no for one constructed law
+with one buyer and one good, and says what exact zero tests, special reports or special
+laws make possible. The proofs are in Appendix~\ref{app:exact}.
 
 \paragraph{How to read the two settings.}
 We retain the numbering of the published uniform results. New results
@@ -247,8 +258,9 @@ The rule is exact in the sense of specified limits of rational operations
 and countable tests. There is a finite stopping rule for revenue and for
 the regularized allocation in mean square. Under uniqueness of the optimum within the symmetric
 class, Proposition~\ref{prop:symdiam} gives a terminating mean-square search for the unregularized
-rule; we do not establish this hypothesis in general. There is no claimed finite
-stopping rule for an arbitrary report in the unregularized auction. The
+rule; we do not establish this hypothesis in general. No finite
+stopping rule for an arbitrary report in the unregularized auction exists for general laws, by
+Theorem~\ref{thm:exact}. For the unit-uniform law we claim none, and whether one exists is open. The
 main results are analytic. The numerical interval and the finite-grid
 examples use the accompanying certificates. Appendix~\ref{app:reserve} derives necessary conditions that
 a deterministic optimum for two bidders and two goods would have to satisfy
@@ -349,7 +361,8 @@ relation to the source work and the verification scope. Appendix~\ref{app:reserv
 and the bundle-price floor that a deterministic optimum for two bidders and two goods would have to obey
 (Theorems~\ref{thm:reserve} to~\ref{thm:common}). Section~\ref{sec:detopt} states what
 is known about a deterministic optimum for two bidders and two uniform goods (Theorem~\ref{thm:detopt}), and
-Appendix~\ref{app:detopt} proves it in 138 statements numbered F.1 to F.138. Section~\ref{sec:how} says how this work
+Appendix~\ref{app:detopt} proves it in 138 statements numbered F.1 to F.138. Section~\ref{sec:exactrule} says what can be computed about an optimal auction at a given report (Theorem~\ref{thm:exact}), and
+Appendix~\ref{app:exact} proves it in 19 statements numbered G.1 to G.19. Section~\ref{sec:how} says how this work
 was carried out and gives the status of every numbered statement.
 
 \section{Incentives, normalization and compactness}\label{sec:incentives}
@@ -1101,6 +1114,59 @@ fixed changes of coordinates and charges use the true endpoints.
 Choose $E_g+2\Xi$ below the tolerance. The result bounds revenue
 without promising a small program or a pointwise allocation error.
 \end{proof}
+
+\subsection{Can the exact rule be computed at every report?}\label{sec:exactrule}
+Theorems~\ref{thm:main} and~\ref{thm:box} define an exact rule at every report by limits and countably many tests. The finite stages come with an error
+bound for revenue, but with none for the allocation at a given report. Can a better method supply one? For general laws the answer is no,
+already with one buyer and one good.
+
+The reason is a choice among optimal prices. Suppose that many posted prices earn the maximal revenue. Every optimal auction is then a lottery over such
+prices. A program for its sale probabilities at all rational reports would also find one of these prices. One can construct a smooth density whose optimal prices form a
+set without any computable number.
+
+A number is called computable if a program returns a rational approximation within $2^{-k}$ for every given $k$. The \emph{effective data} for a law consist of
+the endpoints of the intervals as computable numbers and a program that returns, for each $k$, a rational polynomial within $2^{-k}$ of the normalized density in $L^1$.
+From such data Corollary~\ref{cor:finitebox} computes the optimal revenue to any precision. The question here is about the auction itself.
+
+\setcounter{theorem}{15}\begin{theorem}[What can be computed about an optimal auction]\label{thm:exact}
+Optimal means revenue maximizing among all measurable, dominant-strategy truthful, ex post individually rational auctions, lotteries included.
+\begin{enumerate}
+\item \emph{An obstruction for one buyer and one good.} There is a fixed strictly positive $C^\infty$ density on $[0,1]$, computable together with all its derivatives,
+with the following property. For no optimal auction does one program compute the allocation probability at all rational reports, and for none does one program compute the
+expected payment at all rational reports. The optimal revenue is $1/8$. Moreover, no algorithm that asks finitely many exact questions about the law, of the kinds listed in Theorem~\ref{G:queries}, can guarantee an error below $1/2$ in
+the optimal allocation probability at the report $1/2$ for all strictly positive polynomial densities with a unique optimal price.
+\item \emph{A conditional exact rule, not an algorithm.} Take a law of Theorem~\ref{thm:box} with effective data, and additive bidders or unit-demand bidders with nonnegative values. Suppose that one may
+test whether a nonnegative real number, given by approximations, is exactly zero. Then seven nested layers of this test determine, at every report, the allocation, a lottery over
+integral assignments, the payments and the scores of an optimal auction. No program can perform this test on all inputs, and by item 1 no algorithm can replace it here on all inputs.
+\item \emph{Two additive bidders, two goods, four independent unit uniforms.} There is an optimal auction on the whole type space with the following outcome at every profile in which at least one bidder reports both values
+at most $1/3$. This event has probability $17/81$. That bidder receives and pays nothing. The other bidder buys nothing or buys from the menu with price $2/3$ for either good and $(4-\sqrt2)/3$ for both, which yields the
+conditional expected revenue $4/9+2\sqrt2/27$ when the other bidder's report is uniform on the unit square. The scores (G.10) for these profiles belong to a minimizing dual certificate of the full
+two-bidder problem. Up to null sets the outcome was already known for every optimal auction, by Theorem~\ref{thm:recursive} and Section~\ref{sec:unibench}. The scores and the validity at every single profile are added here.
+\item \emph{An exact family.} Let $n\ge m\ge2$, let all values be independent, and let each good $j\ge2$ have its own designated bidder, whose value for good $j$ is uniform on $[H,H+L]$ and whose value for good 1 is uniform on $[0,D]$. Let the first values of the
+other bidders have positive continuous densities on intervals $[0,B_i]$, and let all remaining values have positive continuous densities on intervals contained in $[0,\delta]$. If $H-2L>\delta$ and $H-L>D+\delta$, then in the additive and in the
+unit-demand model the auction of Theorem~\ref{G:family} is optimal. It sells each good $j\ge2$ to its designated bidder at the price $H$, and good 1 by a one-good auction with the scores stated there.
+
+For two bidders and two goods there is a law of this kind for which no optimal auction, in either model, has an allocation with computable moments.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Item 1 is Theorems~\ref{G:smooth} and~\ref{G:queries}. Item 2 is Theorem~\ref{G:conditional}. Item 3 is Theorem~\ref{G:region} with the revenue of Lemma~\ref{G:onebuyer}. Item 4 is Theorem~\ref{G:family} and the first part of
+Theorem~\ref{G:twotwo}.
+\end{proof}
+
+\paragraph{What item 1 does not say.}
+It concerns one program for all rational reports. At a single given report some optimal auction has the allocation $0$ or $1$. It concerns one law, which was built for
+this purpose from an enumeration of all programs. It says nothing about the uniform law, and nothing about other fixed numbers of bidders and goods. The last sentence of item 4 treats one further case.
+
+\paragraph{How this fits with the construction.}
+Theorems~\ref{thm:main} and~\ref{thm:box} stand as they are. They define the rule at every report, and the finite stages give truthful auctions with certified revenue. For general
+laws no program can approximate this rule, or any other optimal one, with a known error at every rational report. The rule is therefore implicit in general for a reason that lies in the
+problem. Item 2 needs a noncomputable operation. Compared with Theorem~\ref{thm:box} it adds a fixed number of layers of one test and scores that are selected jointly with the allocation.
+How hard the selection is can be said exactly: choosing the moments of an optimal auction together with minimizing scores is as hard as choosing an optimal price for a smooth positive density (Theorem~\ref{G:select}).
+
+\paragraph{What remains open.}
+For two bidders and two uniform goods a closed formula at all reports may exist. Item 3 covers only the profiles at which one bidder reports both values at most $1/3$. For the other profiles we
+know no explicit optimal rule, and item 1 does not decide whether an algorithm exists.
 
 \section{An attained continuous dual and the meaning of a score}\label{sec:dual}
 A high flow around a short cycle can have small economic effect. Keeping
@@ -2799,6 +2865,8 @@ from the displayed inequality and \eqref{eq:Ltwo}, or by using the
 truthful lift with its additional allocation error
 $\sqrt{2(\delta+E)/\tau}$. This equivalence does not supply the
 missing upper bounds in full generality.
+For general laws no method can always supply them. For the density of Theorem~\ref{G:smooth} the least-norm rule posts the largest
+optimal price, which is not a computable number. For the uniform law the question stays open.
 
 The same distance proof works for the deterministic class with two
 goods. Use integral grid pairs, and for the lower bound use
@@ -4937,6 +5005,18 @@ results of Atashbar (2026a) that Appendix~\ref{app:detopt} uses, among them the 
 the threshold bounds of its Theorems 93 and 94, are inputs and were not proved again here.
 The remark above that the source's Annexes F to O are not a premise of any theorem here concerns the statements of
 versions~1.0 to~1.3. Theorem~\ref{thm:detopt} and Appendix~\ref{app:detopt} do use results from those annexes.
+
+\paragraph{Calculations used in Appendix~\ref{app:exact}.}
+The folder \prog{exact/} holds three programs, which use exact arithmetic with a computer algebra system, and their stored output \prog{exact/checks.txt}.
+\begin{itemize}
+\item \prog{exact/verify.py} checks the two polynomial laws of Proposition~\ref{G:poly} by counting roots of polynomials with rational coefficients. It checks the score formula (G.10), its balance identity, the revenue $R_1$ and the
+probability of the region in Theorem~\ref{G:region}, and the lotteries and payments at six reports. It checks the
+divergence and boundary identities for the designated additive bidder in the proof of Theorem~\ref{G:family}. For the example of Corollary~\ref{G:high} it compares the auction with all other assignments and with
+misreports of the first value on a grid, at 150 profiles in each of the two models.
+\item \prog{exact/uniform_region.py} evaluates the auction and the scores of Theorem~\ref{G:region} at exact reports. It refuses profiles at which no bidder reports both values at most $1/3$. It is an evaluator, not a check.
+\item \prog{exact/separated.py} evaluates the auction of Corollary~\ref{G:high} in both models. It is an evaluator as well.
+\end{itemize}
+These programs check algebra and special cases. The obstruction, the reductions, the conditional rule and the optimality proofs are analytic, and no program checks them.
 
 \section{The two-thirds reserve with two bidders and two goods}\label{app:reserve}
 
@@ -12882,12 +12962,849 @@ The last two hypotheses in Theorem~\ref{F:conditional-ceiling} are critical to i
 \paragraph{What the calculations check.}
 The integer computation includes a second implementation that constructs the endpoints independently and uses the reverse scan with prefix sums. Both reproduce the same 48 row totals. The menu with lotteries used in the proof of Corollary~\ref{F:identityproved} is feasible at all reports by Appendix~\ref{app:lower}. The simpler deterministic menu used for comparison is proved feasible in Section~\ref{F:sec:computer}. Both revenues are checked by rational integration. The proof also uses the analytical and computer-assisted results cited in Section~\ref{F:s2}. The code checks specified calculations. It is not a formal verification of the analytical reductions, of the cited results, or of the measure and feasibility arguments. The sections above adapt arguments of Atashbar (2026a) and of Appendices~\ref{app:lower} and~\ref{app:reserve}.
 
+\section{Can an optimal auction be computed at every report?}\label{app:exact}
+
+\paragraph{What is proved.}
+This appendix separates three tasks: to compute the optimal revenue, to select an optimal auction through its moments, and to evaluate one
+version of that auction at every report. The first has an ordinary algorithm, as Corollary~\ref{cor:finitebox} already shows. The last two cannot
+be done by an ordinary algorithm in general. We describe them relative to an exact zero test for real numbers, which is not computable.
+
+Sections~\ref{G:s1} and~\ref{G:s2} treat one buyer and one good. They construct a fixed smooth positive density on $[0,1]$ for which no optimal
+auction has allocation probabilities, or expected payments, that one program computes at all rational reports. Section~\ref{G:s3} treats algorithms
+that receive exact answers to finitely many questions about the law. Sections~\ref{G:s4} to~\ref{G:s8} give the conditional exact rule for every law
+of Theorem~\ref{thm:box} with effective data. Sections~\ref{G:s9} to~\ref{G:s12} give prices and scores for two bidders and two uniform goods when
+one bidder reports both values at most $1/3$, an event of probability $17/81$. Sections~\ref{G:s13} to~\ref{G:s15} give a family of laws with an
+explicit optimal auction, one law with two bidders and two goods for which the obstruction also holds, and exact examples. The main results are
+collected in Theorem~\ref{thm:exact}.
+
+\paragraph{Model of computation.}
+A real number is \emph{computable} if an algorithm, given $k$, returns a rational number within $2^{-k}$ of it. A family of reals is
+computable \emph{uniformly} if one program takes the index of the family as a further input. So an allocation is computable uniformly at the
+rational reports if one program serves all of them. A smooth density is called computable if there are
+algorithms for uniform approximations to the density and to each of its derivatives. No limit is placed on running time. Optimality always means
+maximum expected revenue among all measurable, dominant-strategy truthful, ex post individually rational auctions, lotteries included.
+
+\paragraph{Which laws.}
+Theorem~\ref{G:smooth} concerns one specially constructed density and Theorem~\ref{G:queries} concerns positive polynomial densities, both for one
+buyer and one good. Lemmas~\ref{G:rows}, \ref{G:test} and~\ref{G:slices}, Corollary~\ref{G:value} and Theorems~\ref{G:select}
+and~\ref{G:conditional} are for the laws of Theorem~\ref{thm:box}, in both allocation models, with the data of Section~\ref{G:s4}.
+Theorem~\ref{G:region} and Lemmas~\ref{G:insert} to~\ref{G:weak} are for independent unit uniforms only, with two additive bidders and two goods
+(one buyer in Lemma~\ref{G:onebuyer}). Theorem~\ref{G:family} is for the separated supports stated there.
+
+\paragraph{What stays open.}
+The obstruction does not concern the four unit uniforms. A closed formula for that example remains possible. When each bidder has a
+value above $1/3$, which has probability $64/81$, this appendix gives only the conditional rule for it.
+
+\paragraph{Notation.}
+Some letters have a local meaning in this appendix. In Sections~\ref{G:s1} to~\ref{G:s3} the letter $R$ is the revenue curve of posted prices, and in
+Sections~\ref{G:s4} to~\ref{G:s6} it is the revenue of an auction. The letter $\nu$ is a distribution of prices, $\mathcal K$ the set of optimal prices,
+$\Gamma$ a cost measure and $\mathsf Z$ the zero test. The letter $D$ is a box of moments in Sections~\ref{G:s5} and~\ref{G:s6} and a length in
+Sections~\ref{G:s13} and~\ref{G:s14}. As in the main text, $K$ is a bound on values.
+
+The statements are numbered G.1 to G.19 on one counter for theorems, lemmas, propositions and corollaries, and the equations are numbered (G.1)
+to (G.10).
+
+\subsection{One good already contains a selection problem}\label{G:s1}
+Take one buyer with value $t\in[0,1]$ and one good. Let $x(t)$ be the sale probability, $p(t)$ the expected payment and $u(t)=tx(t)-p(t)$. As in
+the proof of Theorem~\ref{thm:iron}, the two incentive inequalities at $s<t$ give
+\[
+ (t-s)x(s)\le u(t)-u(s)\le (t-s)x(t),
+\]
+so $x$ is nondecreasing and $u(t)=u(0)+\int_0^t x(r)\,dr$. Participation gives $u(0)\ge0$. At an optimum $u(0)=0$, since subtracting a positive
+$u(0)$ from the utility raises revenue. The payments of Lemma~\ref{lem:boxrestore} implement the change in each outcome.
+
+Let $F$ be a continuous distribution function on $[0,1]$ and put $R(r)=r(1-F(r))$, the revenue of the posted price $r$. Use the right limits of
+$x$ on $[0,1)$ as the cumulative function of a measure $\nu$ on $[0,1)$, including any mass at zero. Its total mass is at most one.
+
+\begin{glemma}[Optimal lotteries mix monopoly prices]\label{G:mix}
+Suppose $R_{\max}=\max R>0$ and let $\mathcal K=\{r:R(r)=R_{\max}\}$. An auction for one buyer and one good is optimal if and only if
+\[
+ u(0)=0,\qquad \nu([0,1))=1,\qquad \nu(\mathcal K)=1 .
+\]
+In every truthful auction, for reports $0<a<b<1$,
+\[
+ \nu((a,b))\le x(b)-x(a)\le \nu([a,b]).
+\]
+\end{glemma}
+\begin{proof}
+Changes of $x$ at its discontinuities and at $1$ have no effect on revenue, because $F$ is continuous. For almost every $t$, Fubini gives
+\[
+ p(t)=\int_{[0,t]} r\,d\nu(r)-u(0),\qquad
+ \E p=\int r(1-F(r))\,d\nu(r)-u(0)=\int R\,d\nu-u(0).
+\]
+Hence $\E p\le R_{\max}\nu([0,1))\le R_{\max}$. A posted price in $\mathcal K$ earns $R_{\max}$, so an auction is optimal exactly when these inequalities and $u(0)\ge0$ hold
+with equality. This is the stated condition. At a jump, truthfulness allows any intermediate value of $x$, and monotonicity gives the last
+display.
+\end{proof}
+
+\begin{glemma}[A point of the maximizing set]\label{G:extract}
+Suppose in addition that $\mathcal K\subset[1/4,3/4]$. If the sale probabilities $x(q)$ of some optimal auction are computable uniformly in the rational
+report $q$, that is, by one program for all $q$, then $\mathcal K$ contains a computable point.
+\end{glemma}
+\begin{proof}
+Start with the interval $[1/8,7/8]$. By Lemma~\ref{G:mix} the increment of $x$ over it is one. At each step consider the left and the right
+closed two-thirds of the current interval. They overlap and cover it, so by monotonicity at least one of them has a positive increment.
+Approximate both increments until one of them has a strictly positive lower bound, and keep that interval. By Lemma~\ref{G:mix} it meets $\mathcal K$. The
+lengths shrink by the known factor $2/3$. The common point is therefore computable, and it belongs to $\mathcal K$ because $\mathcal K$ is closed.
+\end{proof}
+
+The argument uses probabilities only. It never asks whether two numbers are equal, what a payment is, or which price would be chosen without a
+lottery. If $\mathcal K$ contains no rational number, none of the reports used is itself an optimal price.
+
+\subsection{A smooth law with no computable optimal rule}\label{G:s2}
+\begin{gtheorem}[A smooth law without a computable optimal rule]\label{G:smooth}
+Consider one buyer and one good with values in $[0,1]$. There is a fixed strictly positive $C^\infty$ density, computable together with all its
+derivatives, such that for every auction that maximizes revenue among all dominant-strategy truthful, ex post individually rational auctions,
+lotteries included, neither the allocation probability $x(q)$ nor the expected payment $p(q)$ is computable uniformly in the rational report $q$.
+The optimal revenue is $1/8$.
+\end{gtheorem}
+\begin{proof}
+\emph{Step 1, a closed set without computable points.}
+Number all programs $e=0,1,\ldots$. Run them concurrently, asking program $e$ for a rational approximation within $2^{-k}$, where $k=e+6$.
+Whenever it returns a rational $q$, remove the open interval $(q-2^{1-k},q+2^{1-k})$ from $[1/4,3/4]$. The sum of the removed lengths is at most
+$\sum_e2^{-e-4}=1/8$. Every computable real in $[1/4,3/4]$ is removed through one of its programs. The remaining compact set $\mathcal K$ is nonempty, has
+no computable point, and has a complement that an algorithm can enumerate as a union of rational open intervals. Steps 2 and 3 work for every
+nonempty closed set in $[1/4,3/4]$ whose complement can be enumerated, with or without computable points.
+
+\emph{Step 2, a flat revenue maximum.}
+Put $B(s)=e^{-1/s}$ for $s>0$ and $B(s)=0$ otherwise. For $a=1/16$ and $b=3/16$ set
+\[
+ \theta(s)=\frac{B(b-s)}{B(b-s)+B(s-a)},\qquad
+ \psi(w)=\int_0^w \theta(s)\,ds,\qquad R_0(p)=\psi(p(1-p)).
+\]
+The function $\theta$ decreases from $1$ to $0$ on $[a,b]$ and $\theta(s)+\theta(a+b-s)=1$. Thus $R_0$ has the maximum $(a+b)/2=1/8$, attained exactly on
+$[1/4,3/4]$. The survival function $S_0(p)=R_0(p)/p$ equals $1-p$ near both endpoints. With $w=p(1-p)$ its density is
+\[
+ -S_0'(p)=\frac{\psi(w)-w\theta(w)}{p^2}+\theta(w)\ \ge\ \frac1{16} .
+\]
+Indeed $\psi(w)\ge w\theta(w)$, and for $w\ge a$ the displayed expression is at least $\psi(w)\ge a$. For $w<a$ the density is one.
+
+\emph{Step 3, removing the unwanted maximizing prices.}
+Enumerate rational open intervals $I_j=(l_j,r_j)$, $j\ge1$, that cover $(1/8,7/8)\setminus \mathcal K$ and have closures inside this open set. A finite
+subcover test against the enumerated intervals of the complement gives such an enumeration. Set $b_j(p)=B(p-l_j)B(r_j-p)$ and choose an integer
+$D_j\ge1$ that bounds the sup norms of the derivatives of $b_j$ through order $j+1$. Put
+\[
+ h(p)=\sum_{j\ge1}2^{-j-6}\, \frac{b_j(p)}{D_j},\qquad S=S_0-h,\qquad F=1-S .
+\]
+For an explicit bound $D_j$, write $B^{(k)}(s)=e^{-v}P_k(v)$ on $s>0$ with $v=1/s$, $P_0=1$ and $P_{k+1}=v^2(P_k-P'_k)$. Replace each monomial
+$c v^r$ by $|c|\,r!$ and apply the product rule. The series of each derivative has a geometric tail with a known bound, so the density $-S'$ and
+all its derivatives are computable. In particular $\|h'\|_\infty\le1/64$, so $-S'\ge 1/16-1/64>0$, and the values of $S$ at both endpoints are
+unchanged. The maximum of $pS(p)=R_0(p)-p\,h(p)$ is $1/8$ and is attained exactly on $\mathcal K$, because $h$ is positive on $(1/8,7/8)\setminus \mathcal K$ and
+zero on $\mathcal K$.
+
+\emph{Step 4, the contradiction.}
+If the sale probabilities of an optimal auction were computable at rational reports, Lemma~\ref{G:extract} would give a computable point of $\mathcal K$.
+For expected payments use the same construction of intervals. Since $\nu(\mathcal K)=1$ and $\mathcal K$ has no rational point, $x(q)=\nu([0,q])$ at every
+rational $q\in(0,1)$. With $u(0)=0$ and $p(q)=qx(q)-\int_0^q x(r)\,dr$ this gives $p(q)=\int_{[0,q]}r\,d\nu(r)$, so the payment increment
+between rational reports $a<b$ is $\int_{(a,b]}r\,d\nu$. It is positive on the starting interval, one of the two overlapping parts again has a
+positive increment, and a positive increment implies that the closed interval meets $\mathcal K$.
+\end{proof}
+
+\paragraph{What the theorem does not say.}
+It denies one program for all rational reports. It says nothing about a single given report: posting a price in $\mathcal K$ is optimal, and it gives each
+rational report the allocation $0$ or $1$. The optimal revenue is a known number, and near-optimal auctions are computable by
+Corollary~\ref{cor:finitebox}. The density is built from an enumeration of all programs. The theorem does not apply to the uniform law or to a law with
+a unique optimal price, and it treats no other fixed numbers of bidders and goods. Theorem~\ref{G:twotwo} treats one further case.
+
+\subsection{Finitely many exact queries can miss the decision}\label{G:s3}
+\begin{gtheorem}[Finitely many exact queries]\label{G:queries}
+Consider one buyer, one good and the class of strictly positive polynomial densities on $[0,1]$ with a unique optimal price. The uniform density
+is one of them. No bound on the degree is given. Suppose a deterministic algorithm may ask, one question after another, for exact values of the
+distribution function, of the density and of any of its finite derivatives at specified points, and for exact integrals of the density against
+specified bounded measurable functions. If it stops after finitely many questions on every density of the class, then it cannot guarantee an error
+strictly below $1/2$ in the optimal allocation probability at the report $1/2$.
+\end{gtheorem}
+\begin{proof}
+\emph{Two laws that cannot be told apart.}
+Run the algorithm on the uniform density and fix its finite list of questions. For a changed survival function $S(p)=1-p+g(p)$ the requirement
+that all answers stay the same gives finitely many homogeneous linear constraints on $g$. Include $g(0)=g(1)=0$. Their linear map $\mathcal T$ is
+continuous on $C^r[0,1]$ for some finite $r\ge2$. Point constraints involve finitely many derivatives of $g$ at a point, and the integral
+constraints have the form $\int \kappa\,(-g')=0$ with $\kappa$ bounded.
+
+Choose one sign and let $p_0=1/2\pm\delta$. Use a smooth cutoff $\chi$ supported within $\delta/3$ of $p_0$ and identically one within
+$\delta/6$, with $0\le\chi\le1$ and derivative $O(1/\delta)$. Write $R_U=p(1-p)$. Set
+\[
+ g_\delta(p)=\frac{\chi(p)}p\big[1/4+\delta^2-(p-p_0)^2-R_U(p)\big],
+\]
+extended by zero off the support. For sufficiently small $\delta$ the support contains none of the points used in the questions, and it does not
+contain $1/2$. The $C^1$ norm of $g_\delta$ is $O(\delta)$ and the $L^1$ norm of its derivative is $O(\delta^2)$. The changed revenue is at each
+point a convex combination of $R_U$ and the displayed shifted parabola. Its maximum is unique and nondegenerate and lies at $p_0$.
+
+Let $V$ consist of the smooth functions with compact support away from the endpoints, from all points used in the questions and from $1/2$. Fix
+finitely many members of $V$ whose images span $\mathcal T(V)$. Since $g_\delta\in V$, a linear combination of these fixed functions cancels $\mathcal Tg_\delta$.
+Its coefficients are $O(\delta^2)$, by a fixed right inverse on the finite-dimensional image. The supports of the fixed functions stay at a
+positive distance from $1/2$, where the uniform revenue is below its maximum by a fixed amount. The correction therefore preserves the unique
+maximum for small $\delta$, and the density stays strictly positive.
+
+\emph{Polynomials with the same answers.}
+Polynomials are dense in $C^r$, as one sees by approximating the highest derivative and integrating with matching initial values. Their images
+under $\mathcal T$ span the whole finite-dimensional image. Approximate the corrected $g$ by polynomials, and subtract combinations of fixed polynomials
+that span this image so that the constraints hold exactly. The corrections tend to zero in $C^r$. Strict positivity persists, and so does a
+unique maximum on the chosen side, by strict concavity near the peak and a positive gap on the compact remainder.
+
+For the uniform density itself only the fact that the algorithm stops was used. Doing this for both signs leaves the algorithm with the same answers and hence the same output. By Lemma~\ref{G:mix} the optimal sale probability
+at $1/2$ is $1$ when the unique optimal price is below $1/2$ and $0$ when it is above. No output is within less than $1/2$ of both.
+\end{proof}
+
+A known finite list of coefficients, or a primitive that returns a global maximizer, is different information. The theorem does not apply to such
+inputs.
+
+\subsection{A common system for allocations and scores}\label{G:s4}
+\paragraph{Data.}
+Take the model of Theorem~\ref{thm:box}. Write $d=nm$, $\Omega=[0,1]^d$ and $v=a+w\odot y$ with $w>0$, where $\odot$ is the entrywise product.
+Let $\lambda$ be normalized Lebesgue measure and $d\mu=g\,d\lambda$ with $g>0$ almost everywhere. All measures below are in normalized
+coordinates, while $\nabla_i$ and $D_i^2$ differentiate in physical values, so each coordinate derivative brings a factor $1/w_{ij}$. Take a
+rational $K>1$ that bounds all absolute physical values. The \emph{effective data} are computable endpoints and an algorithm that returns
+rational polynomials $g_k$ with $\|g-g_k\|_1\le 2^{-k}$. Such polynomials exist for every $g$ by density, but the assumptions on $g$ alone do not
+supply an algorithm for them.
+
+Let $\mathcal P$ be the polytope of feasible allocations of Section~\ref{sec:model}: nonnegative matrices with column sums at most one, and with
+row sums at most one for unit-demand bidders, whose values are nonnegative. In either model write $\mathcal V$ for the finite set of its
+vertices. They are integral and include the empty assignment, and every point of $\mathcal P$ is a lottery over $\mathcal V$
+(Lemma~\ref{lem:boxrestore}).
+
+\paragraph{Primal rows.}
+Record the moments of $X_{ij}=x_{ij}\lambda$ and $U_i=u_i\lambda$ on the normalized cube. The following hold Lebesgue-almost everywhere, the last
+one on triples $(t,r,z)$ of two own reports and common rivals. Here $t$ and $r$ are normalized.
+\[
+ \begin{split}
+ x&\in \mathcal P,\qquad 0\le u_i(t,z)\le (w_i\odot t)\cdot x_i(t,z),\\
+ u_i(t,z)&\ge u_i(r,z)+(w_i\odot(t-r))\cdot x_i(r,z).
+ \end{split} \tag{G.1}
+\]
+For the expected revenue $R$ impose, for every $k$,
+\[
+ \left|R-\sum_i\int g_k\,(v_i\cdot dX_i-dU_i)\right|\le mK\,2^{-k}. \tag{G.2}
+\]
+The bounds in (G.1) give $a_i\cdot x_i\le p_i\le v_i\cdot x_i$ and $|\sum_i p_i|\le mK$ by column capacity. Thus the rows (G.2) together say
+exactly that $R$ is the expected revenue.
+
+\paragraph{Dual rows.}
+Record the moments of a signed vector measure $\Phi_i$, a nonnegative measure $\alpha_i$, a positive semidefinite matrix measure $M_i$, and one
+common nonnegative cost measure $\Gamma$. For every polynomial $f$ and every vertex $Q$ impose
+\[
+ \int\nabla_i f\cdot d\Phi_i =
+ \int(v_i\cdot\nabla_i f-f)\,d\mu+\int f\,d\alpha_i+\int D_i^2f:dM_i, \tag{G.3}
+\]
+\[
+ \Gamma\ge Q\cdot\Phi,\qquad \Gamma(\Omega)=R . \tag{G.4}
+\]
+Equation (G.3) is \eqref{eq:balance} on the physical box. Its coefficients $\int(v_i\cdot\nabla_i f-f)\,d\mu$ are computable, since replacing $g$ by
+$g_k$ changes them by at most $2^{-k}\max|v_i\cdot\nabla_i f-f|$. All rows therefore have computable coefficients. Condition (G.4) is an inequality of measures for each $Q$ and includes the singular
+part of the scores. The optimal revenue does not enter these rows as a known number.
+
+\subsection{From countably many rows to scalar tests}\label{G:s5}
+\paragraph{Moments.}
+Record $\int y^\beta\,d\eta$ for every multi-index $\beta$ and every measure component $\eta$ above. For a positive measure require nonnegativity
+against every $y^\beta(1-y)^\gamma$. This suffices, because Bernstein polynomials of a nonnegative continuous function are nonnegative
+combinations of these tests. In detail, let $\Lambda$ be the moment functional on polynomials and $B_k$ the Bernstein operator. Then
+$\Lambda(B_k p)\to \Lambda(p)$ for each fixed polynomial $p$, since Bernstein approximation converges coefficient by coefficient in a space of
+fixed degree (use the factorial moments of the binomial law). Thus $\Lambda$ is positive on nonnegative polynomials and
+$|\Lambda(p)|\le \Lambda(1)\|p\|_\infty$. Extension and the Riesz representation give the measure.
+
+Use these tests on all inequalities, including (G.1) after multiplication by Lebesgue measure. A report that does not occur in a term of a triple
+integral integrates out by $\int_0^1 t^k\,dt=1/(k+1)$. Domination by $\lambda$ gives the densities of $X$ and $U$, with the bound $2mK$ for $U$.
+Test $b^\top M_i b$ for rational vectors $b$, using symmetry and polarization. For the signed scores record two positive measures per component
+whose difference is $\Phi_{ij}$. In (G.3) monomials suffice, by linearity and by polynomial approximation in $C^2$ on boxes, for instance with
+Bernstein polynomials and the finite-difference formulas for their derivatives.
+
+\paragraph{Bounds.}
+The constant test in (G.3) gives $\alpha_i(\Omega)=1$, and the linear tests give $\Phi_{ij}(\Omega)=\int v_{ij}\,d\alpha_i$. The vertex with the
+single entry $(i,j)$ in (G.4) bounds the positive variation of $\Phi_{ij}$ by $R\le mK$, hence its total variation by $V_\Phi=(2m+1)K$. Use the
+Jordan decomposition for existence, and bound each of the two positive measures in the representation by $V_\Phi$. The test $f=|v_i|^2/2$ bounds
+$\operatorname{tr} M_i(\Omega)$ by $mKV_\Phi$, using the actual variation of the difference and the nonnegativity of the other terms on the
+right. Positivity bounds the variation of each matrix entry by the trace. The mass of $\Gamma$ is $R$. All moments therefore lie in known compact
+intervals.
+
+\begin{glemma}[The rows describe the optimal pairs]\label{G:rows}
+The rows (G.1) to (G.4) with these bounds have a joint solution. In every joint solution $R$ is the optimal revenue $R^*$, the pair $(x,u)$ is an
+optimal normalized auction up to null sets, and $(\Phi,\alpha,M)$ is a minimizing certificate of Theorem~\ref{thm:boxdual} at zero penalty.
+\end{glemma}
+\begin{proof}
+Let $\rho=\mu+\sum_{ij}|\Phi_{ij}|$. The least cost measure for $\Phi$ is
+\[
+ dC_*=\max_{Q\in\mathcal V}\left(Q\cdot\frac{d\Phi}{d\rho}\right)d\rho ,
+\]
+and its mass is the dual objective \eqref{eq:dualobj} at $\tau=0$ with $\mathcal P$ in place of $\A$. Every $\Gamma$ as in (G.4) dominates $\Gamma_*$, as
+one sees from a measurable partition according to a maximizing vertex. Theorems~\ref{thm:box} and~\ref{thm:boxdual} supply an optimal normalized
+auction and a minimizing certificate of equal value, so the rows have a solution with $\Gamma=\Gamma_*$. Conversely, a pair as in (G.1) has a feasible
+version at every report by Lemma~\ref{lem:boxrestore}, so $R\le R^*$. Weak duality gives $R^*\le \Gamma_*(\Omega)\le \Gamma(\Omega)=R$. Hence every
+solution is optimal on both sides. The argument covers general joint laws and signed additive values, because the two theorems do.
+\end{proof}
+
+\paragraph{The test.}
+Rescale all moments to a countable product of unit intervals and write the rows, each of which involves finitely many moments, as $\mathsf L_j(z)\le0$
+with affine $\mathsf L_j$. Split equalities in two. Take a closed coordinate box $D$ obtained by finitely many rational cuts. Enumerate the finitely
+supported lists $\lambda^k$, $k\ge1$, of nonnegative rational multipliers, and define
+\[
+ A_k(D)=\min_{z\in D}\sum_j\lambda_j^k \mathsf L_j(z),\qquad
+ \Theta(D)=\sum_{k\ge1}2^{-k}\min\{1,[A_k(D)]_+\}. \tag{G.5}
+\]
+The minimum is a finite sum of endpoint terms: a coefficient $c$ contributes $\min(cl,cu)$ on the interval $[l,u]$. The series has a geometric
+error bound, so $\Theta(D)$ is a real number with computable approximations from below and from above.
+
+\subsection{How hard is exact selection?}\label{G:s6}
+\begin{glemma}[An inconsistency test]\label{G:test}
+$\Theta(D)=0$ if and only if the box $D$ contains a joint solution of the rows.
+\end{glemma}
+\begin{proof}
+If there is a solution, evaluating at it shows that all $A_k(D)\le0$. Otherwise compactness gives a finite inconsistent list of rows. The image
+of the box under the affine functions of this list is compact and convex and does not meet the closed negative orthant. Strict separation gives
+nonnegative multipliers with a strictly positive minimum. A nearby list of nonnegative rational multipliers keeps this property, so $\Theta(D)>0$. No
+grid of reports is used.
+\end{proof}
+
+The next statement restates Corollary~\ref{cor:finitebox} of the main text for the effective data used here.
+\begin{gcorollary}[The optimal revenue is computable]\label{G:value}
+There is one algorithm that computes $R^*$ to any requested precision from the effective data of Section~\ref{G:s4}, for all finite $n,m$ and
+both allocation models.
+\end{gcorollary}
+\begin{proof}
+Inconsistency of the rows in a box can be confirmed in finite time, by approximating $\Theta(D)$ from below until it is positive. For a requested
+precision, enumerate the rational open intervals $(l,u)$ of that width. For each interval run the inconsistency tests for the additional rows
+$R\le l$ and $R\ge u$, in parallel over all intervals. By Lemma~\ref{G:rows} every solution has $R=R^*$. So an interval with two successful tests
+appears, and it contains $R^*$.
+\end{proof}
+Corollary~\ref{cor:finitebox} also gives a truthful auction of nearly optimal revenue. What the proof above adds is a test without a grid of
+reports.
+
+\paragraph{Selection with exact zero tests.}
+To select one joint solution, pass repeatedly through the coordinates $1,\dots,j$ for $j=1,2,\ldots$ and bisect the interval of the current
+coordinate. Keep the lower closed half if its value of $\Theta$ is zero, and otherwise the upper one. Fix the enumeration in advance, for example by
+total degree, field index and lexicographic order, with $R$ first. Compactness of the nested boxes gives a single moment vector. Each requested
+precision of a moment needs finitely many \emph{exact zero tests}, applied to the numbers $\Theta(D)$. In general, better approximations
+do not decide whether a real number is exactly zero.
+
+\begin{gtheorem}[Selecting moments is choosing a monopoly price]\label{G:select}
+Consider two tasks. The first is to select, from the effective data of Section~\ref{G:s4}, the moments of one joint solution of the rows. The
+second is to select a monopoly price for a strictly positive smooth density on $[0,1]$, given by algorithms for uniform approximations to the
+density and each derivative. Each task reduces to the other: a uniform
+algorithm solves it with the help of one solution of the other task. Each is equivalent in this sense to choosing a point of a nonempty closed
+subset of $[1/4,3/4]$ that is presented by an enumeration of its open complement.
+\end{gtheorem}
+\noindent The last task is known as compact closed choice (Brattka, de Brecht and Pauly \cite{closedchoice}). The theorem concerns moments,
+before any individual report is evaluated. Its lower bound already holds for one buyer and one good. In particular, for the density of
+Theorem~\ref{G:smooth} no optimal allocation has computable moments, hence none is computable in $L^2$.
+\begin{proof}
+\emph{From a price to moments.} Encode the coordinates by binary digits, interleaved in the order of the bisection. Map the resulting bits $\epsilon_j$
+to the Cantor point $1/4+\frac12\sum_{j\ge1}2\epsilon_j3^{-j}$. The bits can be computed from the point on the range of this map, since sibling Cantor
+intervals are separated. Remove the Cantor gaps and every prefix for which (G.5) is strictly positive, using open neighborhoods that do not meet
+the other cylinders of the same level. Running all tests in parallel enumerates the complement of a nonempty closed set. Steps 2 and 3 of the
+proof of Theorem~\ref{G:smooth} attach a smooth law to this set. One monopoly price for that law is a point of the set, and it yields all
+coordinates.
+
+\emph{From moments to a point.} Given a closed set as in the statement, form the same law and apply the first task with one buyer and one good.
+The moments of an optimal allocation give the measure $\nu$ of Section~\ref{G:s1} on the interior through $\int f\,d\nu=-\int f'x\,dt$ for smooth
+$f$ with compact support. The last integral is computable from the moments by uniform polynomial approximation of $f'$. Start with $(1/8,7/8)$ and
+keep one of the two overlapping open two-thirds intervals with positive mass, which is confirmed by a positive integral of a smooth bump on it.
+The nested closures yield a point of the closed set by Lemma~\ref{G:mix}.
+
+\emph{From a point to a price.} The maximizers of a computable smooth revenue function on a compact interval form a closed set whose complement
+can be enumerated, since the maximum is computable by uniform approximation. Rescaling the interval reduces the second task to the choice of a
+point. This completes the reductions.
+\end{proof}
+
+\subsection{Reading the moments at every report}\label{G:s7}
+Theorem~\ref{thm:box} and Lemma~\ref{lem:boxrestore} already give a rule at every report, by limits and countably many tests. What is added here is a
+fixed number of layers of one test, and scores that are selected jointly with the allocation.
+
+This section and the next describe an exact rule that is \emph{conditional on} an additional operation $\mathsf Z(a)=\one_{\{a=0\}}$ for nonnegative reals
+given by approximations, also for reals that were computed with earlier uses of $\mathsf Z$. To test countably many decidable conditions $P_j$ at once,
+use $\mathsf Z(\sum_{j\ge1}2^{-j}\one_{\neg P_j})$. Negation gives countable disjunctions. A comparison $b\le c$ is $\mathsf Z([b-c]_+)$. This specifies the
+additional operation, including the case of equality. It does not turn it into an ordinary algorithm.
+
+\paragraph{Utilities from integrals of polynomials.}
+For a measure $\eta$ write $\eta[h]=\int h\,d\eta$. For $N\ge1$ let
+\[
+ k_N(t,r)=\frac{(1-(t-r)^2)^N}{\int_0^1(1-(t-s)^2)^N\,ds},\qquad
+ \Pi_N(y,y')=\prod_{\ell=1}^d k_N(y_\ell,y'_\ell).
+\]
+Put $u_{iN}(y)=U_i[\Pi_N(y,\cdot)]$ and $x_{iN}(y)=X_i[\Pi_N(y,\cdot)]$. These are finite sums of moments at each $N$, and the denominator is a finite
+polynomial integral. Uniformly in $t$ it is at least $c/\sqrt N$, as one sees on a one-sided interval of length $1/(2\sqrt N)$. The kernel $k_N$ is
+bounded by $C\sqrt N e^{-N(t-r)^2}$, so its first absolute moment about $t$ is of order $N^{-1/2}$.
+
+Average (G.1) with independent own draws about $t$ and $r$ and \emph{the same} rival draw about $z$. With a constant that depends only on the box
+and the dimension,
+\[
+ u_{iN}(t,z)\ge u_{iN}(r,z)+(w_i\odot(t-r))\cdot x_{iN}(r,z)-O(N^{-1/2}). \tag{G.6}
+\]
+Capacity holds jointly at every smoothed profile. The lower and upper bounds on utility in (G.1) hold up to an error of the same order. Exchanging
+$t$ and $r$ gives a Lipschitz bound in own reports up to such an error.
+
+\paragraph{Keep or discard an entire rival slice.}
+Call $z$ \emph{good} for $i$ if the sequence $u_{iN}(t,z)$ is Cauchy at every rational own vector $t$. On a good slice, finite nets and (G.6) give uniform
+convergence in $t$ to a continuous function $u_i^*(t,z)$. For precision $2^{-k}$ take the first $N$ for which all later pairs differ by at most
+$2^{-k}$ at the requested point, and return the $N$th term. The Cauchy test has the form $\forall k\,\exists N\,\forall p,q\ge N$ and uses the
+comparison above. On a slice that is not good, set the entire row of the allocation and its utility to zero, and put $u_i^*=0$.
+
+\begin{glemma}[Utilities on good slices]\label{G:slices}
+For each bidder $i$ almost every rival vector is good, and $u_i^*=u_i$ almost everywhere.
+\end{glemma}
+\begin{proof}
+The Gaussian bound gives convergence at the Lebesgue points of the densities, by integration over concentric annuli. In detail, near such a point the total
+variation of the error from replacing the measure by its local density times volume is $o(r^d)$ on balls of radius $r$. On radii $2^j/\sqrt N$ the
+resulting errors are dominated, up to a factor that tends to zero, by a summable multiple of $2^{jd}e^{-4^{j-1}}$ for $j\ge1$. The innermost ball
+uses the uniform bound, and the far tail decays exponentially. By Fubini, on almost every rival slice the sequence converges at a dense set of
+own types to $u_i$. By (G.6) this is enough for convergence at every own type.
+\end{proof}
+
+\subsection{Corrected scores, joint ties and payments}\label{G:s8}
+\paragraph{Allocation.}
+At the report $y$ take $q\in \mathcal P$ with zero rows for the bidders whose slice is not good. For each other row impose, for every rational normalized own report
+$r$,
+\[
+ (w_i\odot(r-y_i))\cdot q_i\le u_i^*(r,y_{-i})-u_i^*(y_i,y_{-i}). \tag{G.7}
+\]
+Select $q$ by the test (G.5) and bisection with preference for the lower half in the finite cube of entries, now with the local rows (G.7) and capacity.
+
+\paragraph{Scores.}
+Use the vector
+\[
+ s_N(y)=\frac{\Phi[\Pi_N(y,\cdot)]}{\mu[\Pi_N(y,\cdot)]},
+\]
+whose denominator is positive. If the sequence is Cauchy, take its limit $s$ by the precision rule of Section~\ref{G:s7}, and otherwise put
+$s=0$. Keep $s$ if $s\cdot q=\max_{Q\in\mathcal V}s\cdot Q$, and set it to zero otherwise.
+
+\paragraph{Lottery.}
+Enumerate the affinely independent lists of at most $d+1$ vertices in $\mathcal V$, in order of size and then lexicographically. Use the first list
+whose barycentric equations for $q$ give nonnegative weights with sum one, and give each listed vertex its weight.
+
+\paragraph{Payments.}
+In the outcome $Q$ charge bidder $i$ the amount $v_i\cdot Q_i-u_i^*(y)$.
+
+\begin{gtheorem}[A conditional exact rule at every report]\label{G:conditional}
+Let the data of Section~\ref{G:s4} be given for a law of Theorem~\ref{thm:box}, with additive bidders or with unit-demand bidders and nonnegative
+values. Suppose the test $\mathsf Z(a)=\one_{\{a=0\}}$ is available for nonnegative reals given by approximations. Then seven nested layers of $\mathsf Z$ determine,
+at every profile, an allocation, a lottery over integral assignments, outcome payments and corrected scores, by the instructions of
+Sections~\ref{G:s4} to~\ref{G:s8}. The resulting Borel auction is feasible, dominant-strategy truthful in expectation over the seller's lottery,
+individually rational in every truthful outcome, and revenue maximizing among all measurable, dominant-strategy truthful, ex post individually
+rational auctions. The allocation maximizes the corrected scores at every profile. Almost everywhere these scores are the ordinary part of a
+minimizing certificate of Theorem~\ref{thm:boxdual}.
+\end{gtheorem}
+\begin{proof}
+\emph{Allocation.} To see that the rows for $q$ are consistent, take a joint accumulation point of $x_N(y)$, apply (G.6), and set the rows on slices that are not good to
+zero. No search over auctions is made at the reported profile. By continuity (G.7) holds for all test types. At almost every joint report the
+utility is differentiable in own type on each good slice. At such interior points the supporting physical slope is unique. Differentiation of $X$
+and (G.6) show that it is the original $x_i$ almost everywhere. All selections are Borel, since they are made by countably many tests.
+
+\emph{Scores.} The differentiation argument for Lemma~\ref{G:slices} applies to signed measures as well, and the singular part has density
+zero almost everywhere. Since $g>0$ almost everywhere, the ratio recovers the density of the absolutely continuous part of $\Phi$ with respect to $\mu$ almost
+everywhere. By Theorem~\ref{thm:boxdual} the final reset affects at most a null set. This fixes a representative at every report and leaves the full measure in (G.3) unchanged. The scores alone
+need not select a truthful tie, which is why the allocation is chosen from (G.7).
+
+\emph{Lottery.} Convex hull representation and removal of affine dependence show that the list exists. All positive weights are on maximizing vertices, since otherwise the weighted score would
+fall below the maximum. The vertices are integral by Lemma~\ref{lem:boxrestore}: additive vertices assign each good to at most one bidder, and unit-demand vertices are partial
+matchings.
+
+\emph{Incentives and optimality.} The expected payment is $v_i\cdot q_i-u_i^*(y)$. At truth each outcome gives the utility $u_i^*(y)\ge0$. For a deviation the expected
+utility is at most the truthful utility by (G.7), or it is zero throughout a discarded slice. Capacity holds outcome by outcome. In the unit-demand model an auction
+that gives several goods to one bidder is covered by the reduction to the reported favorite in Lemma~\ref{lem:boxrestore}. The rule agrees almost everywhere with the selected
+solution of the rows, so Lemma~\ref{G:rows} gives global optimality.
+
+\emph{Layers.} Layer 1 selects the moments. Layer 2 compares terms of the kernel sequences. Layers 3 to 5 handle the quantifiers of the Cauchy tests, with rational
+reports and precision combined. Layer 6 selects $q$ from (G.7). Layer 7 checks the compatibility of the scores and the signs of the barycentric weights, with fixed rational inverses.
+\end{proof}
+
+\noindent\emph{This is not an algorithm.} No program can perform the exact zero test $\mathsf Z$ on all inputs, and by Theorem~\ref{G:smooth} no algorithm can
+replace it here on all inputs. Already layer 1 can involve a test that no algorithm decides. The number seven bounds the nesting of zero tests and
+says nothing about cost.
+
+\subsection{Two uniform bidders: the optimal auction when one bidder has two low values}\label{G:s9}
+From here to the end of Section~\ref{G:s12}, except in Corollary~\ref{G:sampler}, both bidders are additive and all four values are independent unit uniforms. Set
+\[
+ a=\frac23,\qquad c=\frac{2-\sqrt2}{3},\qquad b=a+c=\frac{4-\sqrt2}3,\qquad
+ E=[0,1/3]^2 .
+\]
+\begin{gtheorem}[The optimal auction when one bidder reports both values at most $1/3$]\label{G:region}
+\emph{Two additive bidders, two goods, four independent unit uniforms.} There is an auction on the whole type space that maximizes revenue among all measurable,
+dominant-strategy truthful, ex post individually rational auctions, lotteries included, and that has the following outcome at \emph{every} profile in
+which at least one report lies in $E$. This event has probability $1-(8/9)^2=17/81$. The bidder with the report in $E$ receives and pays zero. The
+other bidder, with report $(x,y)$, takes a maximizing branch of
+\[
+ U(x,y)=\max\{0,\ x-a,\ y-a,\ x+y-b\}, \tag{G.8}
+\]
+with equal probabilities on the maximizing branches, and pays the price of the branch, which is $0,a,a,b$ respectively. If both reports are in $E$, both
+bidders are excluded.
+
+Some minimizing certificate of the full two-bidder problem has, at every such profile, zero scores for the bidder with the report in $E$ and the scores
+(G.10) for the other one.
+\end{gtheorem}
+The proof ends in Section~\ref{G:s12}. The theorem prescribes the auction only on the stated profiles and asserts that it extends to an optimal auction.
+The rule on these profiles is not an auction by itself, because a bidder in $E$ who faces a rival outside $E$ could deviate to reports at which no
+formula is given.
+
+\paragraph{What was known and what is added.}
+By Theorem~\ref{thm:recursive} and the paragraph on two goods in Section~\ref{sec:unibench}, every optimal auction already agrees with this allocation and
+these payments at almost every such profile. Three things are added: a version that is valid at every single profile, ties and
+boundaries included; the expanded formula (G.10) for the scores; and the proof that these scores belong to a minimizing certificate of the full
+problem.
+
+\paragraph{What explicit means.}
+At rational or real algebraic reports all comparisons with $1/3$, $a$, $b$ and $c$ are decidable, so the outcome is computed exactly. For a report that is given
+only by approximations, the comparisons at the boundaries are not decidable.
+
+For a fixed rival let $f$ be a nonnegative convex utility on the square with slopes in $[0,1]^2$. By \eqref{eq:boundary} its conditional revenue is
+\[
+ \mathcal L(f)=\int_0^1[f(1,s)+f(s,1)]\,ds-3\int_{[0,1]^2}f. \tag{G.9}
+\]
+
+\begin{glemma}[Inserting the menu at every such profile]\label{G:insert}
+Every optimal auction that is valid at every report can be changed, without loss of revenue, into an optimal auction with the prices and allocations of Theorem~\ref{G:region} at every
+profile with a report in $E$.
+\end{glemma}
+\begin{proof}
+Start from an optimal auction that is valid at every report (Theorem~\ref{thm:main}). First charge each bidder the additional fee $d_0=f(e)$, $e=(1/3,1/3)$, on every rival slice, as in Section~\ref{sec:gexcl}. Here is the argument in the uniform case. A supporting slope $q\ge0$ at $e$ shows
+$f(t)\ge d_0$ whenever $q\cdot(t-e)\ge0$. This event has probability at least $2/3$, by the calculation for weighted sums in the proof of
+Proposition~\ref{prop:excl}. The case of zero slope is immediate. Thus $\mathcal L(\min(f,d_0))\le 2d_0-3\cdot\frac23d_0=0$. Replace $f$ by $(f-d_0)_+$, keep the old slopes only where $f>d_0$, and use zero elsewhere.
+This preserves truthfulness, only frees capacity and weakly raises revenue. It removes every report in $E$, including the boundary, because $f$ is nondecreasing. Apply it to both bidders of an optimal auction at once. The result is still optimal.
+
+Now replace the entire own menu of each bidder by (G.8) whenever the \emph{rival} belongs to $E$, in the spirit of Theorem~\ref{thm:recursive}. The menu (G.8) also excludes $E$, since $a>1/3$ and $b>2/3$. The change
+depends only on the rival's report, so it preserves all comparisons of own reports. The rival receives nothing, so capacity holds. The conditional revenue cannot fall, by Lemma~\ref{G:onebuyer}.
+\end{proof}
+
+\paragraph{Example.}
+At the reports $(9/10,c)$ and $(1/5,1/4)$ the first bidder is indifferent between good 1 alone and the pair. The allocation probabilities are $(1,1/2)$. The charge
+is $2/3$ or $(4-\sqrt2)/3$, each with probability $1/2$. The truthful utility is $7/30$ in either outcome.
+
+\subsection{A direct formula for the two corrected scores}\label{G:s10}
+Against a rival in $E$ put $s_1(x,y)=S(x,y)$ and $s_2(x,y)=S(y,x)$. With $r_+=\max(r,0)$ the formula is
+\[
+ S(x,y)=
+ \begin{cases}
+ 3(x-a)_+,&y\le c,\\[2pt]
+ \frac32\big(\min(x,a)-b+y\big)_+
+       +\big(3-\frac92(y-c)\big)(x-a)_+,&c<y<a,\\[2pt]
+ \frac94\big(\min(x,a)-c\big)_+^2+\frac32(x-a)_+,&y\ge a .
+ \end{cases} \tag{G.10}
+\]
+This is the averaged field $\bar W$ of Section~\ref{sec:unibench} in closed form, with a choice at the boundaries. A score is positive exactly when every maximizing branch
+of (G.8) contains that good. The menu resolves the zero scores.
+
+\begin{glemma}[The scores of a single buyer]\label{G:onebuyer}
+\emph{Two uniform goods.} The scores (G.10) with $\alpha=3\one_{\{U=0\}}\,dx\,dy$ and $M=0$ solve (G.3) for a single buyer. They prove that the menu (G.8) is optimal among
+all truthful menus, lotteries included. Its revenue is
+\[
+ R_1=\frac49+\frac{2\sqrt2}{27}.
+\]
+\end{glemma}
+\begin{proof}
+Let $\mathcal Z=\{U=0\}$ and $W=\{x,y\ge c,\ x+y\ge b\}$, and write $S_x(x,y)=\partial_x S(x,y)$ almost everywhere. In the first singleton region $x>a$,
+$y<c$, one has $S_x(x,y)=3$ and $S_x(y,x)=0$. The transpose covers the second one. On $W$, if both values are below $a$ or both above, the two
+derivatives are $3/2$ each. For $x<a<y$ they are $\frac92(x-c)$ and $3-\frac92(x-c)$, and the other cross region is symmetric. All are
+nonnegative, since $a-c=\sqrt2/3$. Thus
+\[
+ S_x(x,y)+S_x(y,x)=3\one_{\mathcal Z^c}\quad\text{a.e.},\qquad
+ S(0,y)=0,\quad S(1,y)=1 .
+\]
+The last equality uses $1-a=1/3$ and $\frac94(a-c)^2=1/2$. Integration along each coordinate gives, for smooth tests and also for Lipschitz convex
+utilities,
+\[
+ \int \nabla f\cdot s=\mathcal L(f)+3\int_{\mathcal Z} f .
+\]
+This is (G.3) with the stated $\alpha$ and $M$. Every feasible $f$ has $\mathcal L(f)\le \int(s_1+s_2)$, with equality at (G.8), because $U$ vanishes on $\mathcal Z$ and every good with a positive score is sold. This proves optimality,
+also against arbitrary lotteries.
+
+Each singleton region has area $(1-a)c$, and $|W|=(1-c)^2-(a-c)^2/2$. Hence $R_1=2a(1-a)c+b|W|$, which is the stated number.
+\end{proof}
+
+\paragraph{Revenue and examples.}
+The event in Theorem~\ref{G:region} contributes
+\[
+ \frac{2R_1}{9}=\frac8{81}+\frac{4\sqrt2}{243}
+\]
+to expected revenue. The factor $2/9$ counts each of the two possible inactive rivals, and the overlap in which both are inactive earns zero. This amount, approximately $0.12204467$, is only a part of the optimal revenue.
+
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}\toprule
+Own report & Scores & Allocation & Expected payment\\\midrule
+$(9/10,1/10)$ & $(7/10,0)$ & $(1,0)$ & $a$\\
+$(4/5,4/5)$ & $(7/10,7/10)$ & $(1,1)$ & $b$\\
+$(9/10,c)$ & $(7/10,0)$ & $(1,1/2)$ & $(a+b)/2$\\
+$(a,c)$ & $(0,0)$ & $(2/3,1/3)$ & $(a+b)/3$\\
+\bottomrule\end{tabular}
+\end{center}
+
+\subsection{Why these scores fit a global minimizer}\label{G:s11}
+Optimality of a conditional problem does not by itself give a part of a minimizing certificate for the full problem. We prove that (G.10) does, by relaxing capacity for a moment. Write
+$O_i=\{y:y_i\in[0,1/3)^2\}$, which is relatively open in the four-dimensional cube. In a continuous field $q$ let row $i$ be unrestricted on $O_i$. At each
+profile require the remaining rows to be nonnegative and to have column sums at most one. Denote this closed convex set of fields by
+$\mathcal B$.
+
+\begin{glemma}[The scores of the weak bidder vanish]\label{G:weak}
+\emph{Two bidders, two goods, independent unit uniforms.} There is a minimizing certificate $(\Phi,\alpha,M)$ of the full problem with $\Phi_i|_{O_i}=0$ as a measure for both bidders $i$.
+\end{glemma}
+\begin{proof}
+\emph{The relaxation has the value $R^*$.}
+Maximize the sum over bidders of (G.9), integrated over rivals, over smooth nonnegative utilities that are convex in own coordinates and whose joint own gradient
+lies in $\mathcal B$. The supremum is at least $R^*$ by smoothing an optimal auction as in Theorem~\ref{thm:dual}. For the reverse, on each slice replace $f$ by the maximum of zero and all tangent
+planes based outside $[0,1/3)^2$. This envelope equals $f$ outside the removed square and is no larger inside. It is convex and nondecreasing with slopes in
+$[0,1]^2$. The upper edges are unchanged, so (G.9) weakly increases. The envelope is measurable, since a countable dense family of base points in the closed
+complement suffices.
+
+Apply the fee of Lemma~\ref{G:insert} to the envelope, and choose zero on the entire closed low square. Wherever the new utility is positive, the old
+tangent at the reported type is still a support, since that type lies outside the low square. Use the original gradient there, and zero elsewhere. This gives an auction that is feasible
+and truthful at every report, with weakly higher revenue. Thus the supremum is exactly $R^*$.
+
+\emph{Separation.}
+In the product of the spaces of continuous functions for values, symmetric matrices and gradients put
+\[
+ \mathcal Tf=(f,D^2_{\rm own}f,\nabla_{\rm own} f),\qquad
+ \mathcal C=C_+\times C_{\rm psd}\times\mathcal B
+\]
+with one value and one own Hessian per bidder. Write $J(f)$ for the integrated revenue. The interior of $\mathcal C$ meets the image of $\mathcal T$: take
+each $f_i$ equal to a positive constant plus a sufficiently small positive multiple of $\sum_j(t_j+t_j^2)$. Separate this interior from the convex set
+$\{\mathcal Tf:J(f)>R^*\}$ by a nonzero continuous functional $\Lambda$, oriented so that
+\[
+ \sup_{\mathcal C}\Lambda\le\inf_{J(f)>R^*}\Lambda(\mathcal Tf).
+\]
+Here the closure of the interior is $\mathcal C$. Varying $f$ along $\ker J$ and scaling show that $\Lambda \mathcal T=\beta J$ with $\beta\ge0$. If $\beta=0$, a point in the interior of $\mathcal C$ maximizes a nonzero linear functional, which is
+impossible. Rescale to $\beta=1$.
+
+By the representation of functionals by measures and boundedness above on the positive cones, $\Lambda=(-\alpha,-M,\Phi)$ with $\alpha\ge0$ and $M\succeq0$. Its identity on smooth functions
+is (G.3). Its support cost on ordinary continuous feasible fields is at most $R^*$, because these fields belong to $\mathcal B$. By the formula with continuous fields in the proof of
+Theorem~\ref{thm:dual}, this cost is the full dual objective, including singular parts. Weak duality forces equality, so the certificate is minimizing. Arbitrary signed continuous changes of row $i$
+with support in $O_i$ preserve $\mathcal B$. Hence $\Phi_i|_{O_i}=0$.
+\end{proof}
+
+\subsection{Patching, replication and scope}\label{G:s12}
+\begin{proof}[Proof of Theorem~\ref{G:region}]
+Lemma~\ref{G:insert} gives the auction. For the scores start with the certificate of Lemma~\ref{G:weak}. For $i\ne j$ restrict the identity (G.3) of bidder $i$ to $O_j$. This is legitimate, because multiplying a test by a smooth function of the rival's report only
+does not affect its own derivatives. The resulting signed measures on rival reports are equal, so they can be restricted to any Borel set of rival reports. The cost of the certificate
+on $O_j$ involves only row $i$, since the other scores vanish there. It is at least $|E|R_1$. To see this, test the restricted identity with smooth
+approximations of (G.8) in own type, obtained by contracting the square and smoothing. Their gradients lie in $[0,1]^2$, the participation and curvature terms are
+nonnegative, and the revenue converges to $|E|R_1$.
+
+Replace all three measures of row $i$ on $O_j$ by the certificate of Lemma~\ref{G:onebuyer} times the uniform law of the rival restricted to the low square. Its cost is exactly
+$|E|R_1$. Its scores vanish on the overlap $O_i\cap O_j$, so the replacements for the two bidders do not interfere. They preserve (G.3) and cannot raise the total
+cost. Weak duality forces equality, and the new certificate is minimizing. Give the ordinary scores the same formulas on the boundaries of the low squares, which are null sets. This convention
+leaves the singular parts unchanged.
+\end{proof}
+
+\paragraph{Selecting this version in the conditional rule.}
+For the uniform example start with Sections~\ref{G:s4} to~\ref{G:s8} and add the restrictions $\Phi_i|_{O_i}=0$. They can be imposed by tests against
+monomials times $\prod_{j=1}^2(1/3-y_{ij})_+$, a multiplier that is positive exactly on $O_i$. Use uniform polynomial approximations with explicit
+errors, multiplied by the variation bound $V_\Phi$, to express each equality by countably many closed linear rows. For a Lipschitz test with constant $L$ in $d$ variables, Bernstein approximation of degree $k$ in each variable has error at most $L\sqrt{d/(4k)}$, by the bound on the
+binomial variance. Lemma~\ref{G:weak} shows that the enlarged system is consistent.
+
+Apply the changes of Lemma~\ref{G:insert} to the selected auction. Where the utility after the fee is positive, the expected payment is the old one plus the fee. Where it is zero, the bidder receives and pays
+zero. Off the inserted menus use the outcome payments of Section~\ref{G:s8}. Replace the scores as in the proof above, and keep the old ordinary scores elsewhere unless they are
+incompatible with the new allocation, in which case use zero. By Theorem~\ref{thm:boxdual} this last convention changes at most a null set. The event that both reports are
+outside $E$ has probability $64/81$. There the construction still requires exact zero tests. We claim no formula and no ordinary algorithm for these
+reports. Theorem~\ref{G:smooth} does not decide whether one exists for uniform values.
+
+\paragraph{What the programs check.}
+The programs in \prog{exact/} check the algebra of (G.8) to (G.10), the contribution to revenue and the lotteries at ties, and they evaluate the auction of Theorem~\ref{G:region} at
+rational reports and at the stated cutoffs. They also check the examples of Section~\ref{G:s15}. The arguments on separation, computability and selection are mathematical proofs. No numerical
+test is used as evidence for them.
+
+\paragraph{Random sampling does not help.}
+\begin{gcorollary}[Sampling the outcome]\label{G:sampler}
+For the law of Theorem~\ref{G:smooth}, no algorithm with access to fair random bits samples the sale decision of an optimal auction with the correct probability at every rational report and
+halts almost surely at each of them.
+\end{gcorollary}
+\begin{proof}
+Such an algorithm would also compute the sale probability. Enumerate its terminating strings of coin flips and add up separate lower bounds for sale and for no sale, until the
+remaining mass is below the requested error. This contradicts Theorem~\ref{G:smooth}.
+\end{proof}
+
+\subsection{An exact family with several bidders and goods}\label{G:s13}
+In the following setting the calculation gives a short rule. The same setting carries the obstruction over to a market with genuine competition.
+
+\begin{gtheorem}[An exact family]\label{G:family}
+Let $n\ge m\ge2$ and let all values be independent. Assign a distinct designated bidder $j$ to each good $j=2,\ldots,m$. The other bidders, including bidder 1, are called
+ordinary. Fix $D,\delta,L>0$ and $H$ with
+\[
+ H-2L>\delta,\qquad H-L>D+\delta .
+\]
+For a designated bidder $j$ let $v_{jj}$ be uniform on $[H,H+L]$ and $v_{j1}$ uniform on $[0,D]$. Every value of a bidder for a good among $2,\ldots,m$ that is not designated to that bidder has a positive
+continuous density on a compact interval contained in $[0,\delta]$. The first value of each ordinary bidder $i$ has a positive continuous density on $[0,B_i]$, $B_i>0$.
+
+Then the following auction is optimal among all dominant-strategy truthful, ex post individually rational auctions, in the additive and in the unit-demand
+model.
+\begin{enumerate}
+\item Each designated good goes to its designated bidder at the price $H$.
+\item The score of an ordinary bidder $i$ for good 1 is the ironed score $\bar\phi_i$ of Theorem~\ref{thm:iron}. The score of a designated bidder for good 1 is $(2v_{j1}-D)_+$ in the additive model.
+\item Good 1 goes to the largest strictly positive score for good 1, among all bidders in the additive model and among the ordinary bidders in the unit-demand model. It is withheld if there is no positive
+score, and ties go to the lowest bidder index. The winner pays the infimum of the winning reports, with the rivals' reports fixed, in addition to any payment for a designated good.
+\end{enumerate}
+\end{gtheorem}
+
+\paragraph{The scores.}
+Give every value of goods $2,\ldots,m$ that is not designated the value itself as score. For a designated bidder write $z=v_{j1}$ and $h=v_{jj}$. The two remaining scores are
+\[
+\begin{array}{c|cc}
+ &s_{j1}& s_{jj}\\\hline
+\text{additive}& (2z-D)_+ & h-2(H+L-h)\one_{\{z<D/2\}}\\
+\text{unit demand}& z &2h-H-L .
+\end{array}
+\]
+If the first values of the ordinary bidders are uniform, their scores are $2t-B_i$. For arbitrary laws of these values the ordinary ironing step keeps the selection problem of
+Section~\ref{G:s2}, although all other scores are elementary.
+
+\subsection{Proof of the family and a two-good obstruction}\label{G:s14}
+\begin{proof}[Proof of Theorem~\ref{G:family}]
+\emph{Incentives.} Each allocation of a single good is monotone in the own value for that good, and the assignment of a designated good does not depend on the reports. The critical prices therefore give dominant-strategy truthfulness and ex post individual rationality,
+by addition over the goods in the additive model. In the unit-demand model the two groups of bidders receive different goods, so no bidder receives two.
+
+\emph{Score maximization.} In the additive model each designated bidder's score for the designated good is at least $H-2L>\delta$ and so exceeds all other scores for that good. For unit demand compare entire
+matchings. In any matching move all missing designated bidders back to their designated goods at once. If $k>0$ of these edges were missing, the added weight is at least $k(H-L)$, and the
+removed weight is at most $k\delta+D$, because there is only one first good. The improvement is strict. Hence every maximizing matching gives each designated good to its
+designated bidder. Only good 1 and the ordinary bidders remain, and the largest strictly positive ordinary score, or no sale, is optimal there. In
+the additive model the rule for good 1 maximizes the score of that good among all bidders.
+
+\emph{Certificate for a designated additive bidder.}
+Hold all other coordinates fixed. The divergence in $(z,h)$ of the two displayed scores is three off the line $z=D/2$. The normal component across this line is continuous. At
+$z=0$ and $z=D$ the first score equals $z$, and at $h=H+L$ the second equals $h$. At $h=H$ it equals $H-2L\one_{\{z<D/2\}}$. Integration by
+parts on the rectangle therefore gives
+\[
+ \E_{z,h}[\nabla f\cdot s]=
+ \E_{z,h}[v\cdot\nabla f-f]+\frac{2}{D}\int_0^{D/2} f(z,H)\,dz ,
+\]
+where the coordinates with unchanged scores cancel. This is (G.3) with zero curvature. At $h=H$ and $z<D/2$ the bidder's utility in the auction is zero, so the participation term
+vanishes.
+
+\emph{Certificates for the other bidders.}
+For a designated unit-demand bidder integrate only in $h$, with the usual uniform virtual value and participation at $h=H$, again at zero utility. For ordinary bidders integrate only
+in the first value, with the one-dimensional certificate of Theorem~\ref{thm:iron}. With all other reports fixed, their allocation is constant inside each open ironing interval,
+and their utility is zero at first value zero. Hence all slack terms vanish, and the four equality tests of Theorem~\ref{thm:boxdual} give global optimality.
+\end{proof}
+
+\begin{gtheorem}[The obstruction with two bidders and two goods]\label{G:twotwo}
+Take $n=m=2$, $H=4$ and $D=L=\delta=1$ in Theorem~\ref{G:family}. Let $v_{11}$ have the law of Theorem~\ref{G:smooth} and let $v_{12}$ be uniform on $[0,1]$. In the additive and in the
+unit-demand model the following holds.
+\begin{enumerate}
+\item No optimal auction has allocation probabilities whose moments $\int y^\beta x_{ij}\,dy$ are computable uniformly in $\beta$.
+\item No algorithm that reads bit streams for independent uniform normalized reports and independent fair random bits halts almost surely and samples, for almost every report, the allocation of one fixed optimal auction.
+\end{enumerate}
+\end{gtheorem}
+\begin{proof}
+\emph{1.} Write $z=v_{21}$ and $h=v_{22}$, and take any optimal auction. By Theorem~\ref{thm:boxdual} its allocation maximizes the total score almost everywhere, so good 2 goes to bidder 2 almost everywhere by the strict margin. For fixed
+$(v_{12},z,h)$ the effective charge $p_1-v_{12}x_{12}$ of bidder 1 for the first good satisfies the one-dimensional incentive and participation constraints in $v_{11}$. Its expectation over $v_{11}$ is at most that of
+$\bar\phi_1(v_{11})x_{11}$. The difference is nonnegative on each slice and has mean zero at an optimum, since the bound by the total score is attained. For $z<1/2$,
+score maximization gives $\bar\phi_1(v_{11})x_{11}=(\bar\phi_1(v_{11}))_+$ almost everywhere in either model. So on almost every such slice the first good earns the monopoly optimum $1/8$, and Lemma~\ref{G:mix} applies.
+
+The average of $x_{11}$ over these reports $(v_{12},z,h)$ is therefore a mixture of optimal threshold distributions, all carried by $\mathcal K$. Computable joint moments would give computable moments of this
+curve, by approximating the indicator of $z<1/2$ in $L^1$ by polynomials, since $0\le x_{11}\le1$. The second part of the proof of Theorem~\ref{G:select} would then compute a point of $\mathcal K$, a contradiction.
+
+\emph{2.} Suppose there were such an algorithm. To compute a Lebesgue moment of $x_{11}$, run it on independent uniform reports and check whether the allocation gives good 1 to bidder 1. In addition require that a further independent
+uniform draw falls below the given monomial of the report, which is decided almost surely by approximation. The probability of the joint event is the moment. Enumerating terminating prefixes
+as in Corollary~\ref{G:sampler} computes it, which contradicts part 1. The law and Lebesgue measure have the same null sets, so the argument also covers almost sure termination under the actual law. If
+a unit-demand auction assigns a set of goods, keep only the reported favorite as in Lemma~\ref{lem:boxrestore}, which is almost surely unambiguous.
+\end{proof}
+Rival slices of measure zero can be altered, so the theorem does not force an outcome at a specified rational report of the rival.
+It says nothing about four unit uniforms.
+
+\subsection{Exact examples}\label{G:s15}
+\begin{gproposition}[Two polynomial laws with opposite decisions]\label{G:poly}
+On the unit interval let
+\[
+ S_{\pm}(p)=1-p\ \pm\ 4(2p-1)^3[4p(1-p)]^6,\quad
+ f_\pm=-S_\pm',\qquad R_\pm=pS_\pm .
+\]
+The two densities are above $1/5$ on $[0,1]$. The survival functions and their first two derivatives agree with those of the uniform law at $0$, $1/2$ and $1$, and both laws have mean $1/2$.
+Under both laws the raw virtual value $p-S(p)/f(p)$ vanishes at $1/2$. Each law has a unique monopoly price. At the report $1/2$ every optimal auction sells under $S_-$ and withholds under $S_+$.
+\end{gproposition}
+\begin{proof}
+The integrals of $S_\pm$ are $1/2$ by odd symmetry of the perturbation, and the derivatives at $0,1/2,1$ follow from its zeros there. The program \prog{exact/verify.py} checks $f_\pm>1/5$ by counting roots of
+polynomials with rational coefficients. One has
+\[
+ R_-(3/8)=\frac{537488355}{2147483648}>\frac14,\qquad
+ R_+(5/8)=\frac{560269605}{2147483648}>\frac14 .
+\]
+On the opposite half each revenue is at most $1/4$ by the sign of the perturbation. The program divides the revenue derivative by $2p-1$ and counts two
+simple roots on the favored half and none on the other. Since $R_\pm''(1/2)=-2$, only the outer one on the favored half is a local maximum there. So each law has a unique monopoly price, below $1/2$ for $S_-$ and above for $S_+$. Lemma~\ref{G:mix} gives the last claim.
+\end{proof}
+Theorem~\ref{G:queries} treats an arbitrary finite list of questions. This fixed example shows why even an exact zero of the unadjusted virtual value does not settle the decision.
+
+\begin{gcorollary}[Two uniform first values and a high second value]\label{G:high}
+Take the parameters of Theorem~\ref{G:twotwo}, with $v_{11}$ uniform on $[0,1]$ instead. In the additive model an optimal auction sells good 1 by a second-price auction with reserve $1/2$. In
+the unit-demand model only bidder 1 can buy good 1, at the price $1/2$. In both models bidder 2 always buys good 2 at the price $4$. The optimal revenues are
+\[
+ R_{\rm add}=4+2\int_{1/2}^1(2t-1)t\,dt=4+\frac5{12},\qquad
+ R_{\rm unit}=4+\int_{1/2}^1(2t-1)\,dt=4+\frac14 .
+\]
+\end{gcorollary}
+\begin{proof}
+This is Theorem~\ref{G:family} with the scores $2v_{11}-1$ and $(2v_{21}-1)_+$ for good 1. Good 2 earns $4$, and the expected positive part of the largest eligible score for good 1 gives the integrals.
+\end{proof}
+For example, take $(v_{11},v_{12})=(7/10,3/5)$ and $(v_{21},v_{22})=(4/5,9/2)$. In the additive model bidder 2 wins both goods and pays $47/10$ in total. With unit
+demand bidder 1 pays $1/2$ for the first good and bidder 2 pays $4$ for the second. The capacity restriction changes both who wins and what the seller collects. The
+separated intervals here differ from the four unit uniforms of Sections~\ref{G:s9} to~\ref{G:s12}.
+
 \setcounter{section}{10}
 \renewcommand{\thesection}{\arabic{section}}
 \renewcommand{\theHsection}{how.\arabic{section}}
 \section{How this work was carried out}\label{sec:how}
 
-\subsection{Version 1.4}
+\subsection{Version 1.5}
+
+{\sloppy Version~1.5 adds Section~\ref{sec:exactrule} with Theorem~\ref{thm:exact}, Appendix~\ref{app:exact} with the
+statements G.1 to G.19, a list of the new calculations in Appendix~\ref{app:source}, and the programs in \prog{exact/}.
+The new results say what can and what cannot be computed about an optimal auction at a given report. The use of AI systems in this
+work is described in the statement reproduced in Section~\ref{sec:record}.
+
+The new material was read completely in two parts, each by one reader, against the statements of this text that it uses. No statement was found to be false. The
+readings led to these changes:
+\begin{itemize}
+\item Theorem~\ref{G:smooth} now names its scope: one buyer, one good, one fixed density, and one program for all rational reports. The text says what this leaves open: a single given report, the uniform law, and other
+fixed numbers of bidders and goods. Theorem~\ref{G:queries} names its class of densities and the inputs on which the algorithm must stop.
+\item The formula for the expected payment at a rational report, used in the proof of Theorem~\ref{G:smooth}, is derived. It had been stated for almost every report only.
+\item The dual rows are shown to have computable coefficients, and the inputs of the pricing task in Theorem~\ref{G:select} are stated, with the consequence for moments.
+\item The conditional rule is stated as Theorem~\ref{G:conditional}, with the remark that it needs a test that no program can perform and is not an algorithm.
+\item Theorem~\ref{G:region} says that it describes an optimal auction on the whole type space, and that the rule on the stated profiles is not an auction by itself.
+\item The comparison of matchings in the proof of Theorem~\ref{G:family} has its last step, for good 1. The second part of Theorem~\ref{G:twotwo} speaks of one fixed optimal auction, since the optimum need not be unique.
+\item Symbols that have another meaning in the main text were renamed or declared local.
+\end{itemize}
+Three results of the appendix restate or extend earlier ones, and the text says so. Corollary~\ref{G:value} restates Corollary~\ref{cor:finitebox}. A rule at every report by limits and countably many tests was
+already given by Theorem~\ref{thm:box} and Lemma~\ref{lem:boxrestore}. The outcome in Theorem~\ref{G:region} was already known up to null sets, by Theorem~\ref{thm:recursive} and Section~\ref{sec:unibench}. What is added there is the
+validity at every single profile, the expanded score formula, and the proof that the scores belong to a minimizing certificate of the full problem.
+
+The three programs in \prog{exact/} were read in full before they were run. They only compute and print. The run used Python~3.11.0 with SymPy~1.14.0. The program
+\prog{exact/verify.py} ended without an error, and its output is the same as the stored \prog{exact/checks.txt}. All its checks are exact, without floating-point numbers. They cover the
+polynomial laws of Proposition~\ref{G:poly}, the example of Corollary~\ref{G:high}, the algebra and the revenue of the score formula (Lemma~\ref{G:onebuyer}), the probability $17/81$ in
+Theorem~\ref{G:region}, the divergence identities in the proof of Theorem~\ref{G:family}, and the rule of that theorem for $n=m=2$ with uniform first values. The last check uses 150
+grid profiles in each of the two models, with misreports of the first value only. The other two programs evaluate a rule at a given profile and are not checks. Their results for three examples agree with the text.
+
+A separately written exact test of \prog{exact/uniform_region.py} used 83 profiles at which a bidder reports both values at most $1/3$. The tests include 28 cases with ties. Feasibility, participation in every
+outcome of the lottery and the menu (G.8) were confirmed. In 27,536 comparisons with misreports, truthful reporting was never worse. Misreports that lead to a profile at which both bidders report outside $[0,1/3]^2$ could not be
+tested, because the program has no rule there. That part rests on the written proof. All 64 tested profiles of this kind and 6 malformed inputs were refused.
+
+The following rest on written proofs only: Theorems~\ref{G:smooth} and~\ref{G:queries}, the selection of moments (Theorem~\ref{G:select}), the conditional rule (Theorem~\ref{G:conditional}), for which there is no program, the optimality
+of the auction in Theorem~\ref{G:region} on the whole type space, and Theorem~\ref{G:family} in general. For two uniform goods no rule is computed at the profiles, of total probability $64/81$, at which both bidders report outside $[0,1/3]^2$.
+
+
+There is no formal proof verification. The author is responsible for the content and for any errors. The results have not yet been peer
+reviewed.\par}
+
+{\setlength{\emergencystretch}{8em}
+
+\textbf{Status of the results added in version 1.5:}
+\begin{itemize}
+\item Theorem~\ref{thm:exact} (what can be computed about an optimal auction): analytic. It collects results of Appendix~\ref{app:exact}. Item 2 is conditional on an exact zero test.
+\item Theorem~\ref{G:conditional} is conditional on exact zero tests, which are not algorithms in general.
+\item Proposition~\ref{G:poly}: computer-assisted, by exact root counts in \prog{exact/verify.py}.
+\item The other statements of Appendix~\ref{app:exact}: analytic. They use Theorems~\ref{thm:main}, \ref{thm:box}, \ref{thm:boxdual} and~\ref{thm:iron},
+Lemma~\ref{lem:boxrestore}, Proposition~\ref{prop:excl} and the smoothing and continuous-field formula in the proof of Theorem~\ref{thm:dual}.
+The programs in \prog{exact/} check the algebra of the explicit formulas.
+\end{itemize}
+
+\textbf{Limits of version 1.5:} The obstruction holds for two specially constructed laws, one with one buyer and one good and one with two bidders and two goods. It does not concern unit uniforms. The explicit rule for two
+bidders and two uniform goods covers reports of total probability $17/81$. The conditional rule is not an algorithm, and nothing is said about running times.
+
+\textbf{Programs added in version 1.5:} \texttt{python3 exact/verify.py} runs all checks and prints the lines stored in \prog{exact/checks.txt}. It needs
+Python~3 with SymPy. The older suites and their stored outputs are unchanged. The numbering check in \prog{revision/} now also covers version~1.4.
+
+\textbf{Changes from version 1.4:} Besides the additions above, the abstract, the introduction, the reading guide, the description of the scope
+and the paragraph on the least-norm selection in Section~\ref{sec:diameter} gained short passages on the new material, Section~\ref{sec:ledger} gained one sentence, one reference was added, and this section was rearranged. No numbered
+statement or equation of versions~1.0 to~1.4 changed or was renumbered.
+
+}
+
+\subsection{Record of versions 1.0 through 1.4}\label{sec:record}
+The accounts below are reproduced as published. The first is that of version~1.4. The second is that of version~1.3, and ``this version'' there means
+version~1.3.
+
+\paragraph{Version 1.4.}
 
 {\sloppy Version~1.4 adds Section~\ref{sec:detopt} with Theorem~\ref{thm:detopt}, Appendix~\ref{app:detopt} with the
 statements F.1 to F.138, a list of the new calculations in
@@ -12947,10 +13864,6 @@ Atashbar (2026a) now names its version~1.4, and this section was rearranged. No 
 to~1.3 changed or was renumbered.
 
 }
-
-\subsection{Record of versions 1.0 through 1.3}\label{sec:record}
-The accounts below are reproduced as published. The first is that of version~1.3, and ``this version'' there means
-version~1.3.
 
 \paragraph{Version 1.3.}
 
@@ -13373,7 +14286,9 @@ continuous densities, with cubic rates proved here under a Lipschitz bound.
 The symbols in each row are local to the cited result.
 
 The table covers the statements of versions~1.0 to~1.2. Theorem~\ref{thm:detopt} and all of
-Appendix~\ref{app:detopt}, added in version~1.4, are for independent unit uniforms only.
+Appendix~\ref{app:detopt}, added in version~1.4, are for independent unit uniforms only. Of the
+statements added in version~1.5, Theorem~\ref{G:region}, Lemmas~\ref{G:insert} to~\ref{G:weak} and item 3 of Theorem~\ref{thm:exact} are for independent unit
+uniforms only.
 
 \begingroup\small
 \setlength{\tabcolsep}{4pt}
@@ -13443,6 +14358,8 @@ for two bidders and two uniform items: A certified gap. Preprint, not yet peer r
 The optimality of the straight-jacket auction. Preprint, 21 December.
 \href{https://arxiv.org/abs/2612.34781v1}{arXiv:2612.34781v1}.
 
+\bibitem{closedchoice} Brattka, V., de Brecht, M. and Pauly, A. (2012). Closed choice and a uniform low basis theorem.
+\emph{Annals of Pure and Applied Logic} 163(8), 986--1008. \href{https://doi.org/10.1016/j.apal.2011.12.020}{doi:10.1016/j.apal.2011.12.020}.
 \bibitem{butler} Butler, J. (2026). Continuous multi-item auction optimal {DSIC} mechanisms and
 {BIC}--{DSIC} certificates. Version 5.0.0 (tag v5.0.0, commit 5472caf).
 \url{https://github.com/joe-butler-23/auction-bic-dsic-certificates/tree/5472caf9d3d82526accc6ba0e33ede9ce9c72d38}.

@@ -8,3 +8,4 @@ paper/*.out
 reserve/previous
 deterministic/verifyforce/*.log
 deterministic/*replay.txt
+exact/replay.txt
