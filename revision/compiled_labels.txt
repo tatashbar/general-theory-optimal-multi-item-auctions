@@ -39,42 +39,43 @@
 \newlabel{cor:intensity}{{4}{31}{How far the probabilities must be from zero or one}{corollary.83}{}}
 \newlabel{prop:noquant}{{6}{32}{A limit of common representative rounding}{proposition.86}{}}
 \newlabel{prop:gentilt}{{14}{33}{A weighted deterministic interval and lottery bounds}{proposition.88}{}}
-\newlabel{thm:diameter}{{6}{36}{Diameter and effective recovery}{theorem.92}{}}
-\newlabel{eq:paymenterror}{{{14}}{36}{From allocation error to payment error}{AMS.95}{}}
-\newlabel{prop:symdiam}{{7}{38}{Symmetric diameter}{proposition.100}{}}
-\newlabel{cor:orbitgap}{{5}{39}{Orbit denominators and asymmetric lotteries}{corollary.101}{}}
-\newlabel{prop:gdiam}{{15}{40}{Weighted diameter and orbit tests}{proposition.104}{}}
-\newlabel{thm:iron}{{13}{42}{The ironed scores}{theorem.107}{}}
-\newlabel{thm:ddt}{{14}{43}{One-buyer scores and convex order}{theorem.110}{}}
-\newlabel{cor:ddt}{{12}{44}{The finite-menu test}{corollary.111}{}}
-\newlabel{prop:gkexp}{{16}{46}{Two truncated exponentials}{proposition.115}{}}
-\newlabel{eq:menuR}{{13}{58}{Reproducible integral}{equation*.143}{}}
-\newlabel{prop:parity}{{3}{61}{Three-point obstruction}{proposition.149}{}}
-\newlabel{prop:threebythree}{{8}{62}{Three bidders and three items}{proposition.151}{}}
-\newlabel{prop:twogoods}{{9}{63}{Two goods suffice on finite grids}{proposition.152}{}}
-\newlabel{prop:eight}{{10}{63}{Exact two-bidder eight-point gap}{proposition.153}{}}
-\newlabel{thm:reserve}{{7}{67}{}{theorem.159}{}}
-\newlabel{eq:edge}{{{E.1}}{68}{Conditional menus and prohibited purchases}{AMS.164}{}}
-\newlabel{lem:prices}{{5}{69}{}{lemma.167}{}}
-\newlabel{lem:contact}{{6}{69}{}{lemma.168}{}}
-\newlabel{lem:prem}{{7}{70}{}{lemma.170}{}}
-\newlabel{eq:height}{{{E.2}}{70}{Height of the prohibition}{AMS.173}{}}
-\newlabel{eq:banp}{{{E.3}}{71}{Propagation to a region of rival reports}{AMS.177}{}}
-\newlabel{eq:band}{{{E.4}}{72}{Propagation to a region of rival reports}{AMS.179}{}}
-\newlabel{lem:exclusions}{{8}{72}{Three exclusions}{lemma.180}{}}
-\newlabel{lem:jump}{{9}{72}{}{lemma.185}{}}
-\newlabel{eq:jumpcubic}{{{E.5}}{72}{}{AMS.187}{}}
-\newlabel{lem:rectangle}{{10}{75}{A free rectangle}{lemma.193}{}}
-\newlabel{lem:rank}{{11}{76}{Price comparison}{lemma.194}{}}
-\newlabel{cor:strict}{{6}{78}{Strict discount on the pure strip}{corollary.198}{}}
-\newlabel{lem:compare}{{12}{78}{}{lemma.200}{}}
-\newlabel{thm:inverse}{{8}{79}{Local inverse schedules}{theorem.203}{}}
-\newlabel{cor:twosided}{{7}{80}{}{corollary.204}{}}
-\newlabel{cor:fullband}{{8}{81}{A price comparison on full coordinate bands}{corollary.205}{}}
-\newlabel{cor:bandform}{{9}{81}{The remaining obstruction on a full band}{corollary.206}{}}
-\newlabel{thm:bundlefloor}{{9}{82}{}{theorem.208}{}}
-\newlabel{eq:witness}{{{E.6}}{83}{A singleton above $A$ would create an improving lottery}{AMS.212}{}}
-\newlabel{lem:discountlow}{{13}{84}{}{lemma.214}{}}
-\newlabel{lem:localtilt}{{14}{84}{}{lemma.215}{}}
-\newlabel{thm:common}{{10}{85}{}{theorem.216}{}}
-\newlabel{cor:wide}{{10}{87}{Allocation beyond the pure strip}{corollary.219}{}}
+\newlabel{thm:detopt}{{15}{36}{Conditions on a deterministic optimum}{theorem.93}{}}
+\newlabel{thm:diameter}{{6}{38}{Diameter and effective recovery}{theorem.105}{}}
+\newlabel{eq:paymenterror}{{{14}}{39}{From allocation error to payment error}{AMS.108}{}}
+\newlabel{prop:symdiam}{{7}{40}{Symmetric diameter}{proposition.113}{}}
+\newlabel{cor:orbitgap}{{5}{41}{Orbit denominators and asymmetric lotteries}{corollary.114}{}}
+\newlabel{prop:gdiam}{{15}{43}{Weighted diameter and orbit tests}{proposition.117}{}}
+\newlabel{thm:iron}{{13}{44}{The ironed scores}{theorem.120}{}}
+\newlabel{thm:ddt}{{14}{46}{One-buyer scores and convex order}{theorem.123}{}}
+\newlabel{cor:ddt}{{12}{47}{The finite-menu test}{corollary.124}{}}
+\newlabel{prop:gkexp}{{16}{48}{Two truncated exponentials}{proposition.128}{}}
+\newlabel{eq:menuR}{{13}{61}{Reproducible integral}{equation*.156}{}}
+\newlabel{prop:parity}{{3}{64}{Three-point obstruction}{proposition.162}{}}
+\newlabel{prop:threebythree}{{8}{65}{Three bidders and three items}{proposition.164}{}}
+\newlabel{prop:twogoods}{{9}{65}{Two goods suffice on finite grids}{proposition.165}{}}
+\newlabel{prop:eight}{{10}{66}{Exact two-bidder eight-point gap}{proposition.166}{}}
+\newlabel{thm:reserve}{{7}{70}{}{theorem.173}{}}
+\newlabel{eq:edge}{{{E.1}}{71}{Conditional menus and prohibited purchases}{AMS.178}{}}
+\newlabel{lem:prices}{{5}{72}{}{lemma.181}{}}
+\newlabel{lem:contact}{{6}{73}{}{lemma.182}{}}
+\newlabel{lem:prem}{{7}{73}{}{lemma.184}{}}
+\newlabel{eq:height}{{{E.2}}{73}{Height of the prohibition}{AMS.187}{}}
+\newlabel{eq:banp}{{{E.3}}{75}{Propagation to a region of rival reports}{AMS.191}{}}
+\newlabel{eq:band}{{{E.4}}{75}{Propagation to a region of rival reports}{AMS.193}{}}
+\newlabel{lem:exclusions}{{8}{75}{Three exclusions}{lemma.194}{}}
+\newlabel{lem:jump}{{9}{76}{}{lemma.199}{}}
+\newlabel{eq:jumpcubic}{{{E.5}}{76}{}{AMS.201}{}}
+\newlabel{lem:rectangle}{{10}{79}{A free rectangle}{lemma.207}{}}
+\newlabel{lem:rank}{{11}{79}{Price comparison}{lemma.208}{}}
+\newlabel{cor:strict}{{6}{81}{Strict discount on the pure strip}{corollary.212}{}}
+\newlabel{lem:compare}{{12}{82}{}{lemma.214}{}}
+\newlabel{thm:inverse}{{8}{83}{Local inverse schedules}{theorem.217}{}}
+\newlabel{cor:twosided}{{7}{84}{}{corollary.218}{}}
+\newlabel{cor:fullband}{{8}{84}{A price comparison on full coordinate bands}{corollary.219}{}}
+\newlabel{cor:bandform}{{9}{85}{The remaining obstruction on a full band}{corollary.220}{}}
+\newlabel{thm:bundlefloor}{{9}{86}{}{theorem.222}{}}
+\newlabel{eq:witness}{{{E.6}}{86}{A singleton above $A$ would create an improving lottery}{AMS.226}{}}
+\newlabel{lem:discountlow}{{13}{87}{}{lemma.228}{}}
+\newlabel{lem:localtilt}{{14}{88}{}{lemma.229}{}}
+\newlabel{thm:common}{{10}{89}{}{theorem.230}{}}
+\newlabel{cor:wide}{{10}{90}{Allocation beyond the pure strip}{corollary.233}{}}

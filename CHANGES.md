@@ -1,5 +1,10 @@
 # Changes
 
+## Version 1.4 (23 December 2026)
+
+- **Text.** Added Section 8.7, "Can a deterministic auction be optimal for two bidders and two uniform goods?", with Theorem 15, and Appendix F, "What a deterministic optimum would have to satisfy with two bidders and two goods" (statements F.1 to F.138, equations (F.1) to (F.85); the numbers (F.64) and (F.65) are not used). No symmetry between the bidders is assumed. If a deterministic auction were optimal among all truthful auctions, then just above 2/3 both schedules of first prices would equal the rival's value (Corollary F.134), and the four menus of the problem with one prohibition would agree up to 1/2 (Theorem F.137). Every optimal auction serves both bidders at some profiles with a high sum of values (Theorem F.112). A deterministic auction that meets five price conditions earns less than 0.87695727, below the revenue of a feasible auction (Theorem F.133). The results are computer-assisted. Whether a deterministic auction can be optimal remains open. No numbered statement or equation of versions 1.0 to 1.3 changed or was renumbered. The abstract gained one sentence; the introduction, the reading guide and Appendix D gained short passages; the reference to the two-bidder text names its version 1.4; the last section gained an account of version 1.4 with the corrections made after seven separate readings.
+- **Programs.** New folder `deterministic/`: the calculations of Appendix F with their stored data and outputs, a README and the script `deterministic/rerun.sh`. `revision/check_numbering.py` now also covers version 1.3, Theorem 15 and the counts of Appendix F. `code/`, `certificates/`, `audit/`, `search/`, `reserve/`, `supplements/`, `weighted_code/`, `ironingcheck/`, `buyer/`, `verify.sh` and `verify_revision.sh` are unchanged.
+
 ## Version 1.3 (22 December 2026)
 
 - **Title.** The subtitle is now "Virtual Values and Dominant Strategies for Any Number of Additive or Unit-Demand Bidders with General Value Densities".

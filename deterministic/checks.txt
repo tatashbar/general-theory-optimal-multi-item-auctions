@@ -1,0 +1,295 @@
+PASS first price derivative
+PASS second price derivative
+PASS joint cut at constant upgrade
+PASS separate menu
+PASS separate gain excess at width one
+PASS smoothing density error for 0 < e < 1
+PASS first singleton tilt
+PASS illustrative schedule derivative
+PASS pure C derivative
+PASS completing the square
+PASS pure optimized derivative
+PASS minimum second price
+PASS lower endpoint of pure upgrade
+PASS pure comparison with separate sale at half
+PASS strict endpoint gap
+PASS cut derivative at k=A
+PASS equal singleton bundle derivative
+PASS residual plateau comparison
+PASS triangle centroid ratio
+PASS width bound root
+PASS upper endpoint for width comparison
+PASS integrated allocation reduction
+PASS reduced price bound
+PASS monotone in z
+PASS common separation derivative
+PASS second separation derivative
+PASS separation endpoint
+PASS maximal discounted reduction root
+PASS joint cut lower bound
+PASS boundary 0.47329
+PASS discounted 0.47047
+PASS strict discrepancy height
+PASS one half vs L
+PASS premium continuation
+PASS price sorting pattern 0
+PASS price sorting pattern 1
+PASS price sorting pattern 2
+PASS price sorting pattern 3
+PASS price sorting pattern 4
+PASS price sorting pattern 5
+PASS price sorting pattern 6
+PASS price sorting pattern 7
+PASS strict lower bound for alpha
+PASS common menu endpoint 1/6
+PASS common menu endpoint 7/18
+PASS high upgrade branch gain
+PASS high upgrade integral
+PASS high upgrade majorant
+PASS common level 109/192
+PASS strict premium bound
+PASS generalized inverse gain branch 0
+PASS generalized inverse gain branch 1
+PASS inactive cut lower bound
+PASS second price excess
+PASS small z completion
+PASS lower root
+PASS paired exchange difference
+PASS joint marginal cost
+PASS joint rate convex endpoint
+PASS price pressure factor at A
+PASS G(k) minus k
+PASS central contact sum at upper endpoint
+PASS upgrade bootstrap root
+PASS upgrade bootstrap square
+PASS endpoint margin
+PASS threshold chord interior
+PASS threshold chord top
+PASS threshold cancellation
+PASS taper first integral
+PASS taper clipped integral
+PASS taper second integral
+PASS upper pure revenue
+PASS upper pure squared gap
+PASS limiting height comparison
+PASS sign and monotonicity at 17/200
+PASS limiting height endpoint
+PASS equal second price estimate
+PASS two interior rectangles
+PASS summed first cost
+PASS upper price rise bound
+PASS lower price crossing weight
+PASS paired net gain density
+PASS flat inverse mean
+PASS tilted height inequality
+PASS exact crossing identity for distinct test levels
+PASS exact crossing identity for flat test levels
+PASS exact crossing identity for jump test levels
+PASS tilt and surcharge cancellation
+PASS two raised planes and edge derivative
+PASS difference of matched crossing rates
+PASS crossed price primitive
+PASS premium joint cut rate
+PASS premium correction cap
+PASS crossing tilt derivative
+PASS height at contact
+PASS positive height margin above L
+PASS discount separation rate margin
+PASS contact schedule minimum
+PASS simultaneous comparison transition
+PASS global combined rate at B=A
+PASS global rate below A
+PASS global rate above A
+PASS global bound using P=1
+PASS global bound using P=s
+PASS first target derivative
+PASS unclipped second target
+PASS global quadratic cutoff
+PASS margin on initial range
+PASS sum comparison marginal cost branch 1
+PASS sum comparison marginal cost branch 2
+PASS sum comparison marginal cost branch 3
+PASS sum comparison marginal cost branch 4
+PASS one cap meets two caps
+PASS zero caps meet one cap
+PASS stationary monopoly bundle
+PASS monopoly no-sale area
+PASS fixed-bundle premium derivative
+PASS premium corner cut rate
+PASS pure interpolation coefficient
+PASS central sum marginal cost
+PASS noncentral sum marginal cost
+PASS level comparison decomposition
+PASS price separation factor
+PASS relative price deficit
+PASS short interval choice of eta squared
+PASS normalized extra cost of the fixed-bundle correction
+PASS jump count exponent
+PASS one-sided response at fixed first upgrade
+PASS loss when the bundle floor binds
+PASS upgrade at a putative threshold contact
+PASS fee loss at a premium
+PASS discounted joint rise rate
+PASS savings on a fractional strip
+PASS cost when width fills the excess
+PASS premium atom upper rate
+PASS corrected atom upper rate
+PASS available strip surplus
+PASS explicit widths for the two comparisons
+PASS strict margin at width 39/200
+PASS interpolation cancellation on upper interval
+PASS crossing gain at an upward jump
+PASS discount bound at a narrow sum
+PASS premium cut with fixed upgrade
+PASS axis price drop factor
+PASS pressure density rate
+PASS minimum contact height
+PASS height length coefficient
+PASS lifted pressure gain
+PASS height integral at 13/20
+PASS height integral at the reserve
+PASS strict height gaps, including the reserve
+PASS exact inverse weight
+PASS inverse weight factorization
+PASS jump suffix integral
+PASS integrated translation including initial jump
+PASS 68 price separation
+PASS 68 scale of the width loss
+PASS 68 correction relative to g cubed
+PASS 68 two-plane edge minus area
+PASS 68 integral of crossed reverse cut
+PASS 69 aligned principal rectangles
+PASS 70 exceptional length
+PASS 70 drift threshold
+PASS 71 discounted bundle cut at P=k+z
+PASS 71 paired cell edge derivative
+PASS 71 lower gain after the width choice
+PASS 71 spacing in the transformed coordinate
+PASS 73 sign of the bundle cut
+PASS 73 fixed contact surplus
+PASS 74 all 31 admissible binary capacity configurations
+PASS 75 singleton clipping integral
+PASS 77 last common second price
+PASS 78 joint rise derivative
+PASS 78 price contribution beyond the squared bound
+PASS 78 exclusion of premiums at the first cutoff
+PASS 79 capped marginal cost
+PASS 79 both caps vary
+PASS 79 positive upper slope at 2a
+PASS 80 premium common fee correction
+PASS 80 price and threshold inequalities
+PASS 80 lower price at the boundary
+PASS 81 exclusion area
+PASS 83 second price at 14/25
+PASS 83 section width and lower affine endpoint
+PASS 83 upper affine endpoint and strict contradiction
+PASS 83 elimination of the exceptional range
+PASS 84 exceptional width before the positive part
+PASS 84 coefficient forced by the first interval
+PASS 84 nested interval estimate
+PASS 84 normalized separation in the last interval
+PASS 85 branch comparison
+PASS 85 both caps move
+PASS 85 single active cap
+PASS 85 first derivative of value with two moving caps
+PASS 85 first derivative with one moving cap
+PASS 85 endpoint, maximum premium revenue and strict gap
+PASS 86 diagonal equation
+PASS 86 diagonal root
+PASS 86 affine bound for small v
+PASS 86 two fee volumes for large v
+PASS 86 radical bound on interval 1
+PASS 86 decreasing cubic and strict margin on interval 1
+PASS 86 radical bound on interval 2
+PASS 86 decreasing cubic and strict margin on interval 2
+PASS 86 radical bound on interval 3
+PASS 86 decreasing cubic and strict margin on interval 3
+PASS 87 clipping cost
+PASS 87 profitable pure bundle price cut
+PASS 88 sum endpoint identity
+PASS 88 endpoint comparison
+PASS 89 shielding lottery margin
+PASS 91 and 93 discarded premium cost
+PASS 94 slope bound at the first admissible ratio
+PASS 96 and 97 strict rate margin
+PASS 97 limiting rate at an exceptional rise
+PASS 98 quadratic in the bundle price
+PASS 99 discounted edge loss
+PASS 99 premium edge loss
+PASS 99 availability integral
+PASS 100 equality menu
+PASS 101 high-report cutoff
+PASS discount joint rise rate
+PASS tilted branch area and edge correction
+PASS discount tilt for high upgrade
+PASS discount tilt upper bound
+PASS uniform tilt loss bound
+PASS premium joint rise
+PASS exceptional rectangle corner (1, 0, 0)
+PASS exceptional rectangle corner (1, 1/3, 0)
+PASS exceptional rectangle corner (1, 0, 1/3)
+PASS exceptional rectangle corner (1, 1/3, 1/3)
+PASS exceptional rectangle corner (2, 0, 0)
+PASS exceptional rectangle corner (2, 1/3, 0)
+PASS exceptional rectangle corner (2, 0, 1/3)
+PASS exceptional rectangle corner (2, 1/3, 1/3)
+PASS root comparisons for the gain
+PASS strict radical bound 1
+PASS strict comparison polynomial 1
+PASS strict radical bound 2
+PASS strict comparison polynomial 2
+PASS strict radical bound 3
+PASS strict comparison polynomial 3
+PASS strict radical bound 4
+PASS strict comparison polynomial 4
+PASS first loss on a fixed strip
+PASS central pressure area margin
+PASS bound on separated upgrades
+PASS jump strip widths
+PASS large jump gain
+PASS bundle density and marginal gain
+PASS discounted corner cut
+PASS premium zero endpoint
+PASS premium concavity
+PASS premium right endpoint
+PASS diagonal chord cutoff
+PASS axis penalty
+PASS axis divergence
+PASS axis boundary values
+PASS lower bundle gain
+PASS factor in the endpoint comparison
+PASS terminal price and band margins (77)
+PASS 116-117 four terminal exclusions
+PASS 118 central premium rate at half
+PASS 118 limiting positive rate by concavity
+PASS 120 fixed bundle price at a premium
+PASS 121 strict clipping comparison
+PASS 122 lottery derivative
+PASS 123 inverse square root tangent
+PASS 124 contact polynomial
+PASS 124 positive remainder
+PASS 126 common branch change
+PASS 126 no-first branch integral
+PASS 126 second perturbation
+PASS 126 height iteration
+PASS 126 exact cubic bounds
+PASS 126 tangent endpoints
+PASS 126 tangent completion
+PASS 127 pure cut derivative
+PASS 127-128 contact and strip
+PASS 129 price and bundle cut
+PASS 129 bundle cost
+PASS 131 tail integral
+PASS 132 premium bundle cut
+PASS 132 price increment coverage
+PASS 133 row totals, units and strict gap
+PASS 133 upper bounds on integer ranges
+PASS 134 floors
+PASS 135 premium rate margin
+PASS 136 second price
+PASS 137 ratio at lower end
+PASS 137 increasing ratio
+PASS 137 strict quadratics
+PASS 137 quadratic gain
+PASS 137 strict cost margin
+PASS 138 fee derivative

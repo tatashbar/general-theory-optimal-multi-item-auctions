@@ -1,0 +1,7 @@
+Maximum charge numerator 330285928 edge sums [400763134900, 174053979253, 46458982059] low sum 4734174468
+Cumulative numerator after item 1 300532139160909744
+Cumulative numerator after item 2 603312063646917332
+Corrected upper bound 603312063646917332 / 687970713600000000
+PASS at 0 mass > 1/50000
+PASS at 1/2000 mass > 1/10000000
+PASS at 1/4000 above 4/9 mass > 1/1000000

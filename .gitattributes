@@ -13,3 +13,4 @@ buyer/** -text
 revision/** -text
 verify_revision.sh -text
 build_paper.sh -text
+deterministic/** -text

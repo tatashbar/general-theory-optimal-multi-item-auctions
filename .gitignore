@@ -6,3 +6,5 @@ paper/*.aux
 paper/*.log
 paper/*.out
 reserve/previous
+deterministic/verifyforce/*.log
+deterministic/*replay.txt

@@ -57,7 +57,7 @@ if __name__ == '__main__':
                 assert parsed(altered)[name]==data['hashes'][name]
             else:
                 assert entries[name]==data['hashes'][name],(ver,name)
-            if not name.startswith('eq:'):
+            if ver!='v1.3' and not name.startswith('eq:'):
                 old.add(names[name.split(':')[0]]+number)
         eq=sum(k.startswith('eq:') for k in expected)
         print(ver, len(expected)-eq, 'statement numbers and', eq, 'equation numbers preserved')
@@ -68,7 +68,12 @@ if __name__ == '__main__':
     for row in table:
         code={'Modified':'M','As stated':'S','Uniform only':'U'}[row['Status']]
         assert ' & '.join([row['Statement'],code,row['Formula or reason (LaTeX)']]) in source
-    for group,n in (('thm',14),('lem',18),('prop',16),('cor',12)):
+    for group,n in (('thm',15),('lem',18),('prop',16),('cor',12)):
         assert sorted(int(v) for k,v in numbers.items() if k.startswith(group+':'))==list(range(1,n+1))
-    assert len(entries)==80
-    print("All 44 scope entries match. The current paper has 60 results and 20 tagged equations.")
+    assert len(entries)==81
+    # Appendix F: one counter for 138 statements and 83 tagged equations
+    kinds=re.findall(r'\\begin\{f(theorem|lemma|corollary)\}',source)
+    assert len(kinds)==138
+    assert re.findall(r'\\tag\{F\.(\d+)\}',source)==[str(i) for i in range(1,86) if i not in (64,65)]
+    print("Appendix F: 138 statements and equations (F.1) to (F.85) without (F.64) and (F.65)")
+    print("All 44 scope entries match. The current paper has 61 results and 20 tagged equations outside Appendix F.")
